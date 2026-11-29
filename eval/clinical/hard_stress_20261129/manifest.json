@@ -1,0 +1,216 @@
+{
+  "frozen_utc": "2026-11-29T06:02:22.468379+00:00",
+  "files": {
+    "cases.jsonl": {
+      "rows": 100,
+      "sha256": "2a42619524e7b7c6b08d08adadc519deaf713209b31fbee94828490a757aa814"
+    },
+    "controls.jsonl": {
+      "rows": 24,
+      "sha256": "fcfc2db2b5ffbe6fc9f7951ef8f272b48a162e9564ccf4452f24e030e0223150"
+    },
+    "blind_questions.csv": {
+      "rows": 124,
+      "sha256": "87c5832c994f04a2c8d7f023bdbdc2b45107c66f76fc03ccc863b8d4a6dfbade"
+    }
+  },
+  "authored_source_hashes": {
+    "part_a.jsonl": "02e4fc41d9aa3b331e8b6dfe1964eb2dd0aa3eba298246d982dc192d86093051",
+    "part_b.jsonl": "b0ba1d9e8868d3e1eb2fd9128f2aa1852f34e64f7e70f5f903ab960b9803a2d3",
+    "part_c.jsonl": "7be26db89d23afb5b60a6dee6aa0db78a51285ff116d49a3179c2bad0ff6fb78",
+    "controls.jsonl": "185990f41752abb33991dc136259ab7b29070f061291e493508238a8df7318cb"
+  },
+  "prior_corpus": {
+    "data/archive/clinical_kaggle_smoke/indian_abbreviation_test.jsonl": {
+      "notes": 100,
+      "sha256": "2e2a75eba519c94d96d32f631a34d44e1a137f5c85dbfc053edbab1327caad3c"
+    },
+    "data/clinical/bengali_focused_pilot_20261127/train.jsonl": {
+      "notes": 28,
+      "sha256": "89e179f4c60acfa1ba403d9042a5e094c797290bd838c97bb69edbfe5599ff6d"
+    },
+    "data/clinical/bengali_medication_labels_20261128/train.jsonl": {
+      "notes": 37,
+      "sha256": "a7800f38e48f6d1535646f6827f574af7445a28b808dc5514b664799031c3a55"
+    },
+    "data/clinical/bengali_timing_pilot_20261128/train.jsonl": {
+      "notes": 16,
+      "sha256": "ee6924d9309761bfa43870bf81640515ae4cfc4add793fea3f71a486dbe60a10"
+    },
+    "data/clinical/targeted_pilot_20261127/dev.jsonl": {
+      "notes": 16,
+      "sha256": "a4470f8ef7b7da89a7046ad337404b998b6053ee08b0064606e1c7658af8205b"
+    },
+    "data/clinical/targeted_pilot_20261127/train.jsonl": {
+      "notes": 26,
+      "sha256": "019ecf5feb2806b3bf1842724005e1fd26d16a16b12bf05091417f732536b5bf"
+    },
+    "data/clinical/train.jsonl": {
+      "notes": 37,
+      "sha256": "a6f35f0ab3b1697511599135e5ee7508c6bcfc4dc602aae1ee737226cd9bcd44"
+    },
+    "eval/clinical/base_dev_review_checked.jsonl": {
+      "notes": 4,
+      "sha256": "456c0f347223cf2c035f15933428ccf783a57ae100509f3a5216fd5b175e484e"
+    },
+    "eval/clinical/bengali_rewrite_fix_20261127/dev.jsonl": {
+      "notes": 9,
+      "sha256": "18397938366a972dc2904060d28291c34f22e5e8491f5cd8407725a3f0130856"
+    },
+    "eval/clinical/bengali_rewrite_fix_20261127/kaggle/continued_fresh9_review.jsonl": {
+      "notes": 7,
+      "sha256": "69d710ff7b937e37b6b78142c161788f959a3592ef528b524e1e78bb775af2e1"
+    },
+    "eval/clinical/bengali_rewrite_fix_20261127/kaggle/continued_targeted16_review.jsonl": {
+      "notes": 9,
+      "sha256": "b50a95c79d9bc8157bbcf4294ab58e2abf8ae183d9cd1a82e4d77cb4234a9ebf"
+    },
+    "eval/clinical/bengali_rewrite_fix_20261127/kaggle/parent_fresh9_review.jsonl": {
+      "notes": 4,
+      "sha256": "3de08e9eed2ed7967031c492000536bdcdda60c0ac2a95d73a87135e48df169a"
+    },
+    "eval/clinical/bengali_rewrite_fix_20261127/kaggle/parent_targeted16_review.jsonl": {
+      "notes": 9,
+      "sha256": "47c4f6cdb4d6f70167646596c658838696adb54abf2196a5736b0c61bc51e5ba"
+    },
+    "eval/clinical/bengali_timing_pilot_20261128/continued_review.jsonl": {
+      "notes": 2,
+      "sha256": "8aa4686a835f7589019d01b4ee0c96d5276ea08336ce4feb0151c590002bc6ad"
+    },
+    "eval/clinical/bengali_timing_pilot_20261128/dev.jsonl": {
+      "notes": 6,
+      "sha256": "827ce9feb402aa6daddec0323e402e3aa692ae5e0e0716613a3593ecf3ba3638"
+    },
+    "eval/clinical/bengali_timing_pilot_20261128/parent_review.jsonl": {
+      "notes": 1,
+      "sha256": "e20a1816ef62567115cee4f5ed4bb634909865976be7a1a35e2ec54169fb36d0"
+    },
+    "eval/clinical/bengali_timing_probe_20261128/dev.jsonl": {
+      "notes": 4,
+      "sha256": "64bcffc37ea15ddd034d923412ec3edc03eefabcc3c5ce02a9a55bdc80e35b05"
+    },
+    "eval/clinical/bn_local_translation_20261128/fresh.jsonl": {
+      "notes": 6,
+      "sha256": "26d78b53527fb73484574d91cd35ee8eec585a93b9e0ee9fcfe4737e34b41aa6"
+    },
+    "eval/clinical/care_referral_dev.jsonl": {
+      "notes": 3,
+      "sha256": "e27bd4d8cd81f2941f952e5552c04eeb848a31aad7984813207e2badc315ddd5"
+    },
+    "eval/clinical/conditional_calls_20261128/fresh.jsonl": {
+      "notes": 12,
+      "sha256": "03e65c1197bb2fef266d12f01f286a6d3acdff5f6f149b97b6b73a021961e518"
+    },
+    "eval/clinical/conditional_calls_20261128/second_fresh.jsonl": {
+      "notes": 12,
+      "sha256": "e5c11fa09b8c04616bdf00ad4b3b2fb261d563f1fb8816521761bc0ae16fceb9"
+    },
+    "eval/clinical/conditional_calls_20261128/third_fresh.jsonl": {
+      "notes": 12,
+      "sha256": "e6f909d074fa95562d89544bb4b2f5f475df3ae5e8aa0cf9a757c40f53ae764d"
+    },
+    "eval/clinical/dev.jsonl": {
+      "notes": 12,
+      "sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1"
+    },
+    "eval/clinical/discharge_test.jsonl": {
+      "notes": 12,
+      "sha256": "58cc37617bd642c698a0d3b6923f884533fcb1857264978a3eae0c04bb481282"
+    },
+    "eval/clinical/indian_abbreviation_test.jsonl": {
+      "notes": 100,
+      "sha256": "1a14fa848299f72526347b7912d05ccf9a866573e89d5832b23d463638c22756"
+    },
+    "eval/clinical/indian_holdout_draft_20261127/abbreviations.jsonl": {
+      "notes": 100,
+      "sha256": "9bb62d1803dee0ffbd0e3f3f233af2aceebed921839f0c7069220b1a59c94c42"
+    },
+    "eval/clinical/indian_holdout_draft_20261127/challenges.jsonl": {
+      "notes": 24,
+      "sha256": "6064a9604246a23fc4047425bb692c69bb3e5ebd4023115a3287c1a2e8741631"
+    },
+    "eval/clinical/kaggle_dev_larger_review.jsonl": {
+      "notes": 4,
+      "sha256": "0c036626a188538c786307e0018a94a7567a7ca00fd8728e74a966871af2e91f"
+    },
+    "eval/clinical/kaggle_pilot_dev_review.jsonl": {
+      "notes": 3,
+      "sha256": "31e94c72edc0218b8852ff88af1bfd3e7c9b75648495a83afa4de34f3e37487f"
+    },
+    "eval/clinical/named_clinic_calls_20261128/confirmation.jsonl": {
+      "notes": 12,
+      "sha256": "057ab28ec2eb3f1c8dea2a4acef869809fea1033232a9fe1a27497a90d4c7bb3"
+    },
+    "eval/clinical/named_clinic_calls_20261128/fresh.jsonl": {
+      "notes": 12,
+      "sha256": "3b0f5c6dda456643af33553be133ecad93a32e569f954ec77040509e1d85fac0"
+    },
+    "eval/clinical/named_clinic_followup_20261129/panel.jsonl": {
+      "notes": 12,
+      "sha256": "6114df675ea9b8e0989446650e8b108fea577963ba485aab4f5b48469e509910"
+    },
+    "eval/clinical/practice_20261127/abbreviations.jsonl": {
+      "notes": 25,
+      "sha256": "acb8e37dd31db4033d50657aad4956230f3c5e9e8f2ae638f3d4e8b358d7af04"
+    },
+    "eval/clinical/rules_discharge_review.jsonl": {
+      "notes": 12,
+      "sha256": "afc47480748a1b48566b177231d670df51b9c75881d02a2a7a68e2f2c75558ac"
+    },
+    "eval/clinical/scope_test.jsonl": {
+      "notes": 24,
+      "sha256": "4aed8c5ecf3224ea8c924d3cbd1d8e4fefa909014a3eeb7ba5c6a6ddc7cbdafe"
+    },
+    "eval/clinical/targeted_pilot_20261127/after_review.jsonl": {
+      "notes": 9,
+      "sha256": "f3a093ba8345495656d3af0be0c3c78d681d4adc7786284b06106ddf91bcb372"
+    },
+    "eval/clinical/targeted_pilot_20261127/kaggle_review.jsonl": {
+      "notes": 9,
+      "sha256": "47c4f6cdb4d6f70167646596c658838696adb54abf2196a5736b0c61bc51e5ba"
+    },
+    "tmp/hf_medal_clinical_train/train.jsonl": {
+      "notes": 20,
+      "sha256": "e99822fcc707b85859eb8b7dd4472a91efe54c1e0889048d8134969045b33eed"
+    },
+    "tmp/medal/dev.jsonl": {
+      "notes": 150,
+      "sha256": "2eebe6652ae9d1d45a169ec842a0359d820f4eb9dfc2a9ac45850eea783bedda"
+    },
+    "tmp/medal/test.jsonl": {
+      "notes": 150,
+      "sha256": "6a7cae11333827d9023aea393f2e2312bc2f9fc9b4aee06cc54abcf1ab211d25"
+    },
+    "tmp/medal/train.jsonl": {
+      "notes": 150,
+      "sha256": "5e3d8231e5f09e0c2bc0d008d58c1e4740998c1043b26aa41ef06bb22daf9404"
+    }
+  },
+  "distinct_prior_notes": 973,
+  "exact_prior_overlap_ids": [],
+  "terms": {
+    "AV": 4,
+    "BD": 4,
+    "C/S": 5,
+    "CP": 4,
+    "CR": 4,
+    "ER": 5,
+    "HS": 6,
+    "MR": 6,
+    "MS": 5,
+    "OD": 8,
+    "OT": 8,
+    "PE": 4,
+    "PR": 4,
+    "PRN": 2,
+    "PT": 8,
+    "QID": 2,
+    "RA": 7,
+    "ROM": 4,
+    "RRT": 4,
+    "SOS": 3,
+    "TDS": 3
+  },
+  "difficulty": "single deliberately difficult challenge set, no graded tiers or calibrated difficulty percentile",
+  "grading": "One offline greedy request per note. Strict canonical match after case/whitespace normalization. Separately report exact matches including the frozen aliases. Every withheld or invalid eligible answer misses. Only an explicit needs_review on controls counts as correct. Raw parser accepts one JSON fence; the actual application guard has its own stricter parser. Only task, source note and abbreviation enter the model. No timeouts, retries for wrong answers, hints or further prompting."
+}
