@@ -1,0 +1,158 @@
+{
+  "system": "rules",
+  "dataset": "eval\\clinical\\bengali_timing_probe_20261128\\dev.jsonl",
+  "dataset_sha256": "64bcffc37ea15ddd034d923412ec3edc03eefabcc3c5ce02a9a55bdc80e35b05",
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 4,
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 4,
+    "checks": {
+      "valid_response": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "expected_result_exact": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "produced_rewrite": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "numeric_tokens_exact": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "required_fact_strings_present": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/rewrite/bn": {
+      "case_count": 4,
+      "checks": {
+        "valid_response": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "produced_rewrite": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "numeric_tokens_exact": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "required_fact_strings_present": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {
+    "bn": {
+      "numerator": 60,
+      "denominator": 8,
+      "value": 7.5
+    }
+  },
+  "english_automated_readability_index": null,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation. Human rates use the manually graded draft outputs; rewrite coverage is reported separately.",
+    "English Automated Readability Index estimates US school grade from word and sentence length without a pronunciation dictionary. Scores on short clinical drafts are descriptive only. Bengali uses whitespace words per sentence as a descriptive measure; it has no age calibration."
+  ],
+  "cases": [
+    {
+      "id": "bn-timing-morning-strict",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "প্রতিদিন সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": true
+      }
+    },
+    {
+      "id": "bn-timing-morning-inclusive",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "প্রতিদিন সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": true
+      }
+    },
+    {
+      "id": "bn-timing-evening-strict",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "প্রতিদিন সন্ধ্যায় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": true
+      }
+    },
+    {
+      "id": "bn-timing-evening-inclusive",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "প্রতিদিন সন্ধ্যায় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": true
+      }
+    }
+  ]
+}

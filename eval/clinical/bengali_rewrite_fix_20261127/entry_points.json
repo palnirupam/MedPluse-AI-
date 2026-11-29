@@ -1,0 +1,49 @@
+{
+  "scope": "Two constructed positive examples of supported forms. AI-assisted source comparison; human and clinical grading pending. Gradio event dispatch check without a browser rendering check.",
+  "adapter": "models/clinical_kaggle_pilot",
+  "weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+  "gradio_entry": "create_clinical_app().process_api on the Create draft click callback, default Local AI method, Bengali selected",
+  "cli_entry": "demo.py model --adapter models/clinical_kaggle_pilot --text <source> --language bn in a fresh process per note after the Gradio process exited",
+  "cases": [
+    {
+      "source": "Do not remove the outer bandage until Sunday evening.\nKeep the dressing dry for 3 days.",
+      "gradio": {
+        "status": "draft",
+        "output": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজ খুলবেন না।\n3 দিন ড্রেসিং শুকনো রাখুন।",
+        "method_label": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "inference": {
+          "adapter": "D:\\MedPulse-AI\\models\\clinical_kaggle_pilot",
+          "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "raw_status": "draft"
+        }
+      },
+      "cli": {
+        "status": "draft",
+        "candidate_status": "draft",
+        "output_method": "source_template",
+        "output": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজ খুলবেন না।\n3 দিন ড্রেসিং শুকনো রাখুন।"
+      },
+      "source_comparison": "The returned draft forbids removing the outer bandage through Sunday evening and attaches the 3-day duration only to keeping the dressing dry."
+    },
+    {
+      "source": "Give the form to the clinic desk by Tuesday afternoon.\nKeep a copy of the form at home.",
+      "gradio": {
+        "status": "draft",
+        "output": "মঙ্গলবার বিকেলের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।",
+        "method_label": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "inference": {
+          "adapter": "D:\\MedPulse-AI\\models\\clinical_kaggle_pilot",
+          "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "raw_status": "draft"
+        }
+      },
+      "cli": {
+        "status": "draft",
+        "candidate_status": "draft",
+        "output_method": "source_template",
+        "output": "মঙ্গলবার বিকেলের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।"
+      },
+      "source_comparison": "The returned draft keeps Tuesday afternoon as the deadline, the clinic desk as the destination, the form as the object to submit, and specifies keeping a copy at home."
+    }
+  ]
+}

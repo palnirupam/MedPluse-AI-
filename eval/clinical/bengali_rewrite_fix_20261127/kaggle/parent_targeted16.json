@@ -1,0 +1,481 @@
+{
+  "system": "adapter",
+  "dataset": "data/clinical/targeted_pilot_20261127/dev.jsonl",
+  "dataset_sha256": "a4470f8ef7b7da89a7046ad337404b998b6053ee08b0064606e1c7658af8205b",
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 9,
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 16,
+    "checks": {
+      "valid_response": {
+        "numerator": 15,
+        "denominator": 16,
+        "value": 0.9375
+      },
+      "expected_result_exact": {
+        "numerator": 5,
+        "denominator": 16,
+        "value": 0.3125
+      },
+      "expansion_exact": {
+        "numerator": 5,
+        "denominator": 6,
+        "value": 0.8333333333333334
+      },
+      "unwrapped_json_contract": {
+        "numerator": 15,
+        "denominator": 16,
+        "value": 0.9375
+      },
+      "produced_rewrite": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "numeric_tokens_exact": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9
+      },
+      "required_fact_strings_present": {
+        "numerator": 0,
+        "denominator": 10,
+        "value": 0.0
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/abbreviation": {
+      "case_count": 6,
+      "checks": {
+        "valid_response": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "expansion_exact": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "unwrapped_json_contract": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        }
+      }
+    },
+    "synthetic/abbreviation/ambiguous": {
+      "case_count": 6,
+      "checks": {
+        "valid_response": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "expansion_exact": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "unwrapped_json_contract": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        }
+      }
+    },
+    "synthetic/rewrite/bn": {
+      "case_count": 5,
+      "checks": {
+        "valid_response": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8
+        },
+        "expected_result_exact": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "produced_rewrite": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8
+        },
+        "numeric_tokens_exact": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8
+        },
+        "required_fact_strings_present": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "unwrapped_json_contract": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8
+        }
+      }
+    },
+    "synthetic/rewrite/en": {
+      "case_count": 5,
+      "checks": {
+        "valid_response": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "produced_rewrite": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "numeric_tokens_exact": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "required_fact_strings_present": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "unwrapped_json_contract": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {
+    "bn": {
+      "numerator": 80,
+      "denominator": 9,
+      "value": 8.88888888888889
+    },
+    "en": {
+      "numerator": 89,
+      "denominator": 10,
+      "value": 8.9
+    }
+  },
+  "english_automated_readability_index": 3.8710112359550557,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation. Human rates use the manually graded draft outputs; rewrite coverage is reported separately.",
+    "English Automated Readability Index estimates US school grade from word and sentence length without a pronunciation dictionary. Scores on short clinical drafts are descriptive only. Bengali uses whitespace words per sentence as a descriptive measure; it has no age calibration."
+  ],
+  "runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 1327220992,
+    "hardware": "Tesla T4",
+    "adapter_kind": "clinical_development_pilot",
+    "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+    "last_output_tokens": 111,
+    "last_generation_seconds": 7.874144761999901,
+    "peak_torch_allocated_bytes": 2596758528,
+    "peak_torch_reserved_bytes": 3122659328,
+    "machine": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "output_tokens": 1348,
+    "generation_seconds": 94.40269037799987,
+    "generation_tokens_per_second": 14.27925406153621
+  },
+  "cases": [
+    {
+      "id": "target-dev-audio-continuity",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}"
+    },
+    {
+      "id": "target-dev-outreach-tally",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "target-dev-electronic-tray",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "target-dev-festival-rota",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "target-dev-two-shift-total",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "four times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"four times daily\"}"
+    },
+    {
+      "id": "target-dev-dispenser-audio",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "four times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"four times daily\"}"
+    },
+    {
+      "id": "target-dev-swallowing-urgent-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Keep the review appointment on Wednesday.\nIf you can't swallow, go to the hospital right away.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Keep the review appointment on Wednesday.\\nIf you can't swallow, go to the hospital right away.\"}"
+    },
+    {
+      "id": "target-dev-swallowing-urgent-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "বৃহুন করুন মানে মঙ্গল রাত করুন।\nযদি আপনি কখনো খালে না পাওয়া যায়, তখন স্থানে ফিরে দাও।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"বৃহুন করুন মানে মঙ্গল রাত করুন।\\nযদি আপনি কখনো খালে না পাওয়া যায়, তখন স্থানে ফিরে দাও।\"}"
+    },
+    {
+      "id": "target-dev-fever-strict-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Take your temperature in the morning.\nIf the reading is higher than 101°F, call the clinic right away.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Take your temperature in the morning.\\nIf the reading is higher than 101°F, call the clinic right away.\"}"
+    },
+    {
+      "id": "target-dev-fever-strict-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "প্রতি দুপুরে তুমুল প্রাতহিক তাপমাপ করুন।\nতাপমাপ প্রাতহিক হলে 101°F বেশি হলে ক্লিনিকে স্থানানুসারে স্থানানুসারে সংযোগ করুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"প্রতি দুপুরে তুমুল প্রাতহিক তাপমাপ করুন।\\nতাপমাপ প্রাতহিক হলে 101°F বেশি হলে ক্লিনিকে স্থানানুসারে স্থানানুসারে সংযোগ করুন।\"}"
+    },
+    {
+      "id": "target-dev-dressing-endpoint-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Do not remove the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Do not remove the outer bandage until Sunday evening.\\nBring the instruction card when you return.\"}"
+    },
+    {
+      "id": "target-dev-dressing-endpoint-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "বাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"বাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\"}"
+    },
+    {
+      "id": "target-dev-redness-change-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Check the skin around the wound every morning.\nIf the red area spreads, call the surgery clinic the same day.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Check the skin around the wound every morning.\\nIf the red area spreads, call the surgery clinic the same day.\"}"
+    },
+    {
+      "id": "target-dev-redness-change-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "invalid",
+      "checks": {
+        "valid_response": false,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": false
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"প্রতিদিন প্রাতঃ সকালে প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময়"
+    },
+    {
+      "id": "target-dev-handover-form-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Submit the form to the clinic office no later than Friday.\nKeep a copy of the form at home.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Submit the form to the clinic office no later than Friday.\\nKeep a copy of the form at home.\"}"
+    },
+    {
+      "id": "target-dev-handover-form-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "বুধবার রাতে ক্লিনিকে ফর্ম দেখানোর পরে কিছু সময় থেকে করে দেখানো হবে।\nফর্মটি আপনার ঘরে রাখুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"বুধবার রাতে ক্লিনিকে ফর্ম দেখানোর পরে কিছু সময় থেকে করে দেখানো হবে।\\nফর্মটি আপনার ঘরে রাখুন।\"}"
+    }
+  ]
+}

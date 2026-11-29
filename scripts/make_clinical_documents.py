@@ -1,0 +1,241 @@
+﻿"""Build the JD 3 report and model card from recorded clinical evaluations."""
+
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import pymupdf
+from make_documents import OUTPUT, ROOT, build, p, section
+from reportlab.lib import colors
+from reportlab.lib.units import mm
+from reportlab.platypus import PageBreak, Table, TableStyle
+
+RESULTS = ROOT / "eval/clinical"
+DATE = "29 November 2026"
+
+
+def read(name):
+    return json.loads((RESULTS / name).read_text(encoding="utf-8"))
+
+
+def ratio(metric):
+    return f"{metric['numerator']}/{metric['denominator']}"
+
+
+def matrix(rows, widths):
+    cells = [[p(f"<b>{cell}</b>" if i == 0 else str(cell), "SmallMed") for cell in row]
+             for i, row in enumerate(rows)]
+    table = Table(cells, colWidths=[width * mm for width in widths], hAlign="LEFT", repeatRows=1)
+    table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#dceee8")),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f1f6f3")]),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+    ]))
+    return table
+
+
+def main():
+    medal = read("medal_comparison_20261127/kaggle/comparison.json")
+    audit = read("medal_comparison_20261127/data_audit.json")
+    pilot = audit["adapters"]["clinical_kaggle_pilot"]
+    targeted = audit["adapters"]["clinical_kaggle_targeted_pilot"]
+    mts = read("mtsamples_reference_20261127/summary.json")
+    assessed = mts["raw_draft_human_grading"]["human_hallucination_rate"]["denominator"]
+    awaiting = mts["raw_draft_human_grading"]["rewrites_awaiting_human_grading"]
+    drafts = mts["raw_parseable_drafts_by_language"]
+    readability = mts["raw_draft_readability"]
+    cpu = read("pilot_cpu_throughput.json")
+    gpu = read("targeted_pilot_20261127/after.json")["runtime"]
+    gpu_peak = gpu["peak_torch_reserved_bytes"] / 1024**3
+    indian = read("rules_indian_abbreviation.json")["summary"]["checks"]["expansion_exact"]
+    dev = medal["dev_expansion_exact"]
+    test = medal["test"]
+    targeted_em = test["adapter"]["checks"]["expansion_exact"]
+    followup = read("named_clinic_followup_20261129/summary.json")
+    fresh = followup["fresh"]
+    confirmation = followup["nov28_confirmation"]
+    labels = [
+        ("adapter", "Qwen3-1.7B, 48-step adapter"),
+        ("larger", "Qwen2.5-7B-Instruct, untuned"),
+        ("base", "Qwen3-1.7B, untuned"),
+        ("rules", "Clinical rules"),
+    ]
+    scores = [["System", "Exact matches", "Accuracy", "Drafts returned"]]
+    for key, label in labels:
+        metric = test[key]["checks"]["expansion_exact"]
+        scores.append([label, ratio(metric), f"{metric['value']:.1%}", test[key]["status_counts"].get("draft", 0)])
+    calls = [["Panel and app revision", "Correct / eligible", "Controls withheld"],
+             ["28 Nov · familiar first panel, replay", "8/8", "4/4"]]
+    for label, result in [
+        ("28 Nov · unseen confirmation", confirmation["before"]),
+        ("29 Nov · same confirmation, development replay", confirmation["first_replay"]),
+        ("29 Nov · fresh panel, prior app", fresh["before"]),
+        ("29 Nov · same fresh panel, first revision", fresh["after"]),
+    ]:
+        calls.append([label, f"{result['correct_eligible']}/{result['eligible']}",
+                      f"{result['controls_withheld']}/{result['controls']}"])
+
+    report = [p("MedPulse clinical documentation", "TitleMed"),
+              p("JD 3 Healthcare · Evaluation report", "SectionMed"),
+              p(f"<b>Added facts, important omissions and factual consistency.</b> Human reviewers have graded "
+                f"{assessed} of {assessed + awaiting} model drafts from published discharge instructions. "
+                "All three rates remain unmeasured. The local workspace expands abbreviations in context "
+                "and drafts existing instructions in English or Bengali for a clinician to check.")]
+    report += [p("Abbreviation expansion on MeDAL", "SectionMed"),
+               p("All four systems received the same first 150 test records from the official release. Exact "
+                 "match ignores letter case and repeated spaces. A review request, invalid response or different "
+                 "expansion earns zero. The table counts raw responses before the app checks them."),
+               matrix(scores, [68, 34, 24, 39])]
+    report += section("How the checkpoint was chosen",
+                      f"On a separate 150-record validation prefix, the 36-step browser adapter matched "
+                      f"{ratio(dev['pilot'])}, the 48-step targeted adapter {ratio(dev['targeted'])}, and the "
+                      f"108-step Bengali continuation {ratio(dev['bengali'])}. The highest-scoring checkpoint "
+                      "was frozen before this test comparison. The 48-step adapter and 7B baseline differed "
+                      "by two correct answers on this prefix. The official test split has one million records.")
+    report += section("A frequency error that exact match caught",
+                      "In a fictional note describing one dose before work and one after work, the 48-step "
+                      "adapter expanded BD as three times daily. Following that wording would add a third dose. "
+                      "Exact match can also penalize equivalent wording. On a different development note, "
+                      "the 36-step adapter's four times a day missed the reference four times daily.")
+    report += section("Indian-practice abbreviations",
+                      f"Rules matched {ratio(indian)} on an earlier set that informed development. A separate "
+                      "AI-authored pack contains 100 Indian-practice cases and 24 challenges. The candidate's "
+                      "own cases, context clues and frozen labels are pending. Independent Indian-practice "
+                      "accuracy remains unmeasured.")
+    report += [p("Saved scores and overlap checks are in eval/clinical/medal_comparison_20261127/. "
+                 "The frequency examples are in eval/clinical/targeted_pilot_20261127/. The answer-free "
+                 "Indian worksheet is in eval/clinical/indian_holdout_draft_20261127/.", "SmallMed")]
+
+    report += [PageBreak(), p("Discharge instructions", "TitleMed"),
+               p("Published reference passages", "SectionMed"),
+               p("Three MTSamples passages were tested in both languages on 27 November. An experimental "
+                 "108-step Bengali-focused adapter generated the raw drafts. The default 36-step demo and "
+                 "its source checks were evaluated separately."),
+               matrix([["Language", "Raw drafts / requests", "Displayed by demo"],
+                       ["English", f"{drafts['en']['drafts']}/{drafts['en']['requests']}", "0/3"],
+                       ["Bengali", f"{drafts['bn']['drafts']}/{drafts['bn']['requests']}", "0/3"]],
+                      [53, 59, 53])]
+    report += section("What changed in a draft",
+                      "In the Bengali surgical follow-up example, the raw model introduced a one-day interval "
+                      "and lost the original one-week window and clinic destination. The English output retained "
+                      "the one-week window. This case comparison was AI-assisted. A bilingual human reviewer "
+                      "must compare each complete draft with its source before a clinical error rate can be reported.")
+    report += [p(f"English Automated Readability Index was {readability['english_automated_readability_index']:.1f} "
+                 f"across the three raw drafts. It estimates US grade level from character and sentence length. "
+                 f"The two Bengali drafts averaged {readability['readability_proxy_average_whitespace_words_per_sentence']['bn']['value']:.1f} "
+                 "words per sentence. A reader assessment of comprehension at age 13 is pending.", "SmallMed")]
+    report += [p("Bengali follow-up calls", "SectionMed"),
+               p("For fictional notes naming clinics or teams, a correct visible draft must preserve every action, "
+                 "threshold, unit, time limit and recipient. Contradictory or incomplete instructions should go "
+                 "to review. Counts below concern the offline QuickMT option and its source checks."),
+               matrix(calls, [83, 41, 41])]
+    report += [p("The new 29 November panel was frozen separately from the examples used for diagnosis. "
+                 "All five visible drafts used source templates. A waking-temperature check and subsequent "
+                 "call were preserved together. The app withheld three eligible notes, including a blood "
+                 "pressure check after five minutes of quiet sitting. Neither version displayed an incorrect "
+                 "draft on these 12 notes. Grades are AI-assisted source comparisons. After the app began "
+                 "withholding incompatible same-day measurement and call times, final replay reproduced every "
+                 "outcome on both panels.", "SmallMed"),
+               p("Scored case IDs and denominators are in eval/clinical/named_clinic_followup_20261129/summary.json. "
+                 "Published-passage results are in "
+                 "eval/clinical/mtsamples_reference_20261127/.", "SmallMed")]
+
+    report += [PageBreak(), p("Training, runtime and sources", "TitleMed")]
+    report += section("Two Qwen3-1.7B adapters",
+                      f"The browser defaults to a {pilot['optimizer_steps_direct']}-step adapter trained on "
+                      f"{pilot['unique_rows_direct']} distinct examples. The MeDAL-selected adapter used "
+                      f"{targeted['optimizer_steps_direct']} steps and {targeted['unique_rows_direct']} distinct examples "
+                      "(26 fictional cases and 12 public MeDAL records). Both used 4-bit QLoRA, rank 8, "
+                      "alpha 16, query and value projections and a 0.0002 learning rate. Both passed save/reload "
+                      "verification. The app supports documentation. Diagnosis, prescribing and dose calculation "
+                      "fall outside its scope. A clinician must approve each draft before sharing it with a patient.")
+    report += section("Hardware and speed",
+                      f"The 48-step adapter generated {gpu['output_tokens']} tokens in {gpu['generation_seconds']:.1f} s "
+                      f"across 16 development requests on an RTX 3050 Laptop GPU with 6 GB VRAM "
+                      f"({gpu['generation_tokens_per_second']:.2f} tokens/s, {gpu_peak:.2f} GiB peak Torch-reserved memory). "
+                      f"The 36-step browser adapter produced {cpu['output_tokens']} tokens in {cpu['timed_generate_seconds']:.1f} s "
+                      f"on an Intel Core i5-13420H using two threads, 4-bit weights and FP32 compute "
+                      f"({cpu['output_tokens_per_second']:.3f} tokens/s). CPU load took {cpu['load_seconds']:.1f} s separately. "
+                      "The effect of changing quantization on quality remains unmeasured.")
+    report += section("Data sources and rights",
+                      "MeDAL was retrieved on 26 November and the selected prefixes were verified on 27 November 2026. "
+                      "Courtesy of the U.S. National Library of Medicine. PubMed/MEDLINE terms apply and individual "
+                      "abstracts can carry their own rights. The audit found no exact abstract or normalized input "
+                      "overlap with the 261 available fine-tuning records. The rules had previously seen the test "
+                      "prefix. Base-model pretraining overlap is unknown. "
+                      '<link href="https://zenodo.org/records/4482922" color="#08796e">MeDAL release</link>')
+    report += [p("MTSamples excerpts were accessed through a Kaggle mirror on 27 November for reference. Two were "
+                 "matched by passage hash against the publisher. The third was matched by title, category and ID. "
+                 "Source passages and derived outputs stay in the local review folder. "
+                 '<link href="https://www.mtsamples.com/site/pages/disclaimer.asp" color="#08796e">Publisher terms</link>'),
+               p("Qwen3-1.7B and Qwen2.5-7B-Instruct use Apache-2.0. The optional English-to-Bengali translator "
+                 "uses QuickMT's 185M model under CC BY 4.0, pinned for the 28 November experiments. "
+                 "Codex assisted with code, synthetic data and comparisons. NOTICE.md and AI_USE.md record usage. "
+                 '<link href="https://huggingface.co/quickmt/quickmt-en-bn/tree/89ed6abf2cf28b613b8302a164f3a45660efd39b" '
+                 'color="#08796e">QuickMT model and attribution</link>', "SmallMed")]
+    report += section("Reproduce the comparison",
+                      "Use the pinned adapters and input hashes in the MeDAL protocol and run "
+                      "artifacts/medpulse_medal_comparison.ipynb on a T4. The MTSamples grading summary, "
+                      "Bengali outputs and panel reviews are in eval/clinical/. Run demo.py from the project "
+                      "environment with local weights for offline review.")
+
+    card = [p("MedPulse clinical model card", "TitleMed"),
+            p("Qwen3-1.7B · 4-bit QLoRA pilots", "SectionMed")]
+    for title, content in (
+        ("Intended use",
+         "A clinician can compare an expansion or an English or Bengali discharge draft against the source note. "
+         "The offline demo is for fictional notes. It withholds unsupported instructions and identifies model "
+         "wording and Bengali source-template wording. Diagnosis, prescribing, dose calculation and interaction "
+         "checking fall outside its scope."),
+        ("Checkpoints and data",
+         "The default browser adapter used 36 steps on 30 distinct synthetic and public MeDAL records. "
+         "The abbreviation benchmark uses a separate 48-step adapter trained on 26 fictional examples and 12 "
+         "MeDAL records. The checkpoints use Qwen3-1.7B revision 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e "
+         "(Apache-2.0). Training used a Kaggle Tesla T4. The CPU translation option uses QuickMT (CC BY 4.0)."),
+        ("Abbreviation results",
+         f"The 48-step adapter matched {ratio(targeted_em)} ({targeted_em['value']:.1%}) on the first 150 "
+         "official MeDAL test records. Untuned Qwen2.5-7B-Instruct matched 20/150, untuned Qwen3-1.7B "
+         "and rules each matched 0/150. Candidate-authored Indian-practice accuracy is pending."),
+        ("Discharge results and risks",
+         "A raw Bengali model draft replaced a one-week clinic follow-up with a one-day interval. "
+         "The 36-step demo withheld all six MTSamples requests. Added-fact, omission and factual-consistency rates "
+         "await human grading of the five raw drafts from the separate 108-step model. The guarded Bengali CPU "
+         "route displayed 8/8 familiar cases and 0/8 unseen cases on 28 November. Revisiting those eight misses "
+         "yielded 8/8 on replay. On a fresh 29 November panel, correct eligible drafts rose from 3/8 to 5/8 "
+         "with zero wrong drafts shown and all four controls withheld. All five drafts used source templates. "
+         "Grading was AI-assisted. Final replay after a schedule check reproduced both panels. "
+         "See eval/clinical/named_clinic_followup_20261129/summary.json."),
+        ("Runtime and access",
+         f"The 48-step adapter used {gpu_peak:.2f} GiB peak Torch-reserved memory and generated "
+         f"{gpu['generation_tokens_per_second']:.2f} tokens/s on a 6 GB RTX 3050. The 36-step adapter generated "
+         f"{cpu['output_tokens_per_second']:.3f} tokens/s on an i5-13420H in a single two-thread NF4 CPU probe. "
+         "Local bundles are artifacts/medpulse_clinical_pilot.zip and artifacts/medpulse_targeted_pilot.zip. "
+         "See README.md for the offline demo and model versions."),
+    ):
+        card += [p(title, "SectionMed"), p(content)]
+
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    previews = ROOT / "tmp/pdfs"
+    previews.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=OUTPUT) as staging:
+        documents = (("healthcare_report_draft", "MedPulse clinical evaluation report", report, 4),
+                     ("healthcare_model_card_draft", "MedPulse clinical model card", card, 1))
+        for name, title, story, limit in documents:
+            target = OUTPUT / (name + ".pdf")
+            staged = Path(staging) / target.name
+            build(staged, story, date=DATE)
+            with pymupdf.open(staged) as pdf:
+                pdf.set_metadata({"title": title, "author": "MedPulse-AI project", "subject": "JD 3 Healthcare"})
+                pdf.saveIncr()
+                if not 1 <= len(pdf) <= limit or any(len(page.get_text()) < 100 for page in pdf):
+                    raise ValueError(f"{target.name} exceeds the page budget or has an empty page")
+                for index, page in enumerate(pdf, 1):
+                    page.get_pixmap(matrix=pymupdf.Matrix(1.2, 1.2)).save(previews / f"{name}-{index}.png")
+                print(f"{target.name}: {len(pdf)} {'page' if len(pdf) == 1 else 'pages'}")
+            staged.replace(target)
+
+
+if __name__ == "__main__":
+    main()

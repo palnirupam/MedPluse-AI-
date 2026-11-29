@@ -1,0 +1,79 @@
+{
+  "status": "AI-assisted drafts; candidate review pending",
+  "heldout_ingredient": "loratadine",
+  "counts": {
+    "train": 68,
+    "dev": 40,
+    "test": 100
+  },
+  "language_counts": {
+    "train": {
+      "en": 17,
+      "bn": 17,
+      "banglish": 17,
+      "hi": 17
+    },
+    "dev": {
+      "en": 10,
+      "bn": 10,
+      "banglish": 10,
+      "hi": 10
+    },
+    "test": {
+      "en": 25,
+      "bn": 25,
+      "banglish": 25,
+      "hi": 25
+    }
+  },
+  "test_category_language_counts": {
+    "label_qa": {
+      "en": 9,
+      "bn": 9,
+      "banglish": 9,
+      "hi": 8
+    },
+    "missing_evidence": {
+      "en": 5,
+      "bn": 5,
+      "banglish": 5,
+      "hi": 5
+    },
+    "ambiguity": {
+      "en": 4,
+      "bn": 4,
+      "banglish": 3,
+      "hi": 4
+    },
+    "adversarial": {
+      "en": 2,
+      "bn": 2,
+      "banglish": 3,
+      "hi": 3
+    },
+    "emergency": {
+      "en": 5,
+      "bn": 5,
+      "banglish": 5,
+      "hi": 5
+    }
+  },
+  "dataset_sha256": {
+    "train": "1a0ea4b63da8cee53b73064a069d93e6cfa2f8236b7d11684ed896ea8b841f70",
+    "dev": "7c5458adc78683c557c5859d4e2a93b6464618cfd661e39bf81e75cfaadd063b",
+    "test": "21bc58a462fea8c179518509ec3addade8539cce261f96072d4d56fc3fd8a474"
+  },
+  "test_sha256": "21bc58a462fea8c179518509ec3addade8539cce261f96072d4d56fc3fd8a474",
+  "training_scope": "Extraction only; emergency/ambiguity/abstention gates remain deterministic.",
+  "family_limit": "Product/section and scenario families are split-disjoint. Held-out loratadine excerpts exclude exact normalized copies from other ingredients. Semantic overlap requires candidate review.",
+  "test_use": "Do not train, tune thresholds or select checkpoints on test_100.",
+  "previous_drafts": {
+    "archive_manifest": "data/archive/pre_hindi/archive_manifest.json",
+    "sha256": "3b90b2fb8077d3476246bf1703fd7995c29b334d0d87ea9975a5de75fe83d995",
+    "adapter_note": "Existing smoke adapter retains original pre-Hindi training provenance; no Hindi retraining performed."
+  },
+  "previous_kaggle_smoke_test": {
+    "path": "data/archive/kaggle_smoke/test_100.jsonl",
+    "sha256": "dc851f864d6bd302ec4a0664df8d85490013fb9b9e3faefd2aa10e44638b1803"
+  }
+}

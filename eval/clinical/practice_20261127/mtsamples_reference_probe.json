@@ -1,0 +1,51 @@
+{
+  "checked_on": "2026-11-27",
+  "purpose": "Development check of local demo coverage on two targeted published instruction passages; no clinical grades.",
+  "source_notice": "https://www.mtsamples.com/site/pages/disclaimer.asp",
+  "entry_point": "clinical_ml.ClinicalPreview(models/clinical_kaggle_pilot), rewrite, en and bn",
+  "selection_method": "Use the first visible text block after the named bold section heading, excluding script/style. Select the single complete sentence containing the cue, split after sentence-final punctuation followed by whitespace, and normalize whitespace to one space. Hash the UTF-8 sentence.",
+  "cases": [
+    {
+      "publisher_id": "1295",
+      "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1295-Bronchiolitis+-+Discharge+Summary",
+      "section": "ADDITIONAL INSTRUCTIONS:",
+      "selection_cue": "return immediately",
+      "passage_sha256": "21497439e79c7d81d198b45041126febe0632da5fc6ef693743d1570aec39c5b",
+      "results": [
+        {
+          "language": "en",
+          "status": "needs_review",
+          "draft_shown": false,
+          "model_attempted": false
+        },
+        {
+          "language": "bn",
+          "status": "needs_review",
+          "draft_shown": false,
+          "model_attempted": false
+        }
+      ]
+    },
+    {
+      "publisher_id": "1923",
+      "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1923-Post+Thyroidectomy+-+Discharge+Summary",
+      "section": "HOSPITAL COURSE:",
+      "selection_cue": "follow up in the surgical office",
+      "passage_sha256": "992b7d95225543ed4100136665fd0edb39563b46032be938bcdd8dd4e320f3b1",
+      "results": [
+        {
+          "language": "en",
+          "status": "needs_review",
+          "draft_shown": false,
+          "model_attempted": false
+        },
+        {
+          "language": "bn",
+          "status": "needs_review",
+          "draft_shown": false,
+          "model_attempted": false
+        }
+      ]
+    }
+  ]
+}

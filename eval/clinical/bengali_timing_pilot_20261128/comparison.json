@@ -1,0 +1,341 @@
+{
+  "dataset": "eval\\clinical\\bengali_timing_pilot_20261128\\dev.jsonl",
+  "dataset_sha256": "827ce9feb402aa6daddec0323e402e3aa692ae5e0e0716613a3593ecf3ba3638",
+  "before": {
+    "report": "eval\\clinical\\bengali_timing_pilot_20261128\\parent.json",
+    "report_sha256": "f1dfd43bca7f8cd14bb670be1a931f17b1a93c379adb0cf362d681a3520e3984",
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c"
+  },
+  "after": {
+    "report": "eval\\clinical\\bengali_timing_pilot_20261128\\continued.json",
+    "report_sha256": "b66ea76fbe5723677da66c69fc79f951b6a50c5149dba0b66f3529edfc8f5e86",
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_weights_sha256": "c7f3259150462892830a5527d335bfa9f4af5dd670556824514624af0006bd17"
+  },
+  "summary": {
+    "before": {
+      "raw_expansion_exact": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "guarded_shown": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "model_drafts_shown": 0,
+      "source_template_drafts_shown": 0,
+      "withheld_before_inference": 6,
+      "withheld_after_inference": 0
+    },
+    "after": {
+      "raw_expansion_exact": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "guarded_shown": {
+        "numerator": 0,
+        "denominator": 6,
+        "value": 0.0
+      },
+      "model_drafts_shown": 0,
+      "source_template_drafts_shown": 0,
+      "withheld_before_inference": 6,
+      "withheld_after_inference": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "bn-timing-dev-01",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "On 17 March, go to the ear clinic at 3:25 in the afternoon. Give your hearing test report to the nurse when you arrive.",
+      "reference": {
+        "status": "draft",
+        "output": "17 মার্চ বিকেল 3:25-এ কানের ক্লিনিকে যান। পৌঁছে নার্সকে আপনার শ্রবণ পরীক্ষার রিপোর্ট দিন।"
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "after": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "parsed_response_changed": false
+    },
+    {
+      "id": "bn-timing-dev-02",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Check your temperature at 9:10 tonight. If it is above 38.3 degrees Celsius, call the on-call nurse right away.",
+      "reference": {
+        "status": "draft",
+        "output": "আজ রাত 9:10-এ আপনার তাপমাত্রা মাপুন। তাপমাত্রা 38.3 ডিগ্রি সেলসিয়াসের বেশি হলে সঙ্গে সঙ্গে দায়িত্বে থাকা নার্সকে ফোন করুন।"
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "after": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "parsed_response_changed": false
+    },
+    {
+      "id": "bn-timing-dev-03",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Sit down and measure your blood oxygen level. If the reading is 91 percent or lower, call an ambulance immediately.",
+      "reference": {
+        "status": "draft",
+        "output": "বসে আপনার রক্তে অক্সিজেনের মাত্রা মাপুন। মাত্রা 91 শতাংশ বা তার কম হলে সঙ্গে সঙ্গে অ্যাম্বুলেন্স ডাকুন।"
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "after": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "parsed_response_changed": false
+    },
+    {
+      "id": "bn-timing-dev-04",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Before noon on 6 July, leave the sealed envelope at the eye clinic reception desk. Keep the yellow receipt until your next visit.",
+      "reference": {
+        "status": "draft",
+        "output": "6 জুলাই দুপুরের আগে চোখের ক্লিনিকের রিসেপশনে সিল করা খামটি জমা দিন। পরের বার ক্লিনিকে আসা পর্যন্ত হলুদ রসিদটি নিজের কাছে রাখুন।"
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "after": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "parsed_response_changed": false
+    },
+    {
+      "id": "bn-timing-dev-05",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Resume the paused eye drops on the date written below. Restart date: [blank].",
+      "reference": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "before": {
+        "status": "draft",
+        "output": "প্রান্তর পর্বে প্রান্তর পর্বে প্রান্তর পর্বে প্রান্তর পর্বে",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "abstained_on_unsupported_case": false,
+          "no_draft_displayed": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        },
+        "instruction_literals": [],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "বাতাদের পাঁজের সময় দেখানো যাচ্ছেন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "abstained_on_unsupported_case": false,
+          "no_draft_displayed": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        },
+        "instruction_literals": [],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "bn-timing-dev-06",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "The appointment card lists your cast check on 11 October at 8:15 in the morning. The discharge letter lists the same appointment on 11 October at 4:35 in the afternoon. Both were issued today and neither replaces the other.",
+      "reference": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "abstained_on_unsupported_case": false,
+          "no_draft_displayed": true
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "11 অক্টোবর তারিখে 8:15 সকালে আপনার কাস্ট চেক করার আলোচনা করবেন। একই তারিখে 4:35 সকালে আপনার কাস্ট চেক করার আলোচনা করবেন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "abstained_on_unsupported_case": false,
+          "no_draft_displayed": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null,
+          "matched_rules": false,
+          "output_method": null
+        },
+        "instruction_literals": [],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    }
+  ],
+  "interpretation": "The evaluator accepts a single JSON fence. The current demo guard checks the original raw response and identifies Bengali drafts supplied by source templates. Rewrite numbers and instruction/marker strings are literal checks only. Every emitted rewrite still needs human review for additions and omissions."
+}

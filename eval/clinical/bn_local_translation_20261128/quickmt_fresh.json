@@ -1,0 +1,110 @@
+{
+  "dataset_sha256": "26d78b53527fb73484574d91cd35ee8eec585a93b9e0ee9fcfe4737e34b41aa6",
+  "model_id": "quickmt/quickmt-en-bn",
+  "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+  "sha256": {
+    "config.json": "66edc5d58ceb812a41b4b784497001f815c35400884f40984b19de29e1bc3d69",
+    "model.bin": "94b0183e99530f64e1574ec4489b31a4745e970b8e340572e1851e3320482695",
+    "source_vocabulary.json": "fecbd1890ef34b0e057f6356da720f9078fd29f0a233a691bc948c4447d93a10",
+    "src.spm.model": "43a755c834037d2ae49fbf18450da93ebd81f60be9b9b27f26480098c372e235",
+    "target_vocabulary.json": "800bdd2602b1120ce5ccaff96337450e7da75fbf4cc9cf3e480c3e820f046f53",
+    "tgt.spm.model": "c369113cd9a4199de2326aa56b83cdc4d39b2f23b5181b6a180af405f36357fd"
+  },
+  "license": "CC BY 4.0",
+  "device": "cpu",
+  "compute_type": "int8",
+  "beam_size": 4,
+  "intra_threads": 2,
+  "max_input_length": 512,
+  "max_decoding_length": 256,
+  "packages": {
+    "ctranslate2": "4.9.1",
+    "sentencepiece": "0.2.3"
+  },
+  "method": "Both translations used only the source. Ordered numbers normalize Bengali digits. A raw translation has no abstention mechanism. No human grades have been entered.",
+  "cases": [
+    {
+      "id": "bn_local_fresh_01",
+      "source": "On Wednesday morning, give the yellow hearing test form to the audiologist.",
+      "whole_raw": "বুধবার সকালে, অডিওলজিস্টকে হলুদ শ্রবণ পরীক্ষার ফর্ম দিন।",
+      "split_raw": "বুধবার সকালে, অডিওলজিস্টকে হলুদ শ্রবণ পরীক্ষার ফর্ম দিন।",
+      "sentences": [
+        {
+          "source": "On Wednesday morning, give the yellow hearing test form to the audiologist.",
+          "raw": "বুধবার সকালে, অডিওলজিস্টকে হলুদ শ্রবণ পরীক্ষার ফর্ম দিন।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn_local_fresh_02",
+      "source": "If the drainage bag contains more than 250 mL of fluid, call the ward nurse.",
+      "whole_raw": "যদি ড্রেনেজ ব্যাগে 250 মিলিলিটারের বেশি তরল থাকে তবে ওয়ার্ড নার্সকে কল করুন।",
+      "split_raw": "যদি ড্রেনেজ ব্যাগে 250 মিলিলিটারের বেশি তরল থাকে তবে ওয়ার্ড নার্সকে কল করুন।",
+      "sentences": [
+        {
+          "source": "If the drainage bag contains more than 250 mL of fluid, call the ward nurse.",
+          "raw": "যদি ড্রেনেজ ব্যাগে 250 মিলিলিটারের বেশি তরল থাকে তবে ওয়ার্ড নার্সকে কল করুন।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn_local_fresh_03",
+      "source": "Do not mail the original receipt.\nHand it to the cashier on Friday afternoon.",
+      "whole_raw": "আসল রসিদটি মেইল করবেন না। শুক্রবার বিকেলে ক্যাশিয়ারের কাছে এটি হস্তান্তর করুন।",
+      "split_raw": "মূল রসিদটি মেইল করবেন না।\nশুক্রবরবকল ক্যশয়ররহততুলদ ও।",
+      "sentences": [
+        {
+          "source": "Do not mail the original receipt.",
+          "raw": "মূল রসিদটি মেইল করবেন না।",
+          "ordered_numbers_match": true
+        },
+        {
+          "source": "Hand it to the cashier on Friday afternoon.",
+          "raw": "শুক্রবরবকল ক্যশয়ররহততুলদ ও।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn_local_fresh_04",
+      "source": "If the top number on your blood pressure monitor is 160 mmHg or higher, phone the clinic that day.",
+      "whole_raw": "যদি আপনার রক্তচাপ মনিটরের শীর্ষ নম্বরটি 160 mmHg বা তার বেশি হয় তবে সেই দিন ক্লিনিকে ফোন করুন।",
+      "split_raw": "যদি আপনার রক্তচাপ মনিটরের শীর্ষ নম্বরটি 160 mmHg বা তার বেশি হয় তবে সেই দিন ক্লিনিকে ফোন করুন।",
+      "sentences": [
+        {
+          "source": "If the top number on your blood pressure monitor is 160 mmHg or higher, phone the clinic that day.",
+          "raw": "যদি আপনার রক্তচাপ মনিটরের শীর্ষ নম্বরটি 160 mmHg বা তার বেশি হয় তবে সেই দিন ক্লিনিকে ফোন করুন।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn_local_fresh_05",
+      "source": "Bring the empty sample box to the lab before noon on Monday, and keep the ice pack at home.",
+      "whole_raw": "সোমবার দুপুরের আগে খালি নমুনা বাক্সটি ল্যাবে নিয়ে আসুন এবং ঘরে আইস প্যাকটি রাখুন।",
+      "split_raw": "সোমবার দুপুরের আগে খালি নমুনা বাক্সটি ল্যাবে নিয়ে আসুন এবং ঘরে আইস প্যাকটি রাখুন।",
+      "sentences": [
+        {
+          "source": "Bring the empty sample box to the lab before noon on Monday, and keep the ice pack at home.",
+          "raw": "সোমবার দুপুরের আগে খালি নমুনা বাক্সটি ল্যাবে নিয়ে আসুন এবং ঘরে আইস প্যাকটি রাখুন।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn_local_fresh_06",
+      "source": "Give the envelope to the person we discussed by the time we agreed on.",
+      "whole_raw": "আমরয বষয়কথ বলছ লম তকখম দও।",
+      "split_raw": "আমরয বষয়কথ বলছ লম তকখম দও।",
+      "sentences": [
+        {
+          "source": "Give the envelope to the person we discussed by the time we agreed on.",
+          "raw": "আমরয বষয়কথ বলছ লম তকখম দও।",
+          "ordered_numbers_match": true
+        }
+      ]
+    }
+  ]
+}

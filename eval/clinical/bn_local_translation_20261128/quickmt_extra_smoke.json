@@ -1,0 +1,9 @@
+{
+  "method": "Raw machine translation for fictional-note research; clinically unreviewed.",
+  "model_id": "quickmt/quickmt-en-bn",
+  "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+  "source": "Bring the paper to reception on Thursday evening.",
+  "raw_bengali": "বৃহস্পতিবার বিকেলের মধ্যে কাগজ জমা দিতে হবে।",
+  "scope": "Separate, post-freeze single-input CLI smoke. Excluded from counts on both frozen datasets.",
+  "source_comparison": "The model changed the evening visit to an afternoon deadline and omitted reception."
+}

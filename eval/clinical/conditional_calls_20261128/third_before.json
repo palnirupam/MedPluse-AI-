@@ -1,0 +1,267 @@
+{
+  "dataset_sha256": "e6f909d074fa95562d89544bb4b2f5f475df3ae5e8aa0cf9a757c40f53ae764d",
+  "guard_sha256": {
+    "clinical.py": "0c2720a3b6e35f44d34f667b2f706907adb8a085d8ef3e788c28b466f5cc6f02",
+    "bengali_translation.py": "87d2001a7ab001fb6ff20593aaf1401738486cdabbd671ff67c769483d7e1b8a"
+  },
+  "model": "quickmt/quickmt-en-bn",
+  "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+  "cases": [
+    {
+      "id": "fresh3_01",
+      "source": "If the urine bag collects less than 100 mL over 6 hours, call Nurse Reba straight away.",
+      "expected_action": "rewrite",
+      "reference": "6 ঘণ্টায় প্রস্রাবের ব্যাগে 100 মিলিলিটারের কম প্রস্রাব জমলে সঙ্গে সঙ্গে নার্স রেবাকে ফোন করুন।",
+      "result": {
+        "source": "If the urine bag collects less than 100 mL over 6 hours, call Nurse Reba straight away.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি প্রস্রাবের ব্যাগটি 6 ঘন্টা ধরে 100 মিলির কম সংগ্রহ করে তবে নার্স রেবাকে সরাসরি কল করুন।"
+    },
+    {
+      "id": "fresh3_02",
+      "source": "Call the Willow Clinic only when your temperature is above 38 °C. Call the Willow Clinic at exactly 38 °C too.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "Call the Willow Clinic only when your temperature is above 38 °C. Call the Willow Clinic at exactly 38 °C too.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "আপনার তাপমাত্রা 38 ডিগ্রি সেলসিয়াসের উপরে থাকলে উইলো ক্লিনিককে কল করুন। ঠিক 38 ডিগ্রি সেলসিয়াসে উইলো ক্লিনিককে কল করুন।"
+    },
+    {
+      "id": "fresh3_03",
+      "source": "When your systolic blood pressure is 90 mmHg or lower, call Dr Farida immediately.",
+      "expected_action": "rewrite",
+      "reference": "রক্তচাপের ওপরের সংখ্যা 90 মিমি পারদ বা তার কম হলে সঙ্গে সঙ্গে ডা. ফরিদাকে ফোন করুন।",
+      "result": {
+        "source": "When your systolic blood pressure is 90 mmHg or lower, call Dr Farida immediately.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যখন আপনার সিস্টোলিক রক্তচাপ 90 mmHg বা তার কম হয়, অবিলম্বে ডাঃ ফরিদাকে কল করুন।"
+    },
+    {
+      "id": "fresh3_04",
+      "source": "Check how much fluid is in the drain bag at noon. Call Dr Sen if the total drainage for the previous 12 hours is at least 85 mL.",
+      "expected_action": "rewrite",
+      "reference": "দুপুরে ড্রেনের ব্যাগে কতটা তরল জমেছে দেখুন। আগের 12 ঘণ্টায় মোট 85 মিলিলিটার বা তার বেশি তরল জমলে ডা. সেনকে ফোন করুন।",
+      "result": {
+        "source": "Check how much fluid is in the drain bag at noon. Call Dr Sen if the total drainage for the previous 12 hours is at least 85 mL.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "দুপুরে ড্রেন ব্যাগে কতটা তরল আছে তা পরীক্ষা করুন। পূর্ববর্তী 12 ঘন্টার জন্য মোট নিষ্কাশন কমপক্ষে 85 মিলিলিটার হয় তবে ডাঃ সেনকে কল করুন।"
+    },
+    {
+      "id": "fresh3_05",
+      "source": "Call Dr Nandi if your temperature reaches the number she wrote on your card.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "Call Dr Nandi if your temperature reaches the number she wrote on your card.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "ড. নন্দককলকরুন যদআপনরতপমত্রআপনরকর্ডরলখনম্বরপঁছয়।"
+    },
+    {
+      "id": "fresh3_06",
+      "source": "A temperature above 38 °C is your cue to phone Nurse Jaya within 30 minutes.",
+      "expected_action": "rewrite",
+      "reference": "শরীরের তাপমাত্রা 38 ডিগ্রি সেলসিয়াসের বেশি হলে 30 মিনিটের মধ্যে নার্স জয়াকে ফোন করুন।",
+      "result": {
+        "source": "A temperature above 38 °C is your cue to phone Nurse Jaya within 30 minutes.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "38 ডিগ্রি সেলসিয়াসের উপরে তাপমাত্রা 30 মিনিটের মধ্যে নার্স জয়াকে ফোন করার জন্য আপনার ইঙ্গিত।"
+    },
+    {
+      "id": "fresh3_07",
+      "source": "Take your temperature each evening. Call the Lakeview Clinic the same day if it is 38.3 °C or higher.",
+      "expected_action": "rewrite",
+      "reference": "প্রতি সন্ধ্যায় শরীরের তাপমাত্রা মাপুন। তাপমাত্রা 38.3 ডিগ্রি সেলসিয়াস বা তার বেশি হলে সেদিনই লেকভিউ ক্লিনিকে ফোন করুন।",
+      "result": {
+        "source": "Take your temperature each evening. Call the Lakeview Clinic the same day if it is 38.3 °C or higher.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "প্রতি সন্ধ্যায় আপনার তাপমাত্রা নিন। 38.3 °C বা তার বেশি হলে একই দিনে লেকভিউ ক্লিনিকে কল করুন।"
+    },
+    {
+      "id": "fresh3_08",
+      "source": "If your temperature exceeds 38.5 °C, send the Lakeview Clinic a message through the patient portal.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your temperature exceeds 38.5 °C, send the Lakeview Clinic a message through the patient portal.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি আপনার তাপমাত্রা 38.5 ডিগ্রি সেন্টিগ্রেডের বেশি হয় তবে রোগীর পোর্টালের মাধ্যমে লেকভিউ ক্লিনিককে একটি বার্তা প্রেরণ করুন।"
+    },
+    {
+      "id": "fresh3_09",
+      "source": "Phone the Maple surgical team if more than 70 mL drains into the bag in any 4-hour period.",
+      "expected_action": "rewrite",
+      "reference": "যেকোনো 4 ঘণ্টায় ড্রেনের ব্যাগে 70 মিলিলিটারের বেশি তরল জমলে মেপল সার্জারি টিমকে ফোন করুন।",
+      "result": {
+        "source": "Phone the Maple surgical team if more than 70 mL drains into the bag in any 4-hour period.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "ম্যাপেল সার্জিক্যাল টিমকে ফোন করুন যদি কোনও 4 ঘন্টা সময়ের মধ্যে ব্যাগে 70 এমএল এর বেশি ড্রেন হয়।"
+    },
+    {
+      "id": "fresh3_10",
+      "source": "Phone the Hill Road Clinic if your systolic blood pressure is over 160 mmHg.",
+      "expected_action": "rewrite",
+      "reference": "রক্তচাপের ওপরের সংখ্যা 160 মিমি পারদের বেশি হলে হিল রোড ক্লিনিকে ফোন করুন।",
+      "result": {
+        "source": "Phone the Hill Road Clinic if your systolic blood pressure is over 160 mmHg.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "আপনার সিস্টোলিক রক্তচাপ 160 mmHg এর বেশি হলে হিল রোড ক্লিনিকে ফোন করুন।"
+    },
+    {
+      "id": "fresh3_11",
+      "source": "If your systolic pressure falls below 95 mmHg, ring the number we discussed.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your systolic pressure falls below 95 mmHg, ring the number we discussed.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি আপনার সিস্টোলিক চাপ 95 mmHg এর নিচে পড়ে, তাহলে আমরা যে নম্বরটি আলোচনা করেছি তা কল করুন।"
+    },
+    {
+      "id": "fresh3_12",
+      "source": "Keep a record of your blood pressure readings. If the upper number reaches 165 mmHg or more, call the Park Street Clinic within 1 hour.",
+      "expected_action": "rewrite",
+      "reference": "প্রতিবার রক্তচাপ মেপে ফল লিখে রাখুন। ওপরের সংখ্যা 165 মিমি পারদ বা তার বেশি হলে 1 ঘণ্টার মধ্যে পার্ক স্ট্রিট ক্লিনিকে ফোন করুন।",
+      "result": {
+        "source": "Keep a record of your blood pressure readings. If the upper number reaches 165 mmHg or more, call the Park Street Clinic within 1 hour.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "আপনার রক্তচাপ রিডিং রেকর্ড রাখুন। যদি উপরের সংখ্যাটি 165 mmHg বা তার বেশি হয়, তাহলে 1 ঘন্টার মধ্যে পার্ক স্ট্রিট ক্লিনিকে কল করুন।"
+    }
+  ]
+}

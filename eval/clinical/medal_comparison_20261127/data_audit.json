@@ -1,0 +1,241 @@
+{
+  "verified_date": "2026-11-27",
+  "source": "https://zenodo.org/records/4482922",
+  "doi": "10.5281/zenodo.4482922",
+  "attribution": "Courtesy of the U.S. National Library of Medicine",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_pubmed.html",
+  "official_split_counts": {
+    "train": 3000000,
+    "test": 1000000,
+    "validation": 1000000,
+    "full": 14393619
+  },
+  "official_metadata_urls": [
+    "https://huggingface.co/datasets/McGill-NLP/medal/raw/1b7eb6a1b85ce9849238b5aaac70d1f97a9f04b5/README.md",
+    "https://datasets-server.huggingface.co/size?dataset=bigbio%2Fmedal&config=medal_source"
+  ],
+  "sample_selection": "First N original records per split. Context includes up to 48 tokens on each side of the marked LOCATION.",
+  "maximum_requested_bytes_per_zenodo_csv": 2097152,
+  "sample_verification": "New bounded requests reproduced all three recorded complete-line prefix hashes and the local JSONL bytes. tmp/medal/manifest.json and eval/clinical/kaggle_medal_pilot_manifest.json agree on split counts, JSONL hashes and prefix hashes.",
+  "splits": {
+    "train": {
+      "rows": 150,
+      "jsonl_sha256": "5e3d8231e5f09e0c2bc0d008d58c1e4740998c1043b26aa41ef06bb22daf9404",
+      "zenodo_file": "train.csv",
+      "zenodo_complete_lines_prefix_sha256": "80c40ac015bbe106cc1c82442047fa1250dee7d3bbad340c57d11768c5aba232",
+      "unique_abstract_ids": 150,
+      "unique_normalized_full_abstracts": 150,
+      "unique_abbreviations_case_sensitive": 141,
+      "unique_abbreviations_casefolded": 141,
+      "reference_phrase_present_in_context_excluding_marker_rows": 19
+    },
+    "dev": {
+      "rows": 150,
+      "jsonl_sha256": "2eebe6652ae9d1d45a169ec842a0359d820f4eb9dfc2a9ac45850eea783bedda",
+      "zenodo_file": "valid.csv",
+      "zenodo_complete_lines_prefix_sha256": "d366b69b39ba72d8e408d647d8202c2e2908dae2306fcc3bfb05833cff4d8dc5",
+      "unique_abstract_ids": 150,
+      "unique_normalized_full_abstracts": 150,
+      "unique_abbreviations_case_sensitive": 140,
+      "unique_abbreviations_casefolded": 139,
+      "reference_phrase_present_in_context_excluding_marker_rows": 11
+    },
+    "test": {
+      "rows": 150,
+      "jsonl_sha256": "6a7cae11333827d9023aea393f2e2312bc2f9fc9b4aee06cc54abcf1ab211d25",
+      "zenodo_file": "test.csv",
+      "zenodo_complete_lines_prefix_sha256": "7bb215bf54417c77ea6cf5436b90d18d9784724904984b98f9704ae7cbd986f2",
+      "unique_abstract_ids": 150,
+      "unique_normalized_full_abstracts": 150,
+      "unique_abbreviations_case_sensitive": 137,
+      "unique_abbreviations_casefolded": 136,
+      "reference_phrase_present_in_context_excluding_marker_rows": 17
+    }
+  },
+  "extra_train": {
+    "manifest": "data/clinical/sources/hf_medal_train.json",
+    "jsonl_sha256": "e99822fcc707b85859eb8b7dd4472a91efe54c1e0889048d8134969045b33eed",
+    "rows": 20,
+    "hf_revision": "652a8b920d5a174dfcdaeb7b655b133d11e21ab1",
+    "verification": "All 100 BigBio train records at offsets 150?249 matched the Zenodo train records in order after conversion. All 20 selected records reserialized to exactly the saved JSONL bytes."
+  },
+  "checks": {
+    "normalization": "scripts/build_clinical_datasets.py::signature applies Unicode casefold, then joins successive regex word tokens with single spaces. The reference-phrase count tests a contiguous sequence of normalized tokens after removing the bracketed target. Each row had one marker containing its recorded abbreviation.",
+    "exact_identifiers": [
+      "row_id",
+      "family",
+      "source_record",
+      "normalized_context",
+      "normalized_full_abstract_sha256"
+    ],
+    "source_record_definition": "Original MeDAL abstract ID and zero-based token location, independent of the split-prefixed row ID. Full-abstract hashes cover the normalized source document before excerpting.",
+    "shared_exact_identifiers_between_any_two_public_batches": 0,
+    "public_batches": [
+      "train",
+      "dev",
+      "test",
+      "extra_train"
+    ],
+    "unique_rows_in_union_of_all_candidate_training_input_files": 261,
+    "training_input_rows_by_file": {
+      "data/clinical/train.jsonl": 37,
+      "tmp/medal/train.jsonl": 150,
+      "data/clinical/targeted_pilot_20261127/train.jsonl": 26,
+      "tmp/hf_medal_clinical_train/train.jsonl": 20,
+      "data/clinical/bengali_focused_pilot_20261127/train.jsonl": 28
+    },
+    "shared_exact_identifiers_all_training_inputs_vs_either_eval_split": 0,
+    "shared_exact_identifiers_each_adapter_training_lineage_vs_either_eval_split": 0,
+    "maximum_context_jaccard_using_sets_of_five_consecutive_normalized_tokens": {
+      "all_train_inputs_vs_dev": 0.021505,
+      "all_train_inputs_vs_test": 0.010526,
+      "dev_vs_test": 0.018987
+    },
+    "optimizer_sources": "Recorded optimizer_example_ids agree with examples_used and are resolved against the recorded training-input file hashes. The smoke checkpoint records only the three unique IDs for its three updates. The 60-step parent metadata and weights match their recorded SHA-256. Its rehearsal input is the targeted training JSONL with Bengali rows excluded, reserialized with the project JSONL formatter and verified against the recorded input hash."
+  },
+  "adapters": {
+    "clinical_kaggle_smoke": {
+      "training_metadata_sha256": "aeb838839ae1bbd54a4c9aa6effe5be622548eee895dcdaacda07c915282c96d",
+      "adapter_weights_sha256": "657be51808477bef6af065104624b924a7eb8a693b9c353e141a17e5f42d5d52",
+      "training_inputs": [
+        "data/clinical/train.jsonl"
+      ],
+      "parent_adapter": null,
+      "optimizer_steps_direct": 3,
+      "unique_rows_direct": 3,
+      "unique_families_direct": 2,
+      "medal_optimizer_steps_direct": 0,
+      "medal_optimizer_row_ids_direct": [],
+      "unique_rows_including_ancestors": 3,
+      "unique_families_including_ancestors": 2,
+      "unique_medal_abstracts_including_ancestors": 0,
+      "heldout_rows_with_training_abbreviation_or_pair_including_ancestors": {
+        "dev": {
+          "abbreviation": 0,
+          "same_abbreviation_and_expansion": 0
+        },
+        "test": {
+          "abbreviation": 0,
+          "same_abbreviation_and_expansion": 0
+        }
+      }
+    },
+    "clinical_kaggle_pilot": {
+      "training_metadata_sha256": "b631edfce8eb4e577befa6621874c16b75d97211c8dec20b874fd7772d6f5534",
+      "adapter_weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+      "training_inputs": [
+        "data/clinical/train.jsonl",
+        "tmp/medal/train.jsonl"
+      ],
+      "parent_adapter": null,
+      "optimizer_steps_direct": 36,
+      "unique_rows_direct": 30,
+      "unique_families_direct": 24,
+      "medal_optimizer_steps_direct": 9,
+      "medal_optimizer_row_ids_direct": [
+        "medal-train-11515216-96",
+        "medal-train-13055749-33",
+        "medal-train-13243755-33",
+        "medal-train-1727553-69",
+        "medal-train-2013443-22",
+        "medal-train-2618666-34",
+        "medal-train-6564535-224",
+        "medal-train-8193445-25",
+        "medal-train-9401264-38"
+      ],
+      "unique_rows_including_ancestors": 30,
+      "unique_families_including_ancestors": 24,
+      "unique_medal_abstracts_including_ancestors": 9,
+      "heldout_rows_with_training_abbreviation_or_pair_including_ancestors": {
+        "dev": {
+          "abbreviation": 0,
+          "same_abbreviation_and_expansion": 0
+        },
+        "test": {
+          "abbreviation": 0,
+          "same_abbreviation_and_expansion": 0
+        }
+      }
+    },
+    "clinical_kaggle_targeted_pilot": {
+      "training_metadata_sha256": "4102f375e9d5b45248019fd0b7e11862f7b553c9cc4848609fd99e9efa6fa8fa",
+      "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+      "training_inputs": [
+        "data/clinical/targeted_pilot_20261127/train.jsonl",
+        "tmp/hf_medal_clinical_train/train.jsonl"
+      ],
+      "parent_adapter": null,
+      "optimizer_steps_direct": 48,
+      "unique_rows_direct": 38,
+      "unique_families_direct": 31,
+      "medal_optimizer_steps_direct": 12,
+      "medal_optimizer_row_ids_direct": [
+        "medal-train-10501485-25",
+        "medal-train-11397282-28",
+        "medal-train-11917224-18",
+        "medal-train-12386560-0",
+        "medal-train-14406480-88",
+        "medal-train-16153301-7",
+        "medal-train-3149071-127",
+        "medal-train-4327226-141",
+        "medal-train-7020320-79",
+        "medal-train-7263145-98",
+        "medal-train-7649636-3",
+        "medal-train-8853416-103"
+      ],
+      "unique_rows_including_ancestors": 38,
+      "unique_families_including_ancestors": 31,
+      "unique_medal_abstracts_including_ancestors": 12,
+      "heldout_rows_with_training_abbreviation_or_pair_including_ancestors": {
+        "dev": {
+          "abbreviation": 4,
+          "same_abbreviation_and_expansion": 1
+        },
+        "test": {
+          "abbreviation": 0,
+          "same_abbreviation_and_expansion": 0
+        }
+      }
+    },
+    "clinical_kaggle_bengali_pilot": {
+      "training_metadata_sha256": "deef801b3cdc343a60f3a15c561ad2efdc0f244e33cc22f6ccc327219cf1ad6b",
+      "adapter_weights_sha256": "211bf2e7f5a5ed14f4d88208dcd254003d984e304793934def293a23ec19ee3b",
+      "training_inputs": [
+        "data/clinical/bengali_focused_pilot_20261127/train.jsonl",
+        "targeted_train_excluding_bengali",
+        "tmp/hf_medal_clinical_train/train.jsonl"
+      ],
+      "parent_adapter": "clinical_kaggle_targeted_pilot",
+      "optimizer_steps_direct": 60,
+      "unique_rows_direct": 48,
+      "unique_families_direct": 48,
+      "medal_optimizer_steps_direct": 6,
+      "medal_optimizer_row_ids_direct": [
+        "medal-train-11917224-18",
+        "medal-train-3149071-127",
+        "medal-train-4327226-141",
+        "medal-train-7263145-98",
+        "medal-train-7649636-3",
+        "medal-train-8853416-103"
+      ],
+      "unique_rows_including_ancestors": 66,
+      "unique_families_including_ancestors": 59,
+      "unique_medal_abstracts_including_ancestors": 12,
+      "heldout_rows_with_training_abbreviation_or_pair_including_ancestors": {
+        "dev": {
+          "abbreviation": 4,
+          "same_abbreviation_and_expansion": 1
+        },
+        "test": {
+          "abbreviation": 0,
+          "same_abbreviation_and_expansion": 0
+        }
+      }
+    }
+  },
+  "scope_limits": [
+    "The deterministic prefixes cover 150/1,000,000 validation rows and 150/1,000,000 test rows. They provide no random-sampling guarantee.",
+    "The 36-step trainer loaded these exact dev/test files to validate split separation. Only train rows reach optimizer updates. A previous tmp/medal/rules_test.json exists. This test prefix has prior project exposure.",
+    "Different abstracts can share a short form, its expansion, or a naturally occurring answer phrase. The checks cover the available local fine-tuning files. Semantic paraphrases, other official records and unknown base-model pretraining content remain outside the audit."
+  ]
+}

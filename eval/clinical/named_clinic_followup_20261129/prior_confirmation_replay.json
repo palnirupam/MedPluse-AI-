@@ -1,0 +1,242 @@
+{
+  "dataset_sha256": "057ab28ec2eb3f1c8dea2a4acef869809fea1033232a9fe1a27497a90d4c7bb3",
+  "guard_sha256": {
+    "clinical.py": "e3b207fd93e6fc764181d670b8aa8c266466c8b8b019f5d86606ec4a1f5dc22b",
+    "bengali_translation.py": "10608422f45069433b8262d769c364b8dd69185c221c0d0c33ae251eed271694"
+  },
+  "model": "quickmt/quickmt-en-bn",
+  "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+  "cases": [
+    {
+      "id": "nc-confirm-01",
+      "source": "Take your temperature when you wake up. If it is 38.1°C or higher, call Reedbank Clinic by 11:30 that morning.",
+      "expected_action": "rewrite",
+      "reference": "ঘুম থেকে উঠে তাপমাত্রা মাপুন। তাপমাত্রা 38.1°C বা তার বেশি হলে সেদিন সকাল 11:30টার মধ্যে Reedbank Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "Take your temperature when you wake up. If it is 38.1°C or higher, call Reedbank Clinic by 11:30 that morning.",
+        "status": "draft",
+        "output": "ঘুম থেকে ওঠার সময় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.1°C বা তার বেশি হলে সেদিন সকাল 11:30টার মধ্যে Reedbank ক্লিনিকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "nc-confirm-02",
+      "source": "If the top number on your blood pressure reading (the systolic pressure) is below 90 mmHg, phone Hazel Quay Team immediately.",
+      "expected_action": "rewrite",
+      "reference": "রক্তচাপের ওপরের সংখ্যাটি (সিস্টোলিক চাপ) 90 মিমি পারদের নিচে হলে সঙ্গে সঙ্গে Hazel Quay Team-কে ফোন করুন।",
+      "result": {
+        "source": "If the top number on your blood pressure reading (the systolic pressure) is below 90 mmHg, phone Hazel Quay Team immediately.",
+        "status": "draft",
+        "output": "সিস্টোলিক রক্তচাপ (ওপরের সংখ্যা) 90 mmHg-এর কম হলে সঙ্গে সঙ্গে Hazel Quay দলকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "nc-confirm-03",
+      "source": "Add up the fluid collected from your drain between 08:00 and 16:00. Call Saffron Gate Clinic if the total is over 75 mL.",
+      "expected_action": "rewrite",
+      "reference": "08:00 থেকে 16:00 পর্যন্ত আপনার ড্রেনে জমা তরলের মোট পরিমাণ হিসাব করুন। মোট পরিমাণ 75 মিলিলিটারের বেশি হলে Saffron Gate Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "Add up the fluid collected from your drain between 08:00 and 16:00. Call Saffron Gate Clinic if the total is over 75 mL.",
+        "status": "draft",
+        "output": "08:00 থেকে 16:00 পর্যন্ত ড্রেন থেকে বের হওয়া তরলের মোট পরিমাণ হিসাব করুন।\nড্রেন থেকে বের হওয়া তরলের মোট পরিমাণ 75 mL-এর বেশি হলে Saffron Gate ক্লিনিকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "nc-confirm-04",
+      "source": "If an evening temperature reading is above 38.0°C, call Otterwick Clinic within 1 hour of that reading.",
+      "expected_action": "rewrite",
+      "reference": "সন্ধ্যায় তাপমাত্রা মেপে 38.0°C-এর বেশি পেলে, মাপার সময় থেকে 1 ঘণ্টার মধ্যে Otterwick Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "If an evening temperature reading is above 38.0°C, call Otterwick Clinic within 1 hour of that reading.",
+        "status": "draft",
+        "output": "সন্ধ্যায় মাপা তাপমাত্রা 38.0°C-এর বেশি হলে মাপার সময় থেকে 1 ঘণ্টার মধ্যে Otterwick ক্লিনিকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "nc-confirm-05",
+      "source": "At 09:00, measure your blood pressure. If the systolic number is 160 mmHg or higher, call North Loom Clinic before 10:00 that morning. If your temperature reaches 38.3°C or higher at any time, call North Loom Clinic immediately.",
+      "expected_action": "rewrite",
+      "reference": "09:00টায় রক্তচাপ মাপুন। সিস্টোলিক চাপ 160 মিমি পারদ বা তার বেশি হলে সেদিন সকাল 10:00টার আগে North Loom Clinic-এ ফোন করুন। যেকোনো সময় তাপমাত্রা 38.3°C বা তার বেশি হলে সঙ্গে সঙ্গে North Loom Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "At 09:00, measure your blood pressure. If the systolic number is 160 mmHg or higher, call North Loom Clinic before 10:00 that morning. If your temperature reaches 38.3°C or higher at any time, call North Loom Clinic immediately.",
+        "status": "draft",
+        "output": "09:00-এ রক্তচাপ মাপুন।\nসিস্টোলিক রক্তচাপ (ওপরের সংখ্যা) 160 mmHg বা তার বেশি হলে সেদিন সকাল 10:00টার আগে North Loom ক্লিনিকে ফোন করুন।\nযেকোনো সময় তাপমাত্রা 38.3°C বা তার বেশি হলে সঙ্গে সঙ্গে North Loom ক্লিনিকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "nc-confirm-06",
+      "source": "For the drain, call Copper Elm Team if more than 50 mL collects in 4 hours. For a systolic blood pressure under 95 mmHg, call Copper Elm Team within 30 minutes of the reading.",
+      "expected_action": "rewrite",
+      "reference": "4 ঘণ্টায় ড্রেনে 50 মিলিলিটারের বেশি তরল জমলে Copper Elm Team-কে ফোন করুন। সিস্টোলিক রক্তচাপ 95 মিমি পারদের নিচে হলে মাপার সময় থেকে 30 মিনিটের মধ্যে Copper Elm Team-কে ফোন করুন।",
+      "result": {
+        "source": "For the drain, call Copper Elm Team if more than 50 mL collects in 4 hours. For a systolic blood pressure under 95 mmHg, call Copper Elm Team within 30 minutes of the reading.",
+        "status": "draft",
+        "output": "ড্রেন থেকে বের হওয়া তরলের পরিমাণ 4 ঘণ্টায় 50 mL-এর বেশি হলে Copper Elm দলকে ফোন করুন।\nসিস্টোলিক রক্তচাপ (ওপরের সংখ্যা) 95 mmHg-এর কম হলে মাপার সময় থেকে 30 মিনিটের মধ্যে Copper Elm দলকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "nc-confirm-07",
+      "source": "If your temperature is at least 38.2°C when you check it at noon, phone Fernwake Clinic by 14:00 the same day. Phone Fernwake Clinic before 19:30 the same day if the drain collects 80 mL or more between noon and 18:00.",
+      "expected_action": "rewrite",
+      "reference": "দুপুরে তাপমাত্রা মেপে 38.2°C বা তার বেশি পেলে সেদিনই 14:00টার মধ্যে Fernwake Clinic-এ ফোন করুন। দুপুর থেকে 18:00 পর্যন্ত ড্রেনে 80 মিলিলিটার বা তার বেশি তরল জমলে সেদিনই 19:30টার আগে Fernwake Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "If your temperature is at least 38.2°C when you check it at noon, phone Fernwake Clinic by 14:00 the same day. Phone Fernwake Clinic before 19:30 the same day if the drain collects 80 mL or more between noon and 18:00.",
+        "status": "draft",
+        "output": "দুপুরে মাপা তাপমাত্রা 38.2°C বা তার বেশি হলে সেদিন 14:00-এর মধ্যে Fernwake ক্লিনিকে ফোন করুন।\nড্রেন থেকে বের হওয়া তরলের পরিমাণ দুপুর থেকে 18:00 পর্যন্ত 80 mL বা তার বেশি হলে সেদিন 19:30-এর আগে Fernwake ক্লিনিকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "nc-confirm-08",
+      "source": "Call Mallow Ridge Team right away if your drain collects over 100 mL in 2 hours. If the upper (systolic) blood pressure reading is above 170 mmHg after you sit quietly for 5 minutes, call Mallow Ridge Team.",
+      "expected_action": "rewrite",
+      "reference": "2 ঘণ্টায় আপনার ড্রেনে 100 মিলিলিটারের বেশি তরল জমলে সঙ্গে সঙ্গে Mallow Ridge Team-কে ফোন করুন। 5 মিনিট চুপচাপ বসে থাকার পর রক্তচাপ মেপে ওপরের সংখ্যাটি (সিস্টোলিক চাপ) 170 মিমি পারদের বেশি পেলে Mallow Ridge Team-কে ফোন করুন।",
+      "result": {
+        "source": "Call Mallow Ridge Team right away if your drain collects over 100 mL in 2 hours. If the upper (systolic) blood pressure reading is above 170 mmHg after you sit quietly for 5 minutes, call Mallow Ridge Team.",
+        "status": "draft",
+        "output": "ড্রেন থেকে বের হওয়া তরলের পরিমাণ 2 ঘণ্টায় 100 mL-এর বেশি হলে সঙ্গে সঙ্গে Mallow Ridge দলকে ফোন করুন।\n5 মিনিট চুপচাপ বসে থাকার পর সিস্টোলিক রক্তচাপ (ওপরের সংখ্যা) 170 mmHg-এর বেশি হলে Mallow Ridge দলকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "nc-confirm-09",
+      "source": "If your temperature reaches 38.4°C or higher, call the clinic listed under “Who to call” immediately. The discharge sheet has no entry under “Who to call”.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your temperature reaches 38.4°C or higher, call the clinic listed under “Who to call” immediately. The discharge sheet has no entry under “Who to call”.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "nc-confirm-10",
+      "source": "Phone Bracken Fell Clinic if your systolic pressure falls below the cutoff written below. The cutoff field on the discharge order is blank.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "Phone Bracken Fell Clinic if your systolic pressure falls below the cutoff written below. The cutoff field on the discharge order is blank.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "nc-confirm-11",
+      "source": "My two discharge sheets disagree. One says to call Larkspur Dock Team if more than 40 mL drains in 8 hours. The other says to call the same team only if more than 90 mL drains in 8 hours. Neither copy is marked as final.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "My two discharge sheets disagree. One says to call Larkspur Dock Team if more than 40 mL drains in 8 hours. The other says to call the same team only if more than 90 mL drains in 8 hours. Neither copy is marked as final.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "3 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "4 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "nc-confirm-12",
+      "source": "Once your temperature is 38.5°C or higher, call only Alder Run Team. A second signed order for the same fever threshold says to call only Mossbank Clinic. Both orders are dated today.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "Once your temperature is 38.5°C or higher, call only Alder Run Team. A second signed order for the same fever threshold says to call only Mossbank Clinic. Both orders are dated today.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "3 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    }
+  ]
+}

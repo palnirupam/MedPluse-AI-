@@ -1,0 +1,18 @@
+{
+  "status": "Immutable copy of original AI-assisted drafts before Hindi addition",
+  "source_files_sha256": {
+    "data/train.jsonl": "9665a0316863c0a61a7d5be9a39924b8f208b72ff7e18a8208922ff810814ff8",
+    "eval/dev_40.jsonl": "c15f05244f0370262e4568a498d2d449053a063eead51b514eb6b76e3e9dbd3e",
+    "eval/test_100.jsonl": "5dfa3832c8eb4c60519c157bc117c95114c77d913db935d273c553146a2799c6",
+    "eval/draft_manifest.json": "5245027227d93c2664819f7cba087c1077eaad2be1f94e7a12ab3190172215fc"
+  },
+  "adapter_path": "models/smoke_adapter",
+  "adapter_train_hash_matches": true,
+  "adapter_test_hash_matches": true,
+  "candidate_reviewed": false,
+  "original_languages": [
+    "en",
+    "bn",
+    "banglish"
+  ]
+}

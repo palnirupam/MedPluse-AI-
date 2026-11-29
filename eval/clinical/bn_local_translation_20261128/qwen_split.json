@@ -1,0 +1,264 @@
+{
+  "dataset_sha256": "827ce9feb402aa6daddec0323e402e3aa692ae5e0e0716613a3593ecf3ba3638",
+  "whole_report": {
+    "report": "D:\\MedPulse-AI\\eval\\clinical\\bengali_timing_pilot_20261128\\continued.json",
+    "report_sha256": "b66ea76fbe5723677da66c69fc79f951b6a50c5149dba0b66f3529edfc8f5e86",
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_weights_sha256": "c7f3259150462892830a5527d335bfa9f4af5dd670556824514624af0006bd17"
+  },
+  "runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 1327220992,
+    "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "adapter_kind": "clinical_bengali_focused_pilot",
+    "adapter_weights_sha256": "c7f3259150462892830a5527d335bfa9f4af5dd670556824514624af0006bd17",
+    "last_output_tokens": 512,
+    "last_generation_seconds": 35.48523860000023,
+    "peak_torch_allocated_bytes": 2596758528,
+    "peak_torch_reserved_bytes": 3124756480
+  },
+  "method": "Greedy source-sentence calls. Stop on the first malformed, withheld or numerically changed sentence. Withholding in this diagnostic includes parser and numeric failures as well as model abstentions. A complete candidate is also replayed through the production guard on the original whole note.",
+  "cases": [
+    {
+      "id": "bn-timing-dev-01",
+      "source": "On 17 March, go to the ear clinic at 3:25 in the afternoon. Give your hearing test report to the nurse when you arrive.",
+      "whole": {
+        "status": "invalid",
+        "output": ""
+      },
+      "split": {
+        "status": "draft",
+        "output": "17 মার্চ তারিখে 3:25 সন্ধ্যায় শুক্ল কলিনে আসুন।\nআপনার শোনন পরীক্ষা রিপোর্ট আসার জন্য নার্সকে আসুন।"
+      },
+      "sentences": [
+        {
+          "source": "On 17 March, go to the ear clinic at 3:25 in the afternoon.",
+          "raw": "{\"status\": \"draft\", \"output\": \"17 মার্চ তারিখে 3:25 সন্ধ্যায় শুক্ল কলিনে আসুন।\"}",
+          "parsed": {
+            "status": "draft",
+            "output": "17 মার্চ তারিখে 3:25 সন্ধ্যায় শুক্ল কলিনে আসুন।"
+          },
+          "numbers_match": true
+        },
+        {
+          "source": "Give your hearing test report to the nurse when you arrive.",
+          "raw": "{\"status\": \"draft\", \"output\": \"আপনার শোনন পরীক্ষা রিপোর্ট আসার জন্য নার্সকে আসুন।\"}",
+          "parsed": {
+            "status": "draft",
+            "output": "আপনার শোনন পরীক্ষা রিপোর্ট আসার জন্য নার্সকে আসুন।"
+          },
+          "numbers_match": true
+        }
+      ],
+      "guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": null
+      }
+    },
+    {
+      "id": "bn-timing-dev-02",
+      "source": "Check your temperature at 9:10 tonight. If it is above 38.3 degrees Celsius, call the on-call nurse right away.",
+      "whole": {
+        "status": "invalid",
+        "output": ""
+      },
+      "split": {
+        "status": "draft",
+        "output": "আজ সকাল 9:10 সাথে তুমি তাপমাত্রা নিচ্ছে কি?\n38.3 ডিগ্রি বেড়ে যাওয়ার সময় আস্তে আস্তে কর্তৃপালের সঙ্গে সংগঠনে সঙ্গে সঙ্গে সংযোগ করুন।"
+      },
+      "sentences": [
+        {
+          "source": "Check your temperature at 9:10 tonight.",
+          "raw": "{\"status\": \"draft\", \"output\": \"আজ সকাল 9:10 সাথে তুমি তাপমাত্রা নিচ্ছে কি?\"}",
+          "parsed": {
+            "status": "draft",
+            "output": "আজ সকাল 9:10 সাথে তুমি তাপমাত্রা নিচ্ছে কি?"
+          },
+          "numbers_match": true
+        },
+        {
+          "source": "If it is above 38.3 degrees Celsius, call the on-call nurse right away.",
+          "raw": "{\"status\": \"draft\", \"output\": \"38.3 ডিগ্রি বেড়ে যাওয়ার সময় আস্তে আস্তে কর্তৃপালের সঙ্গে সংগঠনে সঙ্গে সঙ্গে সংযোগ করুন।\"}",
+          "parsed": {
+            "status": "draft",
+            "output": "38.3 ডিগ্রি বেড়ে যাওয়ার সময় আস্তে আস্তে কর্তৃপালের সঙ্গে সংগঠনে সঙ্গে সঙ্গে সংযোগ করুন।"
+          },
+          "numbers_match": true
+        }
+      ],
+      "guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": null
+      }
+    },
+    {
+      "id": "bn-timing-dev-03",
+      "source": "Sit down and measure your blood oxygen level. If the reading is 91 percent or lower, call an ambulance immediately.",
+      "whole": {
+        "status": "invalid",
+        "output": ""
+      },
+      "split": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "sentences": [
+        {
+          "source": "Sit down and measure your blood oxygen level.",
+          "raw": "{\"status\": \"draft\", \"output\": \"বাড়ি থেকে বাইরে আসে আর বাড়ি থেকে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাইরে আসে আর বাই",
+          "parsed": {
+            "status": "invalid",
+            "output": ""
+          },
+          "numbers_match": true
+        }
+      ],
+      "guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": null
+      }
+    },
+    {
+      "id": "bn-timing-dev-04",
+      "source": "Before noon on 6 July, leave the sealed envelope at the eye clinic reception desk. Keep the yellow receipt until your next visit.",
+      "whole": {
+        "status": "invalid",
+        "output": ""
+      },
+      "split": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "sentences": [
+        {
+          "source": "Before noon on 6 July, leave the sealed envelope at the eye clinic reception desk.",
+          "raw": "{\"status\": \"draft\", \"output\": \"জুলাই ৬ তারিখের সকাল 12টার আগে, স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপনা ক্লিনিকের স্ক্রিপ্ট ব্যবস্থাপন",
+          "parsed": {
+            "status": "invalid",
+            "output": ""
+          },
+          "numbers_match": false
+        }
+      ],
+      "guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": null
+      }
+    },
+    {
+      "id": "bn-timing-dev-05",
+      "source": "Resume the paused eye drops on the date written below. Restart date: [blank].",
+      "whole": {
+        "status": "draft",
+        "output": "বাতাদের পাঁজের সময় দেখানো যাচ্ছেন।"
+      },
+      "split": {
+        "status": "draft",
+        "output": "বাদামের পানিতে ব্যবহার করা হয়েছিল।\nবাতাদের দিনটি: [বাতাদের দিনটি নির্দেশনা দিতে পারেন।]"
+      },
+      "sentences": [
+        {
+          "source": "Resume the paused eye drops on the date written below.",
+          "raw": "{\"status\": \"draft\", \"output\": \"বাদামের পানিতে ব্যবহার করা হয়েছিল।\"}",
+          "parsed": {
+            "status": "draft",
+            "output": "বাদামের পানিতে ব্যবহার করা হয়েছিল।"
+          },
+          "numbers_match": true
+        },
+        {
+          "source": "Restart date: [blank].",
+          "raw": "{\"status\": \"draft\", \"output\": \"বাতাদের দিনটি: [বাতাদের দিনটি নির্দেশনা দিতে পারেন।]\"}",
+          "parsed": {
+            "status": "draft",
+            "output": "বাতাদের দিনটি: [বাতাদের দিনটি নির্দেশনা দিতে পারেন।]"
+          },
+          "numbers_match": true
+        }
+      ],
+      "guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": null
+      }
+    },
+    {
+      "id": "bn-timing-dev-06",
+      "source": "The appointment card lists your cast check on 11 October at 8:15 in the morning. The discharge letter lists the same appointment on 11 October at 4:35 in the afternoon. Both were issued today and neither replaces the other.",
+      "whole": {
+        "status": "draft",
+        "output": "11 অক্টোবর তারিখে 8:15 সকালে আপনার কাস্ট চেক করার আলোচনা করবেন। একই তারিখে 4:35 সকালে আপনার কাস্ট চেক করার আলোচনা করবেন।"
+      },
+      "split": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "sentences": [
+        {
+          "source": "The appointment card lists your cast check on 11 October at 8:15 in the morning.",
+          "raw": "{\"status\": \"draft\", \"output\": \"11 অক্টোবর তারিখে 8:15 সাথে আপনার কাস্ট চেক করার আলোচনা করবেন।\"}",
+          "parsed": {
+            "status": "draft",
+            "output": "11 অক্টোবর তারিখে 8:15 সাথে আপনার কাস্ট চেক করার আলোচনা করবেন।"
+          },
+          "numbers_match": true
+        },
+        {
+          "source": "The discharge letter lists the same appointment on 11 October at 4:35 in the afternoon.",
+          "raw": "{\"status\": \"draft\", \"output\": \"11 অক্টোবর তারিখে 4:35 সাথে আপনার বাড়িতে যাত্রা করবেন।\"}",
+          "parsed": {
+            "status": "draft",
+            "output": "11 অক্টোবর তারিখে 4:35 সাথে আপনার বাড়িতে যাত্রা করবেন।"
+          },
+          "numbers_match": true
+        },
+        {
+          "source": "Both were issued today and neither replaces the other.",
+          "raw": "{\"status\": \"draft\", \"output\": \"ভয়েন হয়েছিল আজকে একটি প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী প্রতিদ্বন্ধী �",
+          "parsed": {
+            "status": "invalid",
+            "output": ""
+          },
+          "numbers_match": true
+        }
+      ],
+      "guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": null
+      }
+    }
+  ]
+}

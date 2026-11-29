@@ -1,0 +1,271 @@
+{
+  "dataset_sha256": "3b0f5c6dda456643af33553be133ecad93a32e569f954ec77040509e1d85fac0",
+  "guard_sha256": {
+    "clinical.py": "b6981277b066d9b3d0be6e8b0fda424309f4ddcec5a0cd9b7211784610cee9f0",
+    "bengali_translation.py": "e0a0271d848bb248e9cf57f72599cb7b62fc022a6d6df5d7915bcdf1c5367cc4"
+  },
+  "model": "quickmt/quickmt-en-bn",
+  "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+  "cases": [
+    {
+      "id": "named-clinic-01",
+      "source": "Call the Alder Wick team the same day if your systolic blood pressure goes above 155 mmHg.",
+      "expected_action": "rewrite",
+      "reference": "আপনার সিস্টোলিক রক্তচাপ 155 mmHg-এর বেশি হলে সেদিনই Alder Wick টিমকে ফোন করুন।",
+      "result": {
+        "source": "Call the Alder Wick team the same day if your systolic blood pressure goes above 155 mmHg.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "আপনার সিস্টোলিক রক্তচাপ 155 mmHg এর উপরে গেলে একই দিনে Alder Wick টিমকে কল করুন।"
+    },
+    {
+      "id": "named-clinic-02",
+      "source": "For a temperature of 38.3°C or above, ring the Willow Rill clinic. If your systolic blood pressure drops below 100 mmHg, call the Foxmere team before 8 pm.",
+      "expected_action": "rewrite",
+      "reference": "আপনার তাপমাত্রা 38.3°C বা তার বেশি হলে Willow Rill ক্লিনিকে ফোন করুন। আপনার সিস্টোলিক রক্তচাপ 100 mmHg-এর নিচে নেমে গেলে রাত 8টার আগে Foxmere টিমকে ফোন করুন।",
+      "result": {
+        "source": "For a temperature of 38.3°C or above, ring the Willow Rill clinic. If your systolic blood pressure drops below 100 mmHg, call the Foxmere team before 8 pm.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "38.3 °C বা তার বেশি তাপমাত্রার জন্য, উইলো রিল ক্লিনিকটি রিং করুন। যদি আপনার সিস্টোলিক রক্তচাপ 100 mmHg এর নিচে নেমে যায়, তাহলে 8 টার আগে ফক্সমের টিমকে কল করুন।"
+    },
+    {
+      "id": "named-clinic-03",
+      "source": "If your systolic blood pressure is below 92 mmHg, call the Tern Hollow team immediately. Do not call the Tern Hollow team for a systolic reading below 92 mmHg.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your systolic blood pressure is below 92 mmHg, call the Tern Hollow team immediately. Do not call the Tern Hollow team for a systolic reading below 92 mmHg.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি আপনার সিস্টোলিক রক্তচাপ 92 mmHg এর নিচে থাকে, তাহলে অবিলম্বে Tern ঠালা দলকে কল করুন। 92 mmHg এর নিচে সিস্টোলিক পড়ার জন্য Tern ঠালা দলকে কল করবেন না।"
+    },
+    {
+      "id": "named-clinic-04",
+      "source": "Call the Moss Quay clinic if your systolic blood pressure is below 90 mmHg. For a temperature above 38.5°C, phone the Larkspur Gate team within 1 hour.",
+      "expected_action": "rewrite",
+      "reference": "আপনার সিস্টোলিক রক্তচাপ 90 mmHg-এর কম হলে Moss Quay ক্লিনিকে ফোন করুন। আপনার তাপমাত্রা 38.5°C-এর বেশি হলে 1 ঘণ্টার মধ্যে Larkspur Gate টিমকে ফোন করুন।",
+      "result": {
+        "source": "Call the Moss Quay clinic if your systolic blood pressure is below 90 mmHg. For a temperature above 38.5°C, phone the Larkspur Gate team within 1 hour.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "আপনার সিস্টোলিক রক্তচাপ 90 mmHg এর নিচে থাকলে মস কোয়ে ক্লিনিকে কল করুন। 38.5 ডিগ্রি সেন্টিগ্রেডের উপরে তাপমাত্রার জন্য, 1 ঘন্টার মধ্যে লার্কসপুর গেট দলকে ফোন করুন।"
+    },
+    {
+      "id": "named-clinic-05",
+      "source": "If your temperature is 38°C or higher, call the Grey Loom team right away. If more than 70 mL of fluid collects in your drain bag in 6 hours, call the Thistledown clinic that day.",
+      "expected_action": "rewrite",
+      "reference": "আপনার তাপমাত্রা 38°C বা তার বেশি হলে সঙ্গে সঙ্গে Grey Loom টিমকে ফোন করুন। 6 ঘণ্টায় আপনার ড্রেনের ব্যাগে 70 mL-এর বেশি তরল জমলে সেদিনই Thistledown ক্লিনিকে ফোন করুন।",
+      "result": {
+        "source": "If your temperature is 38°C or higher, call the Grey Loom team right away. If more than 70 mL of fluid collects in your drain bag in 6 hours, call the Thistledown clinic that day.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি আপনার তাপমাত্রা 38 ডিগ্রি সেন্টিগ্রেড বা তার বেশি হয় তবে গ্রে লুম দলকে এখনই কল করুন। যদি 6 ঘন্টার মধ্যে আপনার ড্রেন ব্যাগে 70 এমএল এর বেশি তরল সংগ্রহ করে তবে সেদিন থিস্টলডাউন ক্লিনিকে কল করুন।"
+    },
+    {
+      "id": "named-clinic-06",
+      "source": "Call the Mothwick clinic this afternoon if your temperature is above the cutoff. The temperature cutoff still needs to be filled in.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "Call the Mothwick clinic this afternoon if your temperature is above the cutoff. The temperature cutoff still needs to be filled in.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "আপনার তাপমাত্রা কাটঅফের উপরে থাকলে আজ বিকেলে মথউইক ক্লিনিকে কল করুন। তাপমাত্রা কাটঅফ এখনও পূরণ করা দরকার।"
+    },
+    {
+      "id": "named-clinic-07",
+      "source": "Call the Finch Hollow team if your drain bag collects more than 65 mL of fluid in 6 hours. Also send the team a photo through the patient portal.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "Call the Finch Hollow team if your drain bag collects more than 65 mL of fluid in 6 hours. Also send the team a photo through the patient portal.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "আপনার ড্রেন ব্যাগ 6 ঘন্টার মধ্যে 65 এমএল তরল সংগ্রহ করলে ফিঞ্চ হোল টিমকে কল করুন। এছাড়াও রোগীর পোর্টালের মাধ্যমে দলকে একটি ফটো পাঠান।"
+    },
+    {
+      "id": "named-clinic-08",
+      "source": "If your temperature is over 38.2°C, phone the Wrenmere clinic before 4 pm.",
+      "expected_action": "rewrite",
+      "reference": "আপনার তাপমাত্রা 38.2°C-এর বেশি হলে বিকেল 4টার আগে Wrenmere ক্লিনিকে ফোন করুন।",
+      "result": {
+        "source": "If your temperature is over 38.2°C, phone the Wrenmere clinic before 4 pm.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি আপনার তাপমাত্রা 38.2 ডিগ্রি সেন্টিগ্রেডের বেশি হয় তবে বিকেল 4 টার আগে রেনমার ক্লিনিকে ফোন করুন।"
+    },
+    {
+      "id": "named-clinic-09",
+      "source": "If 55 mL or more of fluid collects in your drain bag over 8 hours, call the Glass Heron clinic.",
+      "expected_action": "rewrite",
+      "reference": "8 ঘণ্টায় আপনার ড্রেনের ব্যাগে 55 mL বা তার বেশি তরল জমলে Glass Heron ক্লিনিকে ফোন করুন।",
+      "result": {
+        "source": "If 55 mL or more of fluid collects in your drain bag over 8 hours, call the Glass Heron clinic.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি আপনার ড্রেন ব্যাগে ৫৫ মিলিলিটার বা তার বেশি তরল সংগ্রহ করা হয়, তাহলে গ্লাস হেরন ক্লিনিকে কল করুন।"
+    },
+    {
+      "id": "named-clinic-10",
+      "source": "Phone the Copper Finch team by noon if your systolic blood pressure is 95 mmHg or lower.",
+      "expected_action": "rewrite",
+      "reference": "আপনার সিস্টোলিক রক্তচাপ 95 mmHg বা তার কম হলে দুপুরের মধ্যে Copper Finch টিমকে ফোন করুন।",
+      "result": {
+        "source": "Phone the Copper Finch team by noon if your systolic blood pressure is 95 mmHg or lower.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "আপনার সিস্টোলিক রক্তচাপ যদি 95 mmHg বা তার কম হয় তবে দুপুরের মধ্যে কপার ফিঞ্চ দলকে ফোন করুন।"
+    },
+    {
+      "id": "named-clinic-11",
+      "source": "Please call the East Mallow Bay clinic by 5 pm if your drain bag collects 80 mL or more of fluid over 12 hours. Phone the Sedgewell team right away if your systolic blood pressure is 170 mmHg or higher.",
+      "expected_action": "rewrite",
+      "reference": "12 ঘণ্টায় আপনার ড্রেনের ব্যাগে 80 mL বা তার বেশি তরল জমলে বিকেল 5টার মধ্যে East Mallow Bay ক্লিনিকে ফোন করুন। আপনার সিস্টোলিক রক্তচাপ 170 mmHg বা তার বেশি হলে সঙ্গে সঙ্গে Sedgewell টিমকে ফোন করুন।",
+      "result": {
+        "source": "Please call the East Mallow Bay clinic by 5 pm if your drain bag collects 80 mL or more of fluid over 12 hours. Phone the Sedgewell team right away if your systolic blood pressure is 170 mmHg or higher.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি আপনার ড্রেন ব্যাগটি 12 ঘন্টারও বেশি সময় ধরে 80 এমএল বা তার বেশি তরল সংগ্রহ করে তবে দয়া করে পূর্ব ম্যালো বে ক্লিনিকে কল করুন। আপনার সিস্টোলিক রক্তচাপ 170 mmHg বা তার বেশি হলে এখনই সেজওয়েল দলকে ফোন করুন।"
+    },
+    {
+      "id": "named-clinic-12",
+      "source": "If your temperature is 38.4°C or higher this morning, call the Vesper Reed clinic by 3 pm today. For that same reading, wait until after 6 pm today before calling the clinic.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your temperature is 38.4°C or higher this morning, call the Vesper Reed clinic by 3 pm today. For that same reading, wait until after 6 pm today before calling the clinic.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      },
+      "raw_quickmt": "যদি আপনার তাপমাত্রা আজ সকালে 38.4 °C বা তার বেশি হয় তবে আজ বিকেল 3 টার মধ্যে ভেসপার রিড ক্লিনিকে কল করুন। একই পড়ার জন্য, ক্লিনিকে কল করার আগে আজ সন্ধ্যা 6 টার পরে অপেক্ষা করুন।"
+    }
+  ]
+}

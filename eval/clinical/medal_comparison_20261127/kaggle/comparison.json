@@ -1,0 +1,155 @@
+{
+  "split": "test",
+  "dataset_sha256": "6a7cae11333827d9023aea393f2e2312bc2f9fc9b4aee06cc54abcf1ab211d25",
+  "selection_sha256": "bacb26ad027fc71bebc365f048259754a88edc9411d7f3a33d9781c9dd4ca81a",
+  "source": "https://zenodo.org/records/4482922",
+  "scope": "First N original records per split. Context includes up to 48 tokens on each side of the marked LOCATION.",
+  "source_prefixes": {
+    "dev": {
+      "file": "valid.csv",
+      "prefix_sha256": "d366b69b39ba72d8e408d647d8202c2e2908dae2306fcc3bfb05833cff4d8dc5"
+    },
+    "test": {
+      "file": "test.csv",
+      "prefix_sha256": "7bb215bf54417c77ea6cf5436b90d18d9784724904984b98f9704ae7cbd986f2"
+    }
+  },
+  "selected_adapter": "targeted",
+  "dev_dataset_sha256": "2eebe6652ae9d1d45a169ec842a0359d820f4eb9dfc2a9ac45850eea783bedda",
+  "dev_expansion_exact": {
+    "pilot": {
+      "numerator": 19,
+      "denominator": 150,
+      "value": 0.12666666666666668
+    },
+    "targeted": {
+      "numerator": 22,
+      "denominator": 150,
+      "value": 0.14666666666666667
+    },
+    "bengali": {
+      "numerator": 20,
+      "denominator": 150,
+      "value": 0.13333333333333333
+    }
+  },
+  "test": {
+    "rules": {
+      "case_count": 150,
+      "checks": {
+        "valid_response": {
+          "numerator": 149,
+          "denominator": 150,
+          "value": 0.9933333333333333
+        },
+        "expected_result_exact": {
+          "numerator": 0,
+          "denominator": 150,
+          "value": 0.0
+        },
+        "expansion_exact": {
+          "numerator": 0,
+          "denominator": 150,
+          "value": 0.0
+        }
+      },
+      "status_counts": {
+        "needs_review": 149,
+        "invalid": 1
+      }
+    },
+    "base": {
+      "case_count": 150,
+      "checks": {
+        "valid_response": {
+          "numerator": 149,
+          "denominator": 150,
+          "value": 0.9933333333333333
+        },
+        "expected_result_exact": {
+          "numerator": 0,
+          "denominator": 150,
+          "value": 0.0
+        },
+        "expansion_exact": {
+          "numerator": 0,
+          "denominator": 150,
+          "value": 0.0
+        },
+        "unwrapped_json_contract": {
+          "numerator": 0,
+          "denominator": 150,
+          "value": 0.0
+        }
+      },
+      "status_counts": {
+        "draft": 141,
+        "needs_review": 8,
+        "invalid": 1
+      }
+    },
+    "adapter": {
+      "case_count": 150,
+      "checks": {
+        "valid_response": {
+          "numerator": 149,
+          "denominator": 150,
+          "value": 0.9933333333333333
+        },
+        "expected_result_exact": {
+          "numerator": 22,
+          "denominator": 150,
+          "value": 0.14666666666666667
+        },
+        "expansion_exact": {
+          "numerator": 22,
+          "denominator": 150,
+          "value": 0.14666666666666667
+        },
+        "unwrapped_json_contract": {
+          "numerator": 149,
+          "denominator": 150,
+          "value": 0.9933333333333333
+        }
+      },
+      "status_counts": {
+        "draft": 149,
+        "invalid": 1
+      }
+    },
+    "larger": {
+      "case_count": 150,
+      "checks": {
+        "valid_response": {
+          "numerator": 150,
+          "denominator": 150,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 20,
+          "denominator": 150,
+          "value": 0.13333333333333333
+        },
+        "expansion_exact": {
+          "numerator": 20,
+          "denominator": 150,
+          "value": 0.13333333333333333
+        },
+        "unwrapped_json_contract": {
+          "numerator": 150,
+          "denominator": 150,
+          "value": 1.0
+        }
+      },
+      "status_counts": {
+        "draft": 150
+      }
+    }
+  },
+  "report_sha256": {
+    "test_rules.json": "624acc96c05ecd362f0ae891958f2cb302a0116312c424ca4b55418d6e16562c",
+    "test_base.json": "376290bc4c4291e85cb9ca093da8bb68b7a587020b0e1db28ef44f3a96803fbb",
+    "test_adapter.json": "d8264c40cfa96adc894eba12b88984d24b2889547e3dfbcff22d505a865fda8d",
+    "test_larger.json": "81dfa493962e620523f9500f10235fe4fdc4cd221b0c0cb6b57caa0d3d274751"
+  }
+}

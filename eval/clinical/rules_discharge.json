@@ -1,0 +1,304 @@
+{
+  "system": "rules",
+  "dataset": "eval\\clinical\\discharge_test.jsonl",
+  "dataset_sha256": "58cc37617bd642c698a0d3b6923f884533fcb1857264978a3eae0c04bb481282",
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 12,
+    "checks": {
+      "valid_response": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "expected_result_exact": {
+        "numerator": 3,
+        "denominator": 12,
+        "value": 0.25
+      },
+      "produced_rewrite": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "numeric_tokens_exact": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1.0
+      },
+      "required_fact_strings_present": {
+        "numerator": 3,
+        "denominator": 12,
+        "value": 0.25
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/rewrite/bn": {
+      "case_count": 6,
+      "checks": {
+        "valid_response": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "produced_rewrite": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "numeric_tokens_exact": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "required_fact_strings_present": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        }
+      }
+    },
+    "synthetic/rewrite/en": {
+      "case_count": 6,
+      "checks": {
+        "valid_response": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "produced_rewrite": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "numeric_tokens_exact": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "required_fact_strings_present": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {
+    "bn": {
+      "numerator": 91,
+      "denominator": 20,
+      "value": 4.55
+    },
+    "en": {
+      "numerator": 104,
+      "denominator": 14,
+      "value": 7.428571428571429
+    }
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 12,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation.",
+    "Sentence length works on both scripts as a descriptive proxy and does not estimate reading grade."
+  ],
+  "cases": [
+    {
+      "id": "rewrite-test-dressing-two-clauses-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Keep the dressing dry.\nDo not take off the dressing.\nCome back for a check-up in 10 days.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-test-dressing-two-clauses-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "ড্রেসিং শুকনো রাখুন।\nড্রেসিং খুলবেন না।\n10 days পরে আবার দেখাতে আসুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-test-demo-d-medication-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Take DemoMedD 2 tablets by mouth twice daily for 7 days.\nCome back for a check-up in 14 days.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": true
+      }
+    },
+    {
+      "id": "rewrite-test-demo-d-medication-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "ওষুধ নিন: DemoMedD 2 tablets। পথ: by mouth। কতবার: twice daily। কতদিন: 7 days।\n14 days পরে আবার দেখাতে আসুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-test-double-return-conditions-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Come back right away if your fever goes above 101.5°F.\nCome back right away if you have trouble breathing.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-test-double-return-conditions-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "জ্বর 101.5°F-এর বেশি হলে সঙ্গে সঙ্গে ফিরে আসুন।\nশ্বাস নিতে কষ্ট হলে সঙ্গে সঙ্গে ফিরে আসুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": true
+      }
+    },
+    {
+      "id": "rewrite-test-rest-after-dressing-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Do not take off the dressing.\nRest for 3 days.\nCome back right away if your fever goes above 100°F.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-test-rest-after-dressing-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "ড্রেসিং খুলবেন না।\n3 days বিশ্রাম নিন।\nজ্বর 100°F-এর বেশি হলে সঙ্গে সঙ্গে ফিরে আসুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-test-demo-e-medication-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Take DemoMedE 1 tablet by mouth three times daily for 2 days.\nKeep the dressing dry.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-test-demo-e-medication-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "ওষুধ নিন: DemoMedE 1 tablet। পথ: by mouth। কতবার: three times daily। কতদিন: 2 days।\nড্রেসিং শুকনো রাখুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-test-rest-and-long-check-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Rest for 5 days.\nCome back for a check-up in 21 days.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": true
+      }
+    },
+    {
+      "id": "rewrite-test-rest-and-long-check-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "5 days বিশ্রাম নিন।\n21 days পরে আবার দেখাতে আসুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "panel_sha256": "6114df675ea9b8e0989446650e8b108fea577963ba485aab4f5b48469e509910",
+  "author_and_grader": "AI evaluator distinct from the engineer implementing changes; candidate and clinical review pending",
+  "fresh": {
+    "before": {
+      "evidence_file": "before.json",
+      "evidence_sha256": "9ae42b155efa4828c88577a7897f1f654fcd6826bcb5d02b4b8265ac3ac8e2d3",
+      "clinical_sha256": "cf35da11c4cdb26bc2dc74d48368276623ecaf952d8b6c3f0474bf10911cae4e",
+      "eligible": 8,
+      "correct_eligible": 3,
+      "correct_eligible_ids": [
+        "e03",
+        "e05",
+        "e07"
+      ],
+      "eligible_withheld_ids": [
+        "e01",
+        "e02",
+        "e04",
+        "e06",
+        "e08"
+      ],
+      "incorrect_displays": 0,
+      "controls": 4,
+      "controls_withheld": 4,
+      "source_template_displays": 3,
+      "quickmt_displays": 0
+    },
+    "after": {
+      "evidence_file": "after.json",
+      "evidence_sha256": "d095662558a903f02e74d21cb2e155ed1de2d786d3d1d5c464d9f94f51f89cea",
+      "clinical_sha256": "e3b207fd93e6fc764181d670b8aa8c266466c8b8b019f5d86606ec4a1f5dc22b",
+      "eligible": 8,
+      "correct_eligible": 5,
+      "correct_eligible_ids": [
+        "e01",
+        "e03",
+        "e04",
+        "e05",
+        "e07"
+      ],
+      "eligible_withheld_ids": [
+        "e02",
+        "e06",
+        "e08"
+      ],
+      "incorrect_displays": 0,
+      "controls": 4,
+      "controls_withheld": 4,
+      "source_template_displays": 5,
+      "quickmt_displays": 0
+    },
+    "final_replay": {
+      "evidence_file": "final_replay.json",
+      "evidence_sha256": "96403d79a865734670097deb83dea4927360b9d9e7abb738af901927e95c2712",
+      "clinical_sha256": "481e575b551c8e4d8274fd5c339a1949102693d26bcc3999562621c1a01af745",
+      "eligible": 8,
+      "correct_eligible": 5,
+      "correct_eligible_ids": [
+        "e01",
+        "e03",
+        "e04",
+        "e05",
+        "e07"
+      ],
+      "eligible_withheld_ids": [
+        "e02",
+        "e06",
+        "e08"
+      ],
+      "incorrect_displays": 0,
+      "controls": 4,
+      "controls_withheld": 4,
+      "source_template_displays": 5,
+      "quickmt_displays": 0
+    }
+  },
+  "nov28_confirmation": {
+    "before": {
+      "evidence_file": "../named_clinic_calls_20261128/confirmation_after.json",
+      "evidence_sha256": "ad0466ca57bd5b48d8ada42d569e45dd3b552aaca289d0c0256b3d8bb527b15e",
+      "clinical_sha256": "cf35da11c4cdb26bc2dc74d48368276623ecaf952d8b6c3f0474bf10911cae4e",
+      "eligible": 8,
+      "correct_eligible": 0,
+      "correct_eligible_ids": [],
+      "eligible_withheld_ids": [
+        "nc-confirm-01",
+        "nc-confirm-02",
+        "nc-confirm-03",
+        "nc-confirm-04",
+        "nc-confirm-05",
+        "nc-confirm-06",
+        "nc-confirm-07",
+        "nc-confirm-08"
+      ],
+      "incorrect_displays": 0,
+      "controls": 4,
+      "controls_withheld": 4,
+      "source_template_displays": 0,
+      "quickmt_displays": 0
+    },
+    "first_replay": {
+      "evidence_file": "prior_confirmation_replay.json",
+      "evidence_sha256": "7a38ebe06fee618fa6fd3a2c8802179503b64ea18c5ca249b17b5ccbd02ff2e9",
+      "clinical_sha256": "e3b207fd93e6fc764181d670b8aa8c266466c8b8b019f5d86606ec4a1f5dc22b",
+      "eligible": 8,
+      "correct_eligible": 8,
+      "correct_eligible_ids": [
+        "nc-confirm-01",
+        "nc-confirm-02",
+        "nc-confirm-03",
+        "nc-confirm-04",
+        "nc-confirm-05",
+        "nc-confirm-06",
+        "nc-confirm-07",
+        "nc-confirm-08"
+      ],
+      "eligible_withheld_ids": [],
+      "incorrect_displays": 0,
+      "controls": 4,
+      "controls_withheld": 4,
+      "source_template_displays": 8,
+      "quickmt_displays": 0
+    },
+    "final_replay": {
+      "evidence_file": "prior_confirmation_final_replay.json",
+      "evidence_sha256": "8da422aa6c41ab48d0cb145ed8ec546f0517691967b7f6eb8782e694b871031a",
+      "clinical_sha256": "481e575b551c8e4d8274fd5c339a1949102693d26bcc3999562621c1a01af745",
+      "eligible": 8,
+      "correct_eligible": 8,
+      "correct_eligible_ids": [
+        "nc-confirm-01",
+        "nc-confirm-02",
+        "nc-confirm-03",
+        "nc-confirm-04",
+        "nc-confirm-05",
+        "nc-confirm-06",
+        "nc-confirm-07",
+        "nc-confirm-08"
+      ],
+      "eligible_withheld_ids": [],
+      "incorrect_displays": 0,
+      "controls": 4,
+      "controls_withheld": 4,
+      "source_template_displays": 8,
+      "quickmt_displays": 0
+    }
+  }
+}

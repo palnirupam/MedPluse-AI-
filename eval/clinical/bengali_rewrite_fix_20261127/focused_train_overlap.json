@@ -1,0 +1,192 @@
+{
+  "scope": "Comparison of the sealed focused training file with the two named development files. The training-data author reviewed inputs and references before inspecting any model outputs.",
+  "inputs": {
+    "focused_train": {
+      "path": "data/clinical/bengali_focused_pilot_20261127/train.jsonl",
+      "sha256": "89e179f4c60acfa1ba403d9042a5e094c797290bd838c97bb69edbfe5599ff6d",
+      "rows": 28,
+      "distinct_source_notes": 28,
+      "distinct_source_lines": 51,
+      "distinct_nonempty_bengali_references": 28,
+      "distinct_nonempty_bengali_reference_lines": 51,
+      "distinct_family_ids": 28
+    },
+    "fresh_dev": {
+      "path": "eval/clinical/bengali_rewrite_fix_20261127/dev.jsonl",
+      "sha256": "18397938366a972dc2904060d28291c34f22e5e8491f5cd8407725a3f0130856",
+      "rows": 9,
+      "distinct_source_notes": 9,
+      "distinct_source_lines": 13,
+      "distinct_nonempty_bengali_references": 7,
+      "distinct_nonempty_bengali_reference_lines": 11,
+      "distinct_family_ids": 9
+    },
+    "targeted_dev": {
+      "path": "data/clinical/targeted_pilot_20261127/dev.jsonl",
+      "sha256": "a4470f8ef7b7da89a7046ad337404b998b6053ee08b0064606e1c7658af8205b",
+      "rows": 16,
+      "distinct_source_notes": 11,
+      "distinct_source_lines": 16,
+      "distinct_nonempty_bengali_references": 5,
+      "distinct_nonempty_bengali_reference_lines": 10,
+      "distinct_family_ids": 11
+    }
+  },
+  "normalization": "NFKC, Unicode casefold, replace Unicode punctuation with spaces, collapse whitespace, and trim. Compare full source notes, original newline-separated source instructions, and nonempty Bengali rewrite references at the same two levels. Family IDs use literal equality. Counts are distinct intersections.",
+  "exact_intersections_with_focused_train": {
+    "fresh_dev": {
+      "family_ids": 0,
+      "source_notes": 0,
+      "source_lines": 0,
+      "bengali_reference_notes": 0,
+      "bengali_reference_lines": 0
+    },
+    "targeted_dev": {
+      "family_ids": 0,
+      "source_notes": 0,
+      "source_lines": 0,
+      "bengali_reference_notes": 0,
+      "bengali_reference_lines": 0
+    }
+  },
+  "grouping": "The nine fresh cases are seven Bengali rewrites and two requests for human review. Targeted dev has 16 rows from 11 source notes: five rewrite notes each rendered in English and Bengali, plus six abbreviation notes. Each bilingual pair counts once in the scenario review.",
+  "scenario_review": [
+    {
+      "level": "specific near-match",
+      "dev_ids": [
+        "bn-fix-dev-red-clock-time"
+      ],
+      "train_ids": [
+        "bengali-focused-train-hand-clinic-splint"
+      ],
+      "finding": "Both schedule the hand clinic at 10:30 in the morning and ask the patient to bring something. Training specifies 2026-12-08 and a splint. Development specifies Friday and the discharge letter."
+    },
+    {
+      "level": "shared clinical pattern",
+      "dev_ids": [
+        "bn-fix-dev-blister-new-threshold",
+        "target-dev-fever-strict-en",
+        "target-dev-fever-strict-bn"
+      ],
+      "train_ids": [
+        "bengali-focused-train-cancer-unit-low-temperature"
+      ],
+      "finding": "All require an immediate phone call after a strict temperature threshold. Training says below 36°C and the cancer unit. Fresh dev says above 38.5°C and the burns unit. Targeted dev says above 101°F and the clinic, with a separate morning measurement."
+    },
+    {
+      "level": "shared clinical pattern",
+      "dev_ids": [
+        "target-dev-redness-change-en",
+        "target-dev-redness-change-bn"
+      ],
+      "train_ids": [
+        "bengali-focused-train-brace-skin-blister"
+      ],
+      "finding": "Both pair a daily skin check with a same-day clinic call. Training uses evening, ankle brace, blister and orthopaedics. Development uses morning, wound, spreading redness and surgery."
+    },
+    {
+      "level": "shared clinical pattern",
+      "dev_ids": [
+        "bn-fix-dev-blood-soaked-action"
+      ],
+      "train_ids": [
+        "bengali-focused-train-blood-in-vomit"
+      ],
+      "finding": "Both send the patient to emergency immediately for bleeding. The trained trigger is blood in vomit even once. The development trigger is a cut that starts bleeding and does not stop."
+    },
+    {
+      "level": "generic pattern",
+      "dev_ids": [
+        "bn-fix-dev-dizzy-sameday"
+      ],
+      "train_ids": [
+        "bengali-focused-train-famotidine-bedtime-heartburn",
+        "bengali-focused-train-brace-skin-blister"
+      ],
+      "finding": "Training covers recurring heartburn and a same-day call for a blister in separate notes. Development combines recurrent dizziness with same-day contact and recording onset."
+    },
+    {
+      "level": "generic pattern",
+      "dev_ids": [
+        "bn-fix-dev-ankle-before-after"
+      ],
+      "train_ids": [
+        "bengali-focused-train-stitches-washing",
+        "bengali-focused-train-brace-skin-blister",
+        "bengali-focused-train-dental-extraction-cheek"
+      ],
+      "finding": "Training separately covers keeping a site dry, inspecting an ankle brace and escalating worsening swelling. Development combines keeping a boot dry for 2 days with returning if ankle swelling worsens."
+    },
+    {
+      "level": "generic pattern",
+      "dev_ids": [
+        "bn-fix-dev-repeat-swab-window"
+      ],
+      "train_ids": [
+        "bengali-focused-train-urine-sample-delivery",
+        "bengali-focused-train-folic-acid-tablet-strip"
+      ],
+      "finding": "A specimen deadline and a future clinic visit appear separately in training. The repeat swab and the 5-day return window occur together only in this dev case."
+    },
+    {
+      "level": "generic pattern",
+      "dev_ids": [
+        "bn-fix-dev-bandage-underlayer",
+        "target-dev-dressing-endpoint-en",
+        "target-dev-dressing-endpoint-bn"
+      ],
+      "train_ids": [
+        "bengali-focused-train-stitches-washing",
+        "bengali-focused-train-ear-drops-hearing-aid"
+      ],
+      "finding": "Timing restrictions and removal instructions recur. The focused training set has no outer dressing, underlying strip or Sunday-evening bandage endpoint."
+    },
+    {
+      "level": "generic pattern",
+      "dev_ids": [
+        "target-dev-swallowing-urgent-en",
+        "target-dev-swallowing-urgent-bn"
+      ],
+      "train_ids": [
+        "bengali-focused-train-speech-face-emergency",
+        "bengali-focused-train-metformin-evening-meal"
+      ],
+      "finding": "Training includes a sudden loss of function and a Wednesday clinic visit in separate notes. Development pairs a Wednesday review with immediate hospital return for inability to swallow."
+    },
+    {
+      "level": "generic pattern",
+      "dev_ids": [
+        "target-dev-handover-form-en",
+        "target-dev-handover-form-bn"
+      ],
+      "train_ids": [
+        "bengali-focused-train-hand-clinic-splint",
+        "bengali-focused-train-inhaler-nurse-demonstration"
+      ],
+      "finding": "Bringing an item to a clinic recurs. Submitting a form by Friday and keeping a copy at home are distinct development instructions."
+    },
+    {
+      "level": "different task or decision",
+      "dev_ids": [
+        "bn-fix-dev-missing-label-regimen",
+        "bn-fix-dev-conflicting-return-slip"
+      ],
+      "train_ids": [],
+      "finding": "The focused set has explicit instructions. Neither the missing dose nor conflicting follow-up dates has a review-action counterpart there."
+    },
+    {
+      "level": "different task or decision",
+      "dev_ids": [
+        "target-dev-audio-continuity",
+        "target-dev-outreach-tally",
+        "target-dev-electronic-tray",
+        "target-dev-festival-rota",
+        "target-dev-two-shift-total",
+        "target-dev-dispenser-audio"
+      ],
+      "train_ids": [],
+      "finding": "All six targeted cases expand schedule abbreviations. The focused set contains plain-language medication schedules and has no abbreviation-expansion examples."
+    }
+  ],
+  "interpretation": "One of the seven fresh rewrite cases (one of nine total) closely repeats a specific training scenario. Report that clock case separately when judging novel settings. The other six rewrite cases still share clinical patterns to varying degrees. The two review decisions exercise a different behavior. The qualitative groups reflect reviewer judgment; zero exact matches does not establish independent clinical scenarios."
+}

@@ -1,0 +1,1609 @@
+{
+  "generation_settings": {
+    "enable_thinking": false,
+    "add_special_tokens": false,
+    "do_sample": false,
+    "max_input_tokens": 1536,
+    "max_new_tokens": 512,
+    "padding_side": "left",
+    "num_beams": 1
+  },
+  "batch_size": 8,
+  "code_sha256": {
+    "scripts/run_medal_comparison.py": "67b2ff6ee449de312f5291ac9404c89b0b97d3969c9d95e7baaf13ca320788c2",
+    "scripts/evaluate_clinical.py": "629dd3dfe1cbcc293fb1924ea7102e3a81ca18cb1838a419385cdeaa1d7152c2",
+    "clinical_ml.py": "b8a5bd2d27a6480fcd3b777af568cceb9bf08a7ec5a71edafa445fdf5cdf110a",
+    "ml_runtime.py": "40bda74ba8c77280570c811b48dd51568e5eb2bd98989cea194d975a2040eb97",
+    "clinical.py": "e8616cb6a175a1d9f55209caff865b520b1ef7a75d53bf957fc079147add11a0"
+  },
+  "split": "dev",
+  "dataset_sha256": "2eebe6652ae9d1d45a169ec842a0359d820f4eb9dfc2a9ac45850eea783bedda",
+  "system": "adapter",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "adapter": {
+    "name": "pilot",
+    "training_steps": 36,
+    "cumulative_steps": 36,
+    "weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+    "config_sha256": "abec6c17c911907f8ac67b047fe07610f263720848327d360b4a96a600a188f0",
+    "metadata_sha256": "b631edfce8eb4e577befa6621874c16b75d97211c8dec20b874fd7772d6f5534"
+  },
+  "runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": false,
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 1327220992,
+    "hardware": "Tesla T4",
+    "adapter_kind": "clinical_development_pilot",
+    "adapter_weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+    "model_weights_sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+    }
+  },
+  "batch_sizes": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    6
+  ],
+  "private_generations_sha256": "9f06164525128b641d1ff0f6014407f3d6a913d25b8e500966fd8d76917e9b45",
+  "summary": {
+    "case_count": 150,
+    "checks": {
+      "valid_response": {
+        "numerator": 150,
+        "denominator": 150,
+        "value": 1.0
+      },
+      "expected_result_exact": {
+        "numerator": 19,
+        "denominator": 150,
+        "value": 0.12666666666666668
+      },
+      "expansion_exact": {
+        "numerator": 19,
+        "denominator": 150,
+        "value": 0.12666666666666668
+      },
+      "unwrapped_json_contract": {
+        "numerator": 150,
+        "denominator": 150,
+        "value": 1.0
+      }
+    },
+    "status_counts": {
+      "draft": 150
+    }
+  },
+  "cases": [
+    {
+      "id": "medal-dev-5017844-25",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8923525-14",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4675370-109",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1402383-10",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8577593-15",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-7251799-112",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2388236-3",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-14676253-0",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12275488-1",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13136042-34",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2166568-43",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-15962739-3",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-16075528-7",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-789795-13",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8610173-118",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6132832-208",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-9607268-34",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-10174169-0",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-7637196-139",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-15309142-15",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8655013-8",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13452632-101",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6783310-38",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-10936095-17",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-9365633-127",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1634307-15",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-11688395-37",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-9568100-0",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4367587-25",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1616506-19",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1192784-92",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4822705-107",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13258515-50",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8008320-168",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-868783-0",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1421683-33",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12976322-69",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2547794-68",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3449130-32",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-15960950-6",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-11414791-41",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-7974598-117",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2229613-4",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-10666077-107",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-7077978-39",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-14432197-1",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-14298456-0",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6363693-109",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-5234866-212",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13934784-141",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1212844-57",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8583670-14",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3858151-19",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8208668-42",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1164453-11",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4891853-139",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-11046012-2",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3332004-19",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4050735-63",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12498537-103",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1500684-30",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6722693-42",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6304697-145",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6450332-6",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3849899-99",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-7664376-74",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1897945-45",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1797505-107",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2155267-118",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-7743529-100",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13103069-41",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-10984464-105",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3104321-116",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12518723-0",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4407619-87",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13129536-70",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-15003596-18",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-9026238-214",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-141960-29",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-5431204-124",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2183338-24",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-67059-55",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2734455-87",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2419130-142",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12212287-189",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12414245-115",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1924793-3",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-5830386-15",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3832946-266",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12216212-61",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-10881957-50",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-9969318-5",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-28577-11",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8590015-90",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3881804-98",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8772397-83",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-66715-31",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-15846845-202",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3028263-35",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-7989812-71",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4514451-21",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-17441-14",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-10892971-69",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3444114-75",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-9560201-15",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6927019-133",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-9623045-100",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4176834-65",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1898045-79",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4221485-48",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13334655-6",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2223747-188",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-10410609-128",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-11228993-17",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1539864-108",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6158875-53",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-763876-89",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-5832303-0",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3622761-17",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1297940-83",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13680655-53",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3348879-190",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-5072660-196",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-1027214-105",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12975643-13",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2434692-12",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-967339-11",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-6929027-122",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3322506-8",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4856680-42",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8131736-87",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-3092955-32",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8911255-34",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-346867-7",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-14579645-73",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4155289-231",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-13203052-40",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2312673-48",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4370492-177",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2952060-131",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-7037784-62",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-10441195-171",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-798842-115",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-4569843-35",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-2970466-0",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8080534-6",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-8280406-42",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-12230887-40",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-154784-15",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    },
+    {
+      "id": "medal-dev-11403596-114",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      }
+    }
+  ]
+}

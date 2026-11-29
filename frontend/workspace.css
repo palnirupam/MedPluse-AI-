@@ -1,0 +1,134 @@
+:root, .gradio-container {
+    --ink: #183c36;
+    --muted: #4e665e;
+    --teal: #176451;
+    --line: #cbdbd2;
+    --canvas: #f6f7f2;
+    --paper: #fffefa;
+    --serif: "Spectral", Georgia, serif;
+}
+body, gradio-app { background: var(--canvas, #f6f7f2) !important; }
+.gradio-container {
+    width: min(1120px, 100%) !important;
+    margin: 0 auto !important;
+    padding: 0 clamp(16px, 4vw, 48px) 20px !important;
+    background: var(--canvas) !important;
+    color: var(--ink);
+    color-scheme: light;
+    --body-text-color: var(--ink);
+    --body-text-color-subdued: var(--muted);
+    --block-label-text-color: var(--ink);
+    --body-background-fill: var(--canvas);
+    --background-fill-primary: var(--paper);
+    --background-fill-secondary: #e9f0e9;
+    --border-color-primary: var(--line);
+    --input-background-fill: var(--paper);
+    --input-placeholder-color: #62766d;
+    --loader-color: var(--teal);
+}
+.gradio-container main.app { padding: 0 !important; }
+.gradio-container footer { display: none !important; }
+.masthead, .intro, .workspace-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.masthead { padding: 21px 0; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 23px; font-weight: 700; letter-spacing: -.055em; }
+.brand-mark {
+    width: 32px; height: 32px; border-radius: 9px; background-color: var(--teal);
+    background-image: linear-gradient(var(--paper), var(--paper)), linear-gradient(var(--paper), var(--paper));
+    background-size: 5px 17px, 17px 5px; background-position: center; background-repeat: no-repeat;
+}
+.offline { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.offline i { width: 8px; height: 8px; border-radius: 50%; background: #427959; }
+.intro { padding: clamp(23px, 3vw, 36px) 0; }
+.intro h1 { font: 500 clamp(34px, 5vw, 60px)/1.08 var(--serif); letter-spacing: -.045em; color: var(--ink); margin: 0; }
+.intro p { font-size: 16px; line-height: 1.5; margin: 12px 0 0; color: var(--muted); }
+.note-art {
+    position: relative; width: 136px; height: 78px; flex: none; margin-right: 16px;
+    background: radial-gradient(#b8cbbc 1px, transparent 1.4px) 0 0 / 8px 8px;
+}
+.note-art i, .note-art b {
+    position: absolute; display: block; width: 57px; height: 72px; border: 1px solid #799989; border-radius: 4px;
+    background: #e2ecdf; left: 35px; top: 1px; transform: rotate(-14deg);
+}
+.note-art b { left: 49px; top: 0; background: var(--paper); transform: rotate(9deg); }
+.note-art b::before, .paper-icon::before {
+    content: ""; position: absolute; left: 18%; top: 44%; width: 63%; height: 32%;
+    background: repeating-linear-gradient(to bottom, #7d9e8c 0 2px, transparent 2px 7px);
+}
+.note-art b::after { content: "+"; position: absolute; left: 15%; top: 0; color: var(--teal); font: bold 23px/1.4 sans-serif; }
+#tasks { gap: 18px; }
+#answer-method { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.clinical-result small { display: block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+#tasks .tab-wrapper, #tasks .tab-container { height: auto; padding: 0; }
+#tasks .tab-container { overflow: visible; border-bottom: 1px solid var(--line); }
+#tasks .tab-container::after { display: none; }
+/* Both tasks wrap to fit. Gradio's single-line overflow measurement would hide the second. */
+#tasks .tab-container[aria-hidden="true"] { display: none; }
+#tasks button[role="tab"] {
+    justify-content: center; min-height: 50px; height: auto; padding: 8px 18px; color: var(--muted);
+    font-size: 15px; font-weight: 600; line-height: 1.35; white-space: normal;
+}
+#tasks button[role="tab"][aria-selected="true"] { color: var(--teal); }
+#tasks button[role="tab"][aria-selected="true"]::after { height: 3px; background: var(--teal); }
+#tasks [role="tabpanel"] { border: 0; background: transparent; border-radius: 0; padding: 0; }
+.work-area { gap: 18px !important; align-items: stretch; }
+.note-panel, .result-panel { border-radius: 14px; border: 1px solid var(--line); padding: clamp(18px, 2.7vw, 30px); }
+.note-panel { background: var(--paper); gap: 15px !important; }
+.result-panel { background: #edf3eb; gap: 18px !important; }
+.work-area h2 { color: var(--ink); font: 500 clamp(23px, 2.4vw, 30px)/1.2 var(--serif); letter-spacing: -.03em; margin: 0; }
+.note-panel .form { background: transparent; border: 0; box-shadow: none; gap: 14px; overflow: visible; }
+.note-panel .block { background: transparent; border: 0; padding: 0; box-shadow: none; overflow: visible; }
+.note-panel label span { font-size: 14px; font-weight: 600; color: var(--ink); }
+#tasks .note-panel :is(textarea, input[type="text"]) {
+    padding: 11px 12px; border: 1px solid #859e90; border-radius: 7px; background: #fff; color: var(--ink);
+    font: 400 16px/1.55 Inter, "Segoe UI", sans-serif; box-shadow: none; resize: vertical;
+}
+#tasks .note-panel :is(textarea, input[type="text"]):focus { border-color: var(--teal); outline: 2px solid var(--teal); outline-offset: -2px; }
+.note-panel .example-label { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0; }
+.example-buttons { gap: 7px !important; margin-top: -8px; }
+.example-buttons button, .example-single {
+    flex: 0 1 auto !important; align-self: flex-start; width: auto !important; min-height: 36px;
+    padding: 6px 12px; border: 1px solid var(--line); border-radius: 20px; background: #f4f7f1;
+    color: var(--teal); font-size: 13px; font-weight: 600; box-shadow: none;
+}
+.example-buttons button:hover, .example-single:hover { background: #e4eee3; border-color: #93ad9d; }
+.submit-note {
+    min-height: 44px; padding: 8px 18px; border: 0; border-radius: 7px; background: var(--teal); color: #fff;
+    align-self: flex-start; width: auto !important; font-size: 15px; font-weight: 650; box-shadow: none;
+}
+.submit-note::after { content: "→"; margin-left: 10px; }
+.submit-note:hover { background: #104e40; }
+.note-panel [role="radiogroup"] label { background: var(--paper); border: 1px solid #a9bcb0; border-radius: 7px; color: var(--ink); }
+.note-panel input[type="radio"] { accent-color: var(--teal); }
+.result-panel .block { border: 0; background: transparent; box-shadow: none; padding: 0; }
+.empty-result {
+    display: grid; place-items: center; align-content: center; gap: 14px; min-height: 208px;
+    border: 1px dashed #a7bcac; border-radius: 8px; padding: 16px; color: var(--muted); text-align: center;
+}
+.empty-result p { margin: 0; font-size: 14px; line-height: 1.5; }
+.paper-icon { position: relative; width: 30px; height: 37px; border: 1.5px solid #759383; border-radius: 4px; background: #f8faf4; }
+.paper-icon::before { top: 30%; height: 45%; }
+.clinical-result { color: var(--ink); overflow-wrap: anywhere; }
+.clinical-result h3 { display: inline-block; margin: 0 0 10px; padding: 4px 9px; border-radius: 5px; background: #d9e8d8; color: #27523d; font-size: 13px; }
+.clinical-result[data-state="needs_review"] h3, .clinical-result[data-state="invalid"] h3 { background: #f4e5c4; color: #694416; }
+.result-text, .result-source p { white-space: pre-wrap; line-height: 1.65; font-size: 16px; margin: 0 0 12px; }
+#abbreviations .result-text { font: 500 30px/1.3 var(--serif); }
+.review-note, .clinical-result li { font-size: 14px; line-height: 1.55; }
+.review-note { color: var(--muted); margin: 15px 0; }
+.clinical-result ul { margin: 3px 0 16px; padding-left: 19px; list-style: disc; }
+.result-source { border-top: 1px solid var(--line); }
+.result-source summary { width: fit-content; cursor: pointer; padding: 11px 0; color: var(--teal); font-size: 14px; font-weight: 600; }
+.result-source p { font-size: 14px; }
+.workspace-foot { padding: 16px 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+#tasks :is(button, summary, input):focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 680px) {
+    .masthead { padding: 15px 0; }
+    .note-art { display: none; }
+    .intro p { font-size: 15px; }
+    #tasks button[role="tab"] { flex: 1 1 0; padding: 8px 6px; font-size: 14px; }
+    .work-area > .note-panel, .work-area > .result-panel { flex: 1 1 100% !important; min-width: 0 !important; }
+    .empty-result { min-height: 100px; gap: 8px; }
+    .workspace-foot { flex-wrap: wrap; gap: 4px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #tasks *, #tasks *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}

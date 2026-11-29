@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "device": "cpu",
+  "machine": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel Core i5-13420H",
+  "torch_version": "2.9.1+cu128",
+  "cpu_threads": 2,
+  "weights": "bitsandbytes NF4 double-quant",
+  "compute_dtype": "float32",
+  "model_footprint_bytes": 1949798656,
+  "case_id": "abbr-dev-frequency-calendar-1",
+  "load_seconds": 55.53637560000061,
+  "prompt_tokens": 176,
+  "output_tokens": 16,
+  "timed_generate_seconds": 39.39750819999972,
+  "output_tokens_per_second": 0.40611705488521516,
+  "scope": "Single synthetic base-model prompt. Load excluded. Timed generation includes prefill. Fixed output token count."
+}

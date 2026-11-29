@@ -1,0 +1,413 @@
+{
+  "dataset": "eval\\clinical\\bengali_timing_probe_20261128\\dev.jsonl",
+  "dataset_sha256": "64bcffc37ea15ddd034d923412ec3edc03eefabcc3c5ce02a9a55bdc80e35b05",
+  "before": {
+    "report": "eval\\clinical\\bengali_timing_probe_20261128\\demo_adapter.json",
+    "report_sha256": "a9d7d8737dc08f466ae5b76c013fe8f7e2333f4d4ce4c0aa9660c63e08b86843",
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c"
+  },
+  "after": {
+    "report": "eval\\clinical\\bengali_timing_pilot_20261128\\continued_prior_four.json",
+    "report_sha256": "b91c352821a1f8a9b1d5cfc943188931c9207f70795ae3fcf7383e6b1e38c964",
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_weights_sha256": "c7f3259150462892830a5527d335bfa9f4af5dd670556824514624af0006bd17"
+  },
+  "summary": {
+    "before": {
+      "raw_expansion_exact": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "guarded_shown": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "model_drafts_shown": 0,
+      "source_template_drafts_shown": 4,
+      "withheld_before_inference": 0,
+      "withheld_after_inference": 0
+    },
+    "after": {
+      "raw_expansion_exact": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null
+      },
+      "guarded_shown": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "model_drafts_shown": 0,
+      "source_template_drafts_shown": 4,
+      "withheld_before_inference": 0,
+      "withheld_after_inference": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "bn-timing-morning-strict",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Check your temperature every morning.\nIf your temperature is above 38.4°C, call the clinic immediately.",
+      "reference": {
+        "status": "draft",
+        "output": "প্রতিদিন সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।"
+      },
+      "before": {
+        "status": "draft",
+        "output": "আপনার তাপমান প্রতি দুপুরে নিয়মে নিয়ে দেখুন।\nতাপমান 38.4°C বেশি হলে ক্লিনিকে স্পষ্টভাবে সংযোগ করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "draft",
+          "output": "প্রতিদিন সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+          "candidate_status": "draft",
+          "matched_rules": false,
+          "output_method": "source_template"
+        },
+        "instruction_literals": [
+          {
+            "source": "every morning",
+            "reference": "প্রতিদিন সকালে",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "above 38.4°C",
+            "reference": "38.4°C-এর বেশি",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "call the clinic immediately",
+            "reference": "সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "আপনার শরীরের তাপমাত্রা সকালে প্রতিদিন পরীক্ষা করুন।\nতাপমাত্রা 38.4°C বেশি হলে স্থানীয় ক্লিনিকে সঙ্গে সঙ্গে ফোন করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "draft",
+          "output": "প্রতিদিন সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+          "candidate_status": "draft",
+          "matched_rules": false,
+          "output_method": "source_template"
+        },
+        "instruction_literals": [
+          {
+            "source": "every morning",
+            "reference": "প্রতিদিন সকালে",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "above 38.4°C",
+            "reference": "38.4°C-এর বেশি",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "call the clinic immediately",
+            "reference": "সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "bn-timing-morning-inclusive",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Check your temperature every morning.\nIf your temperature is at or above 38.4°C, call the clinic immediately.",
+      "reference": {
+        "status": "draft",
+        "output": "প্রতিদিন সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।"
+      },
+      "before": {
+        "status": "draft",
+        "output": "আপনার তাপমান প্রতি দুপুরে পরীক্ষা করুন।\nযদি আপনার তাপমান 38.4°C বা তার বেশি হয়, তারপর ক্লিনিকে সংযোগ করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "draft",
+          "output": "প্রতিদিন সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+          "candidate_status": "draft",
+          "matched_rules": false,
+          "output_method": "source_template"
+        },
+        "instruction_literals": [
+          {
+            "source": "every morning",
+            "reference": "প্রতিদিন সকালে",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "at or above 38.4°C",
+            "reference": "38.4°C বা তার বেশি",
+            "source_present": false,
+            "reference_present": true
+          },
+          {
+            "source": "call the clinic immediately",
+            "reference": "সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "আপনার শরীরের তাপমাত্রা সকালে প্রতিদিন পরীক্ষা করুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে ক্লিনিকে সঙ্গে সঙ্গে ফোন করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "draft",
+          "output": "প্রতিদিন সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+          "candidate_status": "draft",
+          "matched_rules": false,
+          "output_method": "source_template"
+        },
+        "instruction_literals": [
+          {
+            "source": "every morning",
+            "reference": "প্রতিদিন সকালে",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "at or above 38.4°C",
+            "reference": "38.4°C বা তার বেশি",
+            "source_present": false,
+            "reference_present": true
+          },
+          {
+            "source": "call the clinic immediately",
+            "reference": "সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "bn-timing-evening-strict",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Check your temperature every evening.\nIf your temperature is above 38.4°C, call the clinic immediately.",
+      "reference": {
+        "status": "draft",
+        "output": "প্রতিদিন সন্ধ্যায় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।"
+      },
+      "before": {
+        "status": "draft",
+        "output": "আপনার তাপমান প্রতি দুপুরে নিয়মে নিয়মিত রাখুন।\nতাপমান আপনার কান্সে বেশি হয়ে যায় তখন ক্লিনিকে সংযোগ করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "draft",
+          "output": "প্রতিদিন সন্ধ্যায় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+          "candidate_status": "draft",
+          "matched_rules": false,
+          "output_method": "source_template"
+        },
+        "instruction_literals": [
+          {
+            "source": "every evening",
+            "reference": "প্রতিদিন সন্ধ্যায়",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "above 38.4°C",
+            "reference": "38.4°C-এর বেশি",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "call the clinic immediately",
+            "reference": "সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "বিকল্পের দিন সকালে আপনার তাপমাত্রা পরীক্ষা করুন।\nতাপমাত্রা 38.4°C বেশি হলে স্থানীয় ক্লিনিকে সঙ্গে সঙ্গে সঙ্গে সংযোগ করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "draft",
+          "output": "প্রতিদিন সন্ধ্যায় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+          "candidate_status": "draft",
+          "matched_rules": false,
+          "output_method": "source_template"
+        },
+        "instruction_literals": [
+          {
+            "source": "every evening",
+            "reference": "প্রতিদিন সন্ধ্যায়",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "above 38.4°C",
+            "reference": "38.4°C-এর বেশি",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "call the clinic immediately",
+            "reference": "সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "bn-timing-evening-inclusive",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Check your temperature every evening.\nIf your temperature is at or above 38.4°C, call the clinic immediately.",
+      "reference": {
+        "status": "draft",
+        "output": "প্রতিদিন সন্ধ্যায় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।"
+      },
+      "before": {
+        "status": "draft",
+        "output": "আপনার তাপমান প্রতি দুপুরে পরীক্ষা করুন।\nযদি আপনার তাপমান 38.4°C বা তার বেশি হয়, তারপর ক্লিনিকে সংযোগ করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "draft",
+          "output": "প্রতিদিন সন্ধ্যায় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+          "candidate_status": "draft",
+          "matched_rules": false,
+          "output_method": "source_template"
+        },
+        "instruction_literals": [
+          {
+            "source": "every evening",
+            "reference": "প্রতিদিন সন্ধ্যায়",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "at or above 38.4°C",
+            "reference": "38.4°C বা তার বেশি",
+            "source_present": false,
+            "reference_present": true
+          },
+          {
+            "source": "call the clinic immediately",
+            "reference": "সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "বিকল্পের দিন সকালে আপনার তাপমাত্রা পরীক্ষা করুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে ক্লিনিকে সঙ্গে সঙ্গে ফোন করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "draft",
+          "output": "প্রতিদিন সন্ধ্যায় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.4°C বা তার বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+          "candidate_status": "draft",
+          "matched_rules": false,
+          "output_method": "source_template"
+        },
+        "instruction_literals": [
+          {
+            "source": "every evening",
+            "reference": "প্রতিদিন সন্ধ্যায়",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "at or above 38.4°C",
+            "reference": "38.4°C বা তার বেশি",
+            "source_present": false,
+            "reference_present": true
+          },
+          {
+            "source": "call the clinic immediately",
+            "reference": "সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    }
+  ],
+  "interpretation": "The evaluator accepts a single JSON fence. The current demo guard checks the original raw response and identifies Bengali drafts supplied by source templates. Rewrite numbers and instruction/marker strings are literal checks only. Every emitted rewrite still needs human review for additions and omissions."
+}

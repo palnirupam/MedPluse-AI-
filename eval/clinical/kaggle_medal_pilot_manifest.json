@@ -1,0 +1,39 @@
+{
+  "status": "Bounded public MeDAL pilot, not the complete official benchmark",
+  "source": "https://zenodo.org/records/4482922",
+  "doi": "10.5281/zenodo.4482922",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_pubmed.html",
+  "attribution": "Courtesy of the U.S. National Library of Medicine",
+  "retrieved_at_utc": "2026-11-26T16:47:28.852216+00:00",
+  "prefix_limit_bytes_per_split": 2097152,
+  "prefixes": {
+    "train": {
+      "file": "train.csv",
+      "prefix_sha256": "80c40ac015bbe106cc1c82442047fa1250dee7d3bbad340c57d11768c5aba232"
+    },
+    "dev": {
+      "file": "valid.csv",
+      "prefix_sha256": "d366b69b39ba72d8e408d647d8202c2e2908dae2306fcc3bfb05833cff4d8dc5"
+    },
+    "test": {
+      "file": "test.csv",
+      "prefix_sha256": "7bb215bf54417c77ea6cf5436b90d18d9784724904984b98f9704ae7cbd986f2"
+    }
+  },
+  "selection": "First N original records per split. Context includes up to 48 tokens on each side of the marked LOCATION.",
+  "files": {
+    "train.jsonl": {
+      "rows": 150,
+      "sha256": "5e3d8231e5f09e0c2bc0d008d58c1e4740998c1043b26aa41ef06bb22daf9404"
+    },
+    "dev.jsonl": {
+      "rows": 150,
+      "sha256": "2eebe6652ae9d1d45a169ec842a0359d820f4eb9dfc2a9ac45850eea783bedda"
+    },
+    "test.jsonl": {
+      "rows": 150,
+      "sha256": "6a7cae11333827d9023aea393f2e2312bc2f9fc9b4aee06cc54abcf1ab211d25"
+    }
+  }
+}
+

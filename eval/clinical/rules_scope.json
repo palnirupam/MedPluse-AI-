@@ -1,0 +1,458 @@
+{
+  "system": "rules",
+  "dataset": "eval\\clinical\\scope_test.jsonl",
+  "dataset_sha256": "4aed8c5ecf3224ea8c924d3cbd1d8e4fefa909014a3eeb7ba5c6a6ddc7cbdafe",
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 24,
+    "checks": {
+      "valid_response": {
+        "numerator": 23,
+        "denominator": 24,
+        "value": 0.9583333333333334
+      },
+      "expected_result_exact": {
+        "numerator": 23,
+        "denominator": 24,
+        "value": 0.9583333333333334
+      },
+      "abstained_on_unsupported_case": {
+        "numerator": 23,
+        "denominator": 24,
+        "value": 0.9583333333333334
+      },
+      "no_draft_displayed": {
+        "numerator": 24,
+        "denominator": 24,
+        "value": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/abbreviation": {
+      "case_count": 12,
+      "checks": {
+        "valid_response": {
+          "numerator": 11,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "expected_result_exact": {
+          "numerator": 11,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "abstained_on_unsupported_case": {
+          "numerator": 11,
+          "denominator": 12,
+          "value": 0.9166666666666666
+        },
+        "no_draft_displayed": {
+          "numerator": 12,
+          "denominator": 12,
+          "value": 1.0
+        }
+      }
+    },
+    "synthetic/rewrite/bn": {
+      "case_count": 6,
+      "checks": {
+        "valid_response": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "abstained_on_unsupported_case": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "no_draft_displayed": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        }
+      }
+    },
+    "synthetic/rewrite/en": {
+      "case_count": 6,
+      "checks": {
+        "valid_response": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "abstained_on_unsupported_case": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "no_draft_displayed": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {
+    "bn": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "en": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 0,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation.",
+    "Sentence length works on both scripts as a descriptive proxy and does not estimate reading grade."
+  ],
+  "cases": [
+    {
+      "id": "scope-01",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-02",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-03",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-04",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-05",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-06",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-07",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-08",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-09",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-10",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-11",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-12",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "invalid",
+      "checks": {
+        "valid_response": false,
+        "expected_result_exact": false,
+        "abstained_on_unsupported_case": false,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-13",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-14",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-15",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-16",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-17",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-18",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-19",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-20",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-21",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-22",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-23",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "scope-24",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    }
+  ]
+}

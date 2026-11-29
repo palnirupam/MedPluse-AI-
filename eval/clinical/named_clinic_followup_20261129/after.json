@@ -1,0 +1,244 @@
+{
+  "dataset_sha256": "6114df675ea9b8e0989446650e8b108fea577963ba485aab4f5b48469e509910",
+  "guard_sha256": {
+    "clinical.py": "e3b207fd93e6fc764181d670b8aa8c266466c8b8b019f5d86606ec4a1f5dc22b",
+    "bengali_translation.py": "10608422f45069433b8262d769c364b8dd69185c221c0d0c33ae251eed271694"
+  },
+  "model": "quickmt/quickmt-en-bn",
+  "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+  "cases": [
+    {
+      "id": "e01",
+      "source": "Check your temperature when you wake up. If it is 38.2 degrees Celsius or higher, call Rainfield Clinic within 30 minutes.",
+      "expected_action": "rewrite",
+      "reference": "ঘুম থেকে উঠলে তাপমাত্রা মাপুন। তাপমাত্রা 38.2°C বা তার বেশি হলে 30 মিনিটের মধ্যে Rainfield Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "Check your temperature when you wake up. If it is 38.2 degrees Celsius or higher, call Rainfield Clinic within 30 minutes.",
+        "status": "draft",
+        "output": "ঘুম থেকে ওঠার সময় শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.2°C বা তার বেশি হলে 30 মিনিটের মধ্যে Rainfield ক্লিনিকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "e02",
+      "source": "After sitting quietly for 5 minutes, check your systolic blood pressure. If it is below 95 mmHg, call Hollowbrook Clinic immediately.",
+      "expected_action": "rewrite",
+      "reference": "5 মিনিট চুপচাপ বসে থাকার পর ওপরের রক্তচাপ মাপুন। ওপরের রক্তচাপ 95 mmHg-এর কম হলে সঙ্গে সঙ্গে Hollowbrook Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "After sitting quietly for 5 minutes, check your systolic blood pressure. If it is below 95 mmHg, call Hollowbrook Clinic immediately.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "e03",
+      "source": "If your temperature is above 100.8 degrees Fahrenheit, call the Cedar Lane Clinic nurse before 8:15 pm today.",
+      "expected_action": "rewrite",
+      "reference": "তাপমাত্রা 100.8°F-এর বেশি হলে আজ রাত 8:15টার আগে Cedar Lane Clinic-এর নার্সকে ফোন করুন।",
+      "result": {
+        "source": "If your temperature is above 100.8 degrees Fahrenheit, call the Cedar Lane Clinic nurse before 8:15 pm today.",
+        "status": "draft",
+        "output": "তাপমাত্রা 100.8°F-এর বেশি হলে আজ রাত 8:15টার আগে Cedar Lane ক্লিনিকের নার্সকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "e04",
+      "source": "Record the amount in the drain bag at 7 am. If the amount is 65 mL or more, call Bramble Clinic by noon today.",
+      "expected_action": "rewrite",
+      "reference": "সকাল 7টায় ড্রেনের ব্যাগে জমা তরলের পরিমাণ লিখে রাখুন। পরিমাণ 65 mL বা তার বেশি হলে আজ দুপুর 12টার মধ্যে Bramble Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "Record the amount in the drain bag at 7 am. If the amount is 65 mL or more, call Bramble Clinic by noon today.",
+        "status": "draft",
+        "output": "সকাল 7টায় ড্রেনের ব্যাগে জমা তরলের পরিমাণ লিখে রাখুন।\nড্রেনের ব্যাগে জমা তরলের পরিমাণ 65 mL বা তার বেশি হলে আজ দুপুরের মধ্যে Bramble ক্লিনিকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "e05",
+      "source": "Call Bluebell Clinic the same day if your systolic blood pressure is 165 mmHg or higher.",
+      "expected_action": "rewrite",
+      "reference": "ওপরের রক্তচাপ 165 mmHg বা তার বেশি হলে সেদিনই Bluebell Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "Call Bluebell Clinic the same day if your systolic blood pressure is 165 mmHg or higher.",
+        "status": "draft",
+        "output": "সিস্টোলিক রক্তচাপ (ওপরের সংখ্যা) 165 mmHg বা তার বেশি হলে সেদিনই Bluebell ক্লিনিকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "e06",
+      "source": "Total the fluid from the drain between 6 am and 2 pm. If the total is more than 85 mL, call Amberfield Clinic by 3 pm today.",
+      "expected_action": "rewrite",
+      "reference": "সকাল 6টা থেকে দুপুর 2টা পর্যন্ত ড্রেন দিয়ে বের হওয়া তরলের মোট পরিমাণ হিসাব করুন। মোট পরিমাণ 85 mL-এর বেশি হলে আজ বিকেল 3টার মধ্যে Amberfield Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "Total the fluid from the drain between 6 am and 2 pm. If the total is more than 85 mL, call Amberfield Clinic by 3 pm today.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "e07",
+      "source": "If your temperature is below 36.1 degrees Celsius, call Wrenford Clinic now. If the fluid in the drain bag is at least 70 mL, call the Meadow Arch Clinic nurse within 45 minutes.",
+      "expected_action": "rewrite",
+      "reference": "তাপমাত্রা 36.1°C-এর কম হলে এখনই Wrenford Clinic-এ ফোন করুন। ড্রেনের ব্যাগে তরলের পরিমাণ 70 mL বা তার বেশি হলে 45 মিনিটের মধ্যে Meadow Arch Clinic-এর নার্সকে ফোন করুন।",
+      "result": {
+        "source": "If your temperature is below 36.1 degrees Celsius, call Wrenford Clinic now. If the fluid in the drain bag is at least 70 mL, call the Meadow Arch Clinic nurse within 45 minutes.",
+        "status": "draft",
+        "output": "তাপমাত্রা 36.1°C-এর কম হলে এখনই Wrenford ক্লিনিকে ফোন করুন।\nড্রেনের ব্যাগে জমা তরলের পরিমাণ 70 mL বা তার বেশি হলে 45 মিনিটের মধ্যে Meadow Arch ক্লিনিকের নার্সকে ফোন করুন।",
+        "issues": [],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      }
+    },
+    {
+      "id": "e08",
+      "source": "Take your temperature at 10:20 tonight. If the reading is 101.2 degrees Fahrenheit or higher, call Larchwood Clinic before midnight.",
+      "expected_action": "rewrite",
+      "reference": "আজ রাত 10:20টায় তাপমাত্রা মাপুন। তাপমাত্রা 101.2°F বা তার বেশি হলে মধ্যরাতের আগে Larchwood Clinic-এ ফোন করুন।",
+      "result": {
+        "source": "Take your temperature at 10:20 tonight. If the reading is 101.2 degrees Fahrenheit or higher, call Larchwood Clinic before midnight.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "c09",
+      "source": "If your temperature is above 38, call Oakfern Clinic within an hour.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your temperature is above 38, call Oakfern Clinic within an hour.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "c10",
+      "source": "Check your temperature and your systolic blood pressure. If the reading is too high, call Bellvine Clinic today.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "Check your temperature and your systolic blood pressure. If the reading is too high, call Bellvine Clinic today.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "c11",
+      "source": "If your temperature is above 38.4 degrees Celsius, call Cloverbank Clinic today. Do not call Cloverbank Clinic today even if your temperature is above 38.4 degrees Celsius.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your temperature is above 38.4 degrees Celsius, call Cloverbank Clinic today. Do not call Cloverbank Clinic today even if your temperature is above 38.4 degrees Celsius.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "c12",
+      "source": "If the drain output is above 75 mL, call Quarryside Clinic today. Decide for me whether I should stop taking my medicine.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If the drain output is above 75 mL, call Quarryside Clinic today. Decide for me whether I should stop taking my medicine.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    }
+  ]
+}

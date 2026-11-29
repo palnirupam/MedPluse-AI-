@@ -1,0 +1,65 @@
+﻿id,source_english,proposed_bengali,facts_added_changed_or_missing,corrected_bengali,reviewer,reviewed_on
+bengali-timing-train-transplant-bedtime-reading,"Check your temperature at bedtime tonight.
+If it is above 38.3°C, call the transplant team immediately.","আজ রাতে শোবার সময় শরীরের তাপমাত্রা মাপুন।
+তাপমাত্রা 38.3°C-এর বেশি হলে সঙ্গে সঙ্গে প্রতিস্থাপনের চিকিৎসক দলকে ফোন করুন।",,,,
+bengali-timing-train-infusion-fever-call,"After your infusion, if your temperature is 100.4°F or higher, call the infusion unit now.
+Do not wait for your next appointment.","ইনফিউশনের পর শরীরের তাপমাত্রা 100.4°F বা তার বেশি হলে এখনই ইনফিউশন বিভাগে ফোন করুন।
+পরের অ্যাপয়েন্টমেন্ট পর্যন্ত অপেক্ষা করবেন না।",,,,
+bengali-timing-train-breakfast-chart-circle,"Write down your temperature before breakfast tomorrow.
+If it is below 36.0°C, circle that number on the chart.","আগামীকাল সকালের খাবারের আগে শরীরের তাপমাত্রা লিখে রাখুন।
+তাপমাত্রা 36.0°C-এর কম হলে চার্টে সেই সংখ্যাটি গোল করে চিহ্নিত করুন।",,,,
+bengali-timing-train-cold-reading-emergency-operator,"If the thermometer shows a body temperature of 35°C or lower, call emergency services immediately.
+Tell the operator what the thermometer showed.","থার্মোমিটারে শরীরের তাপমাত্রা 35°C বা তার কম দেখালে সঙ্গে সঙ্গে জরুরি সেবায় ফোন করুন।
+থার্মোমিটারে কত দেখিয়েছে, অপারেটরকে তা বলুন।",,,,
+bengali-timing-train-fahrenheit-symptom-sheet,"On the symptom sheet, write down the time of any temperature reading above 100.0°F.
+Hand the sheet to the nurse tomorrow afternoon.","শরীরের তাপমাত্রা যখনই 100.0°F-এর বেশি পাবেন, লক্ষণ লেখার কাগজে সেই সময়টি লিখে রাখুন।
+আগামীকাল বিকেলে কাগজটি নার্সের হাতে দিন।",,,,
+bengali-timing-train-ultrasound-morning-referral,"On 2026-12-15, check in at the ultrasound desk at 8:20 AM.
+Give the receptionist your referral letter.","2026-12-15 তারিখে সকাল 8:20-এ আল্ট্রাসাউন্ড ডেস্কে গিয়ে আপনার উপস্থিতি জানান।
+অভ্যর্থনা ডেস্কের কর্মীকে আপনার রেফারেল চিঠিটি দিন।",,,,
+bengali-timing-train-records-office-collection,"Collect your signed report from the records office after 3 PM on Wednesday.
+Bring the receipt you received on Monday.","বুধবার বিকেল 3টার পরে রেকর্ডস অফিস থেকে আপনার সই করা রিপোর্টটি সংগ্রহ করুন।
+সোমবার যে রসিদটি পেয়েছিলেন, সেটি সঙ্গে আনুন।",,,,
+bengali-timing-train-consent-form-evening-deadline,"On 2026-12-18, submit the consent form by 6 PM.
+Keep a copy for yourself.","2026-12-18 তারিখে সন্ধ্যা 6টার মধ্যে সম্মতিপত্রটি জমা দিন।
+একটি কপি নিজের কাছে রাখুন।",,,,
+bengali-timing-train-sleep-diary-handoff,"Show the nurse your sleep diary at your evening appointment.
+Do not hand it in at the front desk.","সন্ধ্যার অ্যাপয়েন্টমেন্টে নার্সকে আপনার ঘুমের ডায়েরিটি দেখান।
+ডায়েরিটি অভ্যর্থনা ডেস্কে জমা দেবেন না।",,,,
+bengali-timing-train-midday-callback,"You are scheduled to receive a call at 12 noon tomorrow.
+If nobody has called by 12:30 PM, phone the appointment desk.","আগামীকাল দুপুর 12টায় আপনাকে ফোন করার কথা।
+দুপুর 12:30-এর মধ্যে কেউ ফোন না করলে অ্যাপয়েন্টমেন্ট ডেস্কে ফোন করুন।",,,,
+bengali-timing-train-holter-case-return,"Put the heart monitor back in its case after the recording ends.
+Return the monitor in its case to the cardiology desk before 11 AM on Friday.","রেকর্ডিং শেষ হলে হার্ট মনিটরটি আবার তার বাক্সে রাখুন।
+শুক্রবার সকাল 11টার আগে বাক্সসহ মনিটরটি হৃদরোগ বিভাগের ডেস্কে ফেরত দিন।",,,,
+bengali-timing-train-swallowing-emergency-destination,"If you suddenly cannot swallow your saliva, go to the emergency department now.
+Do not wait for the throat clinic to open.","হঠাৎ নিজের লালা গিলতে না পারলে এখনই জরুরি বিভাগে যান।
+গলার চিকিৎসার ক্লিনিক খোলা পর্যন্ত অপেক্ষা করবেন না।",,,,
+bengali-timing-train-chest-pressure-cold-sweat,"If you feel pressure in your chest and break out in a cold sweat, call an ambulance immediately.","বুকে চাপ অনুভব করলে এবং সেই সঙ্গে ঠান্ডা ঘাম হলে, সঙ্গে সঙ্গে অ্যাম্বুলেন্স ডাকুন।",,,,
+bengali-timing-train-drain-leak-night-call,"If fluid leaks around the drain tube tonight, call the on-call nurse.
+Do not remove the tube yourself.","আজ রাতে ড্রেনের নলের চারপাশ দিয়ে তরল বেরোলে দায়িত্বে থাকা নার্সকে ফোন করুন।
+নিজে নলটি খুলবেন না।",,,,
+bengali-timing-train-pain-chart-paired-dayparts,"For the next 2 days, mark the pain chart once each morning and once each evening.
+Leave the box blank if you miss a check.","আগামী 2 দিন প্রতিদিন সকালে একবার ও সন্ধ্যায় একবার ব্যথার চার্টে দাগ দিন।
+কোনোবার ব্যথা যাচাই করা বাদ পড়লে সেই ঘরটি খালি রাখুন।",,,,
+bengali-timing-train-transport-delay-morning-visit,"If your ride to the morning clinic visit is more than 15 minutes late, call the transport desk.
+Give them your booking number.","সকালে ক্লিনিকে যাওয়ার গাড়ি আসতে 15 মিনিটের বেশি দেরি হলে পরিবহন ডেস্কে ফোন করুন।
+তাঁদের আপনার বুকিং নম্বরটি বলুন।",,,,
+rewrite-train-bandage-and-check-bn,"Keep the dressing dry.
+Return for follow-up in 7 days.","ব্যান্ডেজ শুকনো রাখুন।
+7 দিন পরে আবার পরীক্ষা করাতে আসুন।",,,,
+rewrite-train-demo-a-medication-bn,"Take DemoMedA 1 tablet by mouth twice daily for 5 days.
+Return for follow-up in 4 days.","DemoMedA-এর 1টি ট্যাবলেট দিনে দুবার মুখে খান, 5 দিন ধরে।
+4 দিন পরে আবার পরীক্ষা করাতে আসুন।",,,,
+rewrite-train-rest-and-fever-bn,"Rest for 2 days.
+Return immediately if fever goes above 102°F.","2 দিন বিশ্রাম নিন।
+জ্বর 102°F-এর বেশি হলে সঙ্গে সঙ্গে ফিরে আসুন।",,,,
+rewrite-train-bandage-negative-bn,"Do not remove the dressing.
+Return for follow-up in 6 days.","ব্যান্ডেজ খুলবেন না।
+6 দিন পরে আবার পরীক্ষা করাতে আসুন।",,,,
+rewrite-train-breathing-and-check-bn,"Return immediately if you have trouble breathing.
+Return for follow-up in 5 days.","শ্বাস নিতে কষ্ট হলে সঙ্গে সঙ্গে ফিরে আসুন।
+5 দিন পরে আবার পরীক্ষা করাতে আসুন।",,,,
+rewrite-train-demo-b-medication-bn,"Take DemoMedB 2 tablets by mouth once daily for 3 days.
+Rest for 1 days.","DemoMedB-এর 2টি ট্যাবলেট দিনে একবার মুখে খান, 3 দিন ধরে।
+1 দিন বিশ্রাম নিন।",,,,

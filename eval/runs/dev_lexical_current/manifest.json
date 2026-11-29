@@ -1,0 +1,35 @@
+{
+  "created_at_utc": "2026-11-25T16:19:13.552214+00:00",
+  "drafts": true,
+  "scope": "Provisional draft evaluation; do not select checkpoints or thresholds from test_100",
+  "dataset": "eval/dev_40.jsonl",
+  "dataset_sha256": "c15f05244f0370262e4568a498d2d449053a063eead51b514eb6b76e3e9dbd3e",
+  "corpus_sha256": "f2ecd9199c2d62c6943926a82a1f8ac12d2100b08316c7bc9f8f2c85164b524d",
+  "core_sha256": "d9675f963af46ca6449cbc4c020c8ddfd01e4b5c181701be76e680e406f61279",
+  "runtime_sha256": "40bda74ba8c77280570c811b48dd51568e5eb2bd98989cea194d975a2040eb97",
+  "prompt_sha256": "da36391c39fb5bddc780114c48e9ac02a7ee44758b4eaa4d0fafa1ed2d9459b3",
+  "retrieval": "lexical",
+  "ranker_metadata": {
+    "mode": "lexical"
+  },
+  "context_precompute_seconds": 0.030841400000099384,
+  "min_retrieval_score": 0.3,
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.21.3",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "sentence-transformers": "5.7.0"
+  },
+  "systems": {
+    "baseline": {
+      "runtime": {
+        "mode": "extractive baseline"
+      },
+      "load_seconds": 0,
+      "warmup_seconds": 0,
+      "adapter_training_kind": null
+    }
+  }
+}

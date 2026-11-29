@@ -1,0 +1,1295 @@
+{
+  "system": "rules",
+  "dataset": "eval\\clinical\\indian_abbreviation_test.jsonl",
+  "dataset_sha256": "1a14fa848299f72526347b7912d05ccf9a866573e89d5832b23d463638c22756",
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 100,
+    "checks": {
+      "valid_response": {
+        "numerator": 100,
+        "denominator": 100,
+        "value": 1.0
+      },
+      "expected_result_exact": {
+        "numerator": 79,
+        "denominator": 100,
+        "value": 0.79
+      },
+      "expansion_exact": {
+        "numerator": 79,
+        "denominator": 100,
+        "value": 0.79
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/abbreviation": {
+      "case_count": 100,
+      "checks": {
+        "valid_response": {
+          "numerator": 100,
+          "denominator": 100,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 79,
+          "denominator": 100,
+          "value": 0.79
+        },
+        "expansion_exact": {
+          "numerator": 79,
+          "denominator": 100,
+          "value": 0.79
+        }
+      }
+    },
+    "synthetic/abbreviation/ambiguous": {
+      "case_count": 68,
+      "checks": {
+        "valid_response": {
+          "numerator": 68,
+          "denominator": 68,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 51,
+          "denominator": 68,
+          "value": 0.75
+        },
+        "expansion_exact": {
+          "numerator": 51,
+          "denominator": 68,
+          "value": 0.75
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {},
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 0,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation.",
+    "Sentence length works on both scripts as a descriptive proxy and does not estimate reading grade."
+  ],
+  "cases": [
+    {
+      "id": "abbr-test-od-schedule-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "once daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-schedule-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "once daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-schedule-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "once daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-schedule-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "once daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-eye-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-eye-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-eye-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-eye-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-overdose-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-od-overdose-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "overdose",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-od-overdose-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-od-overdose-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "overdose",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-bd-schedule-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-bd-schedule-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-bd-schedule-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-bd-schedule-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-tds-schedule-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-tds-schedule-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-tds-schedule-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-tds-schedule-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-qid-schedule-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-qid-schedule-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-qid-schedule-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-qid-schedule-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-hs-bedtime-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "at bedtime",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-hs-bedtime-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "at bedtime",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-hs-bedtime-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "at bedtime",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-hs-bedtime-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "at bedtime",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-hs-strength-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-hs-strength-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-hs-strength-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-hs-strength-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-sos-medication-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "if needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-sos-medication-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "if needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-sos-medication-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-sos-medication-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "if needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-prn-medication-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-prn-medication-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-prn-medication-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-prn-medication-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-opd-visit-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "outpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-opd-visit-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "outpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-opd-visit-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "outpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-opd-visit-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-ipd-admission-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "inpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ipd-admission-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "inpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ipd-admission-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "inpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ipd-admission-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "inpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-complaint-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "complains of",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-complaint-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-complaint-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-complaint-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "complains of",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-history-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "history of",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-history-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "history of",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-history-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "history of",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-history-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-sob-symptom-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "shortness of breath",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-sob-symptom-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-sob-symptom-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "shortness of breath",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-sob-symptom-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "shortness of breath",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-doe-symptom-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "dyspnea on exertion",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-doe-symptom-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "dyspnea on exertion",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-doe-symptom-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "dyspnea on exertion",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-doe-symptom-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "dyspnea on exertion",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dm2-history-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "type 2 diabetes mellitus",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dm2-history-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "type 2 diabetes mellitus",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dm2-history-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "type 2 diabetes mellitus",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dm2-history-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "type 2 diabetes mellitus",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-htn-history-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "hypertension",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-htn-history-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "hypertension",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-htn-history-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "hypertension",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-htn-history-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "hypertension",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-pt-rehab-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-pt-rehab-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-pt-rehab-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-pt-rehab-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-pt-lab-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-pt-lab-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-pt-lab-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-pt-lab-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ra-oxygen-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "room air",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ra-oxygen-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-ra-oxygen-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "room air",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ra-oxygen-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "room air",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ra-rheumatology-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "rheumatoid arthritis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ra-rheumatology-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "rheumatoid arthritis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ra-rheumatology-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "rheumatoid arthritis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-ra-rheumatology-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "rheumatoid arthritis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dc-discharge-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discharge",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dc-discharge-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discharge",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dc-discharge-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discharge",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dc-discharge-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discharge",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dc-discontinue-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discontinue",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dc-discontinue-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-dc-discontinue-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discontinue",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-dc-discontinue-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-test-npo-instructions-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "nothing by mouth",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-npo-instructions-2",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "nothing by mouth",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-npo-instructions-3",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "nothing by mouth",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-test-npo-instructions-4",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "nothing by mouth",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    }
+  ]
+}

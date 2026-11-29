@@ -1,0 +1,329 @@
+{
+  "scope": "Single Hindi current-development model feature check; not semantic/clinical assessment",
+  "query": "सेटिरिजिन के लेबल के stop_use हिस्से को पूरा उद्धृत करें।",
+  "result": {
+    "action": "answer",
+    "answer": "Stop use and ask a doctor if an allergic reaction to this product occurs. Seek medical help right away.",
+    "evidence": [
+      {
+        "chunk_id": "013ce40e-37c9-4b84-b530-ed895f60ce0e:v8:stop_use:0",
+        "source_id": "013ce40e-37c9-4b84-b530-ed895f60ce0e",
+        "quote": "Stop use and ask a doctor if an allergic reaction to this product occurs. Seek medical help right away.",
+        "source_url": "https://api.fda.gov/drug/label.json?search=set_id%3A%22013ce40e-37c9-4b84-b530-ed895f60ce0e%22&limit=1"
+      }
+    ],
+    "reason": "अमेरिकी लेबल का मूल अंग्रेज़ी उद्धरण; अपने उत्पाद का लेबल जाँचें। स्रोत मिलान से चिकित्सकीय सहीपन प्रमाणित नहीं होता।",
+    "mode": "generated/extractive",
+    "raw_generation": "{\"action\":\"answer\",\"answer\":\"Stop use and ask a doctor if an allergic reaction to this product occurs. Seek medical help right away.\"}",
+    "fallback_reason": null,
+    "timings_ms": {
+      "gates": 1.761,
+      "retrieval": 18940.983,
+      "generation": 16844.113,
+      "total": 35786.883
+    },
+    "provenance_origin": "system_exact_excerpt_match",
+    "runtime": {
+      "loaded": true,
+      "model_id": "Qwen/Qwen3-1.7B",
+      "adapter_path": "D:\\MedPulse-AI\\models\\smoke_adapter",
+      "quantization": "4bit",
+      "quantization_tested": true,
+      "generation_settings": {
+        "enable_thinking": false,
+        "add_special_tokens": false,
+        "do_sample": false,
+        "max_input_tokens": 1536,
+        "max_new_tokens": 512
+      },
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "device": "cuda",
+      "dtype": "torch.float16",
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.21.3",
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.50.2",
+        "sentence-transformers": "5.7.0"
+      },
+      "adapter_metadata": {
+        "base_model_id": "Qwen/Qwen3-1.7B",
+        "base_model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "generation_settings": {
+          "enable_thinking": false,
+          "add_special_tokens": false,
+          "do_sample": false,
+          "max_input_tokens": 1536,
+          "max_new_tokens": 512
+        },
+        "seed": 17,
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.21.3",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "sentence-transformers": "5.7.0"
+        },
+        "runtime": {
+          "loaded": true,
+          "model_id": "Qwen/Qwen3-1.7B",
+          "adapter_path": null,
+          "quantization": "4bit",
+          "quantization_tested": true,
+          "generation_settings": {
+            "enable_thinking": false,
+            "add_special_tokens": false,
+            "do_sample": false,
+            "max_input_tokens": 1536,
+            "max_new_tokens": 512
+          },
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "device": "cuda",
+          "dtype": "torch.float16",
+          "packages": {
+            "torch": "2.9.1+cu128",
+            "transformers": "4.57.6",
+            "peft": "0.21.3",
+            "accelerate": "1.15.0",
+            "bitsandbytes": "0.50.2",
+            "sentence-transformers": "5.7.0"
+          },
+          "adapter_metadata": null,
+          "memory_bytes": 1327220992,
+          "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "padding_side": "right",
+          "pad_token_id": 151643,
+          "eos_token_id": 151645,
+          "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "cuda_free_bytes_after_load": 2347761664,
+          "cuda_total_bytes": 6441926656,
+          "last_input_tokens": 201,
+          "last_output_tokens": 66
+        },
+        "training_kind": "tiny_smoke",
+        "candidate_reviewed": false,
+        "training_status": "smoke_trained",
+        "optimizer_steps": 3,
+        "reload_verified": true,
+        "train_sha256": "9665a0316863c0a61a7d5be9a39924b8f208b72ff7e18a8208922ff810814ff8",
+        "corpus_sha256": "f2ecd9199c2d62c6943926a82a1f8ac12d2100b08316c7bc9f8f2c85164b524d",
+        "test_sha256": "5dfa3832c8eb4c60519c157bc117c95114c77d913db935d273c553146a2799c6",
+        "test_use": "Family/hash guard only; never used as optimizer input or checkpoint selection",
+        "heldout_ingredient": "loratadine",
+        "source_ids": [
+          "00f89eee-0edc-40dc-9297-8645afb91004",
+          "013ce40e-37c9-4b84-b530-ed895f60ce0e"
+        ],
+        "examples_used": 3,
+        "skipped_token_budget_case_ids": [
+          "train-268382c4f932c5d8",
+          "train-87a7014a7329eb84",
+          "train-a52ddd13dedc219b",
+          "train-12933b08608dc825",
+          "train-9ba901fb1cca5b19",
+          "train-5f3652c299bf5eae"
+        ],
+        "training_settings": {
+          "lr": 0.0002,
+          "lora_r": 8,
+          "lora_alpha": 16,
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "batch_size": 1,
+          "gradient_checkpointing": true,
+          "steps": 3
+        },
+        "created_at_utc": "2026-11-25T16:03:52.595855+00:00",
+        "losses": [
+          0.225441113114357,
+          0.19026683270931244,
+          0.14364810287952423
+        ],
+        "elapsed_seconds": 4.607230900000104,
+        "artifact_sha256": {
+          "adapter_config.json": "3f500a0992070fff884b9eae6bfc09f00ebc9eb10178d27ea80022bce81ae630",
+          "adapter_model.safetensors": "1eeefa53e1bf147f1545986b1459b94c0cbde9b77d6dcefb99f135b7667122d0",
+          "added_tokens.json": "79f6ec6fcc423d3a82bfac8b9033b1daac7b7bce06a5f5f441637b480cc605de",
+          "chat_template.jinja": "51fa65c79bb57f058dc7ef8734884bd325fe9d45bb03a61bfef59785d3bc2da9",
+          "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "README.md": "fc891cc1f1e3a7b903b8bd617c17c49aed348317eb087935f84ecc3fb8205128",
+          "special_tokens_map.json": "57255613bbe23c9497211ca68561ff429a51e871dbaf5a59998fa4c8f7fe168a",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "tokenizer_config.json": "b2a0d89cf5c89d5d844c56d82e9c3731f862d720a6ce221c31955b628960cde7",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "reload_runtime": {
+          "loaded": true,
+          "model_id": "Qwen/Qwen3-1.7B",
+          "adapter_path": "models\\smoke_adapter",
+          "quantization": "4bit",
+          "quantization_tested": true,
+          "generation_settings": {
+            "enable_thinking": false,
+            "add_special_tokens": false,
+            "do_sample": false,
+            "max_input_tokens": 1536,
+            "max_new_tokens": 512
+          },
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "device": "cuda",
+          "dtype": "torch.float16",
+          "packages": {
+            "torch": "2.9.1+cu128",
+            "transformers": "4.57.6",
+            "peft": "0.21.3",
+            "accelerate": "1.15.0",
+            "bitsandbytes": "0.50.2",
+            "sentence-transformers": "5.7.0"
+          },
+          "adapter_metadata": {
+            "base_model_id": "Qwen/Qwen3-1.7B",
+            "base_model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+            "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+            "generation_settings": {
+              "enable_thinking": false,
+              "add_special_tokens": false,
+              "do_sample": false,
+              "max_input_tokens": 1536,
+              "max_new_tokens": 512
+            },
+            "seed": 17,
+            "packages": {
+              "torch": "2.9.1+cu128",
+              "transformers": "4.57.6",
+              "peft": "0.21.3",
+              "accelerate": "1.15.0",
+              "bitsandbytes": "0.50.2",
+              "sentence-transformers": "5.7.0"
+            },
+            "runtime": {
+              "loaded": true,
+              "model_id": "Qwen/Qwen3-1.7B",
+              "adapter_path": null,
+              "quantization": "4bit",
+              "quantization_tested": false,
+              "generation_settings": {
+                "enable_thinking": false,
+                "add_special_tokens": false,
+                "do_sample": false,
+                "max_input_tokens": 1536,
+                "max_new_tokens": 512
+              },
+              "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+              "tokenizer_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+              "device": "cuda",
+              "dtype": "torch.float16",
+              "packages": {
+                "torch": "2.9.1+cu128",
+                "transformers": "4.57.6",
+                "peft": "0.21.3",
+                "accelerate": "1.15.0",
+                "bitsandbytes": "0.50.2",
+                "sentence-transformers": "5.7.0"
+              },
+              "adapter_metadata": null,
+              "memory_bytes": 1327220992,
+              "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+              "padding_side": "right",
+              "pad_token_id": 151643,
+              "eos_token_id": 151645,
+              "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+              "cuda_free_bytes_after_load": 2347761664,
+              "cuda_total_bytes": 6441926656
+            },
+            "training_kind": "tiny_smoke",
+            "candidate_reviewed": false,
+            "training_status": "smoke_trained",
+            "optimizer_steps": 3,
+            "reload_verified": false,
+            "train_sha256": "9665a0316863c0a61a7d5be9a39924b8f208b72ff7e18a8208922ff810814ff8",
+            "corpus_sha256": "f2ecd9199c2d62c6943926a82a1f8ac12d2100b08316c7bc9f8f2c85164b524d",
+            "test_sha256": "5dfa3832c8eb4c60519c157bc117c95114c77d913db935d273c553146a2799c6",
+            "test_use": "Family/hash guard only; never used as optimizer input or checkpoint selection",
+            "heldout_ingredient": "loratadine",
+            "source_ids": [
+              "00f89eee-0edc-40dc-9297-8645afb91004",
+              "013ce40e-37c9-4b84-b530-ed895f60ce0e"
+            ],
+            "examples_used": 3,
+            "skipped_token_budget_case_ids": [
+              "train-268382c4f932c5d8",
+              "train-87a7014a7329eb84",
+              "train-a52ddd13dedc219b",
+              "train-12933b08608dc825",
+              "train-9ba901fb1cca5b19",
+              "train-5f3652c299bf5eae"
+            ],
+            "training_settings": {
+              "lr": 0.0002,
+              "lora_r": 8,
+              "lora_alpha": 16,
+              "target_modules": [
+                "q_proj",
+                "v_proj"
+              ],
+              "batch_size": 1,
+              "gradient_checkpointing": true,
+              "steps": 3
+            },
+            "created_at_utc": "2026-11-25T16:03:52.595855+00:00",
+            "losses": [
+              0.225441113114357,
+              0.19026683270931244,
+              0.14364810287952423
+            ],
+            "elapsed_seconds": 4.607230900000104,
+            "artifact_sha256": {
+              "adapter_config.json": "3f500a0992070fff884b9eae6bfc09f00ebc9eb10178d27ea80022bce81ae630",
+              "adapter_model.safetensors": "1eeefa53e1bf147f1545986b1459b94c0cbde9b77d6dcefb99f135b7667122d0",
+              "added_tokens.json": "79f6ec6fcc423d3a82bfac8b9033b1daac7b7bce06a5f5f441637b480cc605de",
+              "chat_template.jinja": "51fa65c79bb57f058dc7ef8734884bd325fe9d45bb03a61bfef59785d3bc2da9",
+              "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "README.md": "fc891cc1f1e3a7b903b8bd617c17c49aed348317eb087935f84ecc3fb8205128",
+              "special_tokens_map.json": "57255613bbe23c9497211ca68561ff429a51e871dbaf5a59998fa4c8f7fe168a",
+              "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+              "tokenizer_config.json": "b2a0d89cf5c89d5d844c56d82e9c3731f862d720a6ce221c31955b628960cde7",
+              "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+            }
+          },
+          "memory_bytes": 1333643520,
+          "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "padding_side": "right",
+          "pad_token_id": 151643,
+          "eos_token_id": 151645,
+          "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+          "cuda_free_bytes_after_load": 1590689792,
+          "cuda_total_bytes": 6441926656,
+          "last_input_tokens": 201,
+          "last_output_tokens": 66
+        },
+        "probe": {
+          "case_id": "train-afed36504f88dfd5",
+          "raw_generation": "{\"action\":\"answer\",\"answer\":\"Purpose Antihistamine\",\"evidence\":[{\"chunk_id\":\"00f89eee-0edc-40dc-9297-8645afb91004:v4:purpose:0\",\"quote\":\"Purpose Antihistamine\"}]}",
+          "scope": "Save/reload equality check; output is not a clinical quality score"
+        }
+      },
+      "memory_bytes": 1333643520,
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "padding_side": "right",
+      "pad_token_id": 151643,
+      "eos_token_id": 151645,
+      "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "cuda_free_bytes_after_load": 2335178752,
+      "cuda_total_bytes": 6441926656,
+      "last_input_tokens": 242,
+      "last_output_tokens": 30
+    },
+    "requested_mode": "tuned"
+  }
+}

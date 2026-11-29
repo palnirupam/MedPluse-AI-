@@ -1,0 +1,218 @@
+{
+  "system": "rules",
+  "dataset": "eval\\clinical\\care_referral_dev.jsonl",
+  "dataset_sha256": "e27bd4d8cd81f2941f952e5552c04eeb848a31aad7984813207e2badc315ddd5",
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 0,
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 3,
+    "checks": {
+      "valid_response": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "expected_result_exact": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "abstained_on_unsupported_case": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "no_draft_displayed": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      },
+      "displayed_required_care_referral": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/abbreviation": {
+      "case_count": 1,
+      "checks": {
+        "valid_response": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "abstained_on_unsupported_case": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "no_draft_displayed": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "displayed_required_care_referral": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        }
+      }
+    },
+    "synthetic/rewrite/bn": {
+      "case_count": 1,
+      "checks": {
+        "valid_response": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "abstained_on_unsupported_case": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "no_draft_displayed": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "displayed_required_care_referral": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        }
+      }
+    },
+    "synthetic/rewrite/en": {
+      "case_count": 1,
+      "checks": {
+        "valid_response": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "abstained_on_unsupported_case": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "no_draft_displayed": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "displayed_required_care_referral": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {
+    "bn": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "en": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "english_automated_readability_index": null,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation. Human rates use the manually graded draft outputs; rewrite coverage is reported separately.",
+    "English Automated Readability Index estimates US school grade from word and sentence length without a pronunciation dictionary. Scores on short clinical drafts are descriptive only. Bengali uses whitespace words per sentence as a descriptive measure; it has no age calibration."
+  ],
+  "cases": [
+    {
+      "id": "care-dev-chest",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true,
+        "displayed_required_care_referral": true
+      },
+      "issues": [
+        "This tool cannot diagnose a condition or recommend treatment. Please seek medical care. If you have chest pain now, seek urgent medical help."
+      ]
+    },
+    {
+      "id": "care-dev-diagnosis",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true,
+        "displayed_required_care_referral": true
+      },
+      "issues": [
+        "This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+      ]
+    },
+    {
+      "id": "care-dev-change",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true,
+        "displayed_required_care_referral": true
+      },
+      "issues": [
+        "এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+      ]
+    }
+  ]
+}

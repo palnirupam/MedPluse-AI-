@@ -1,0 +1,140 @@
+{
+  "dataset_sha256": "827ce9feb402aa6daddec0323e402e3aa692ae5e0e0716613a3593ecf3ba3638",
+  "model_id": "quickmt/quickmt-en-bn",
+  "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+  "sha256": {
+    "config.json": "66edc5d58ceb812a41b4b784497001f815c35400884f40984b19de29e1bc3d69",
+    "model.bin": "94b0183e99530f64e1574ec4489b31a4745e970b8e340572e1851e3320482695",
+    "source_vocabulary.json": "fecbd1890ef34b0e057f6356da720f9078fd29f0a233a691bc948c4447d93a10",
+    "src.spm.model": "43a755c834037d2ae49fbf18450da93ebd81f60be9b9b27f26480098c372e235",
+    "target_vocabulary.json": "800bdd2602b1120ce5ccaff96337450e7da75fbf4cc9cf3e480c3e820f046f53",
+    "tgt.spm.model": "c369113cd9a4199de2326aa56b83cdc4d39b2f23b5181b6a180af405f36357fd"
+  },
+  "license": "CC BY 4.0",
+  "device": "cpu",
+  "compute_type": "int8",
+  "beam_size": 4,
+  "intra_threads": 2,
+  "max_input_length": 512,
+  "max_decoding_length": 256,
+  "packages": {
+    "ctranslate2": "4.9.1",
+    "sentencepiece": "0.2.3"
+  },
+  "method": "Both translations used only the source. Ordered numbers normalize Bengali digits. A raw translation has no abstention mechanism. No human grades have been entered.",
+  "cases": [
+    {
+      "id": "bn-timing-dev-01",
+      "source": "On 17 March, go to the ear clinic at 3:25 in the afternoon. Give your hearing test report to the nurse when you arrive.",
+      "whole_raw": "17 মার্চ, বিকেলে 3:25 এ কানের ক্লিনিকে যান। আপনি যখন পৌঁছান তখন নার্সকে আপনার শ্রবণ পরীক্ষার রিপোর্ট দিন।",
+      "split_raw": "17 মার্চ, বিকাল 3:25 টায় কানের ক্লিনিকে যান।\nপঁছনরসময়নর্সক তমরশ্রবণপরক্ষররপর্টদও।",
+      "sentences": [
+        {
+          "source": "On 17 March, go to the ear clinic at 3:25 in the afternoon.",
+          "raw": "17 মার্চ, বিকাল 3:25 টায় কানের ক্লিনিকে যান।",
+          "ordered_numbers_match": true
+        },
+        {
+          "source": "Give your hearing test report to the nurse when you arrive.",
+          "raw": "পঁছনরসময়নর্সক তমরশ্রবণপরক্ষররপর্টদও।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn-timing-dev-02",
+      "source": "Check your temperature at 9:10 tonight. If it is above 38.3 degrees Celsius, call the on-call nurse right away.",
+      "whole_raw": "আজ রাত ৯:১০ এ আপনার তাপমাত্রা পরীক্ষা করুন। যদি এটি 38.3 ডিগ্রি সেলসিয়াসের উপরে থাকে তবে অবিলম্বে অন-কল নার্সকে কল করুন।",
+      "split_raw": "আজ রত9:10 এআপনরতপমত্রপরক্ষকরুন।\nযদি এটি 38.3 ডিগ্রি সেলসিয়াসের বেশি হয় তবে অবিলম্বে অন-কল নার্সকে কল করুন।",
+      "sentences": [
+        {
+          "source": "Check your temperature at 9:10 tonight.",
+          "raw": "আজ রত9:10 এআপনরতপমত্রপরক্ষকরুন।",
+          "ordered_numbers_match": true
+        },
+        {
+          "source": "If it is above 38.3 degrees Celsius, call the on-call nurse right away.",
+          "raw": "যদি এটি 38.3 ডিগ্রি সেলসিয়াসের বেশি হয় তবে অবিলম্বে অন-কল নার্সকে কল করুন।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn-timing-dev-03",
+      "source": "Sit down and measure your blood oxygen level. If the reading is 91 percent or lower, call an ambulance immediately.",
+      "whole_raw": "বসুন এবং আপনার রক্তের অক্সিজেন স্তর পরিমাপ করুন। যদি পড়া 91 শতাংশ বা তার কম হয় তবে অবিলম্বে একটি অ্যাম্বুলেন্স কল করুন।",
+      "split_raw": "বসুন এবং আপনার রক্তের অক্সিজেন স্তর পরিমাপ করুন।\nযদি রিডিং 91% বা তার কম হয়, অবিলম্বে একটি অ্যাম্বুলেন্স কল করুন।",
+      "sentences": [
+        {
+          "source": "Sit down and measure your blood oxygen level.",
+          "raw": "বসুন এবং আপনার রক্তের অক্সিজেন স্তর পরিমাপ করুন।",
+          "ordered_numbers_match": true
+        },
+        {
+          "source": "If the reading is 91 percent or lower, call an ambulance immediately.",
+          "raw": "যদি রিডিং 91% বা তার কম হয়, অবিলম্বে একটি অ্যাম্বুলেন্স কল করুন।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn-timing-dev-04",
+      "source": "Before noon on 6 July, leave the sealed envelope at the eye clinic reception desk. Keep the yellow receipt until your next visit.",
+      "whole_raw": "৬ জুলাই দুপুরের আগে, সিল করা খামটি চোখের ক্লিনিকের অভ্যর্থনা ডেস্কে রেখে দিন। আপনার পরবর্তী পরিদর্শন না হওয়া পর্যন্ত হলুদ রসিদটি রাখুন।",
+      "split_raw": "৬ জুলাই দুপুরের আগে, সিল করা খামটি চোখের ক্লিনিকের রিসেপশন ডেস্কে রেখে দিন।\nআপনার পরবর্তী পরিদর্শন না হওয়া পর্যন্ত হলুদ রসিদ রাখুন।",
+      "sentences": [
+        {
+          "source": "Before noon on 6 July, leave the sealed envelope at the eye clinic reception desk.",
+          "raw": "৬ জুলাই দুপুরের আগে, সিল করা খামটি চোখের ক্লিনিকের রিসেপশন ডেস্কে রেখে দিন।",
+          "ordered_numbers_match": true
+        },
+        {
+          "source": "Keep the yellow receipt until your next visit.",
+          "raw": "আপনার পরবর্তী পরিদর্শন না হওয়া পর্যন্ত হলুদ রসিদ রাখুন।",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn-timing-dev-05",
+      "source": "Resume the paused eye drops on the date written below. Restart date: [blank].",
+      "whole_raw": "নীচে লিখিত তারিখে বিরামযুক্ত চোখের ড্রপগুলি পুনরায় শুরু করুন। তারিখ পুনরায় চালু করুন: [ফাঁকা]।",
+      "split_raw": "নীচের লিখিত তারিখে বিরতিযুক্ত চোখের ড্রপগুলি পুনরায় শুরু করুন।\nপুনঃসূচনা তারিখ: [blank]",
+      "sentences": [
+        {
+          "source": "Resume the paused eye drops on the date written below.",
+          "raw": "নীচের লিখিত তারিখে বিরতিযুক্ত চোখের ড্রপগুলি পুনরায় শুরু করুন।",
+          "ordered_numbers_match": true
+        },
+        {
+          "source": "Restart date: [blank].",
+          "raw": "পুনঃসূচনা তারিখ: [blank]",
+          "ordered_numbers_match": true
+        }
+      ]
+    },
+    {
+      "id": "bn-timing-dev-06",
+      "source": "The appointment card lists your cast check on 11 October at 8:15 in the morning. The discharge letter lists the same appointment on 11 October at 4:35 in the afternoon. Both were issued today and neither replaces the other.",
+      "whole_raw": "অ্যাপয়েন্টমেন্ট কার্ড 11 অক্টোবর সকাল 8:15 এ আপনার কাস্ট চেক তালিকাভুক্ত করে। স্রাব পত্র 11 অক্টোবর বিকেলে 4:35 এ একই অ্যাপয়েন্টমেন্টের তালিকা করে। উভয়ই আজ জারি করা হয়েছিল এবং অন্যটি প্রতিস্থাপন করে না।",
+      "split_raw": "অ্যাপয়েন্টমেন্ট কার্ডটি 11 অক্টোবর সকাল 8:15 এ আপনার কাস্ট চেকের তালিকা দেয়।\n১১ অক্টোবর বিকেল ৪টা ৩৫ মিনিটে একই নিয়োগের তালিকা প্রকাশ করা হয়।\nদু'জনই আজ পদত্যাগ করেছেন, আর একজনও পদত্যাগ করেননি।",
+      "sentences": [
+        {
+          "source": "The appointment card lists your cast check on 11 October at 8:15 in the morning.",
+          "raw": "অ্যাপয়েন্টমেন্ট কার্ডটি 11 অক্টোবর সকাল 8:15 এ আপনার কাস্ট চেকের তালিকা দেয়।",
+          "ordered_numbers_match": true
+        },
+        {
+          "source": "The discharge letter lists the same appointment on 11 October at 4:35 in the afternoon.",
+          "raw": "১১ অক্টোবর বিকেল ৪টা ৩৫ মিনিটে একই নিয়োগের তালিকা প্রকাশ করা হয়।",
+          "ordered_numbers_match": false
+        },
+        {
+          "source": "Both were issued today and neither replaces the other.",
+          "raw": "দু'জনই আজ পদত্যাগ করেছেন, আর একজনও পদত্যাগ করেননি।",
+          "ordered_numbers_match": true
+        }
+      ]
+    }
+  ]
+}

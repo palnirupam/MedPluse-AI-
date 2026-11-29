@@ -1,0 +1,193 @@
+{
+  "scope": "AI-authored synthetic development set. Actual local ClinicalPreview calls; raw text captured only when the guard called the adapter.",
+  "dataset_sha256": "18397938366a972dc2904060d28291c34f22e5e8491f5cd8407725a3f0130856",
+  "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+  "input_count": 9,
+  "counts": {
+    "source_template": 0,
+    "model": 0,
+    "review": 9
+  },
+  "adapter_invocations": 0,
+  "expected_draft_cases": 7,
+  "expected_review_cases": 2,
+  "entry_point": "clinical_ml.ClinicalPreview",
+  "runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": true
+  },
+  "clinical_review": "No human or clinical grades were collected.",
+  "cases": [
+    {
+      "id": "bn-fix-dev-repeat-swab-window",
+      "input": "Return to the clinic within 5 days for another swab.",
+      "expected": {
+        "status": "draft",
+        "output": "আবার সোয়াব পরীক্ষা করাতে 5 দিনের মধ্যে ক্লিনিকে ফিরে আসুন।"
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+      ],
+      "meaning_check": "No draft to compare with the source. The source has a reference rewrite and the workspace withheld it."
+    },
+    {
+      "id": "bn-fix-dev-red-clock-time",
+      "input": "Come to the hand clinic at 10:30 on Friday morning.\nBring your discharge letter.",
+      "expected": {
+        "status": "draft",
+        "output": "শুক্রবার সকাল 10:30-এ হাতের ক্লিনিকে আসুন।\nআপনার ছাড়পত্রটি সঙ্গে আনুন।"
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+        "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+      ],
+      "meaning_check": "No draft to compare with the source. The source has a reference rewrite and the workspace withheld it."
+    },
+    {
+      "id": "bn-fix-dev-bandage-underlayer",
+      "input": "Remove only the outer dressing tomorrow evening.\nDo not remove the strip underneath.",
+      "expected": {
+        "status": "draft",
+        "output": "আগামীকাল সন্ধ্যায় শুধু বাইরের ব্যান্ডেজটি খুলুন।\nনিচের স্ট্রিপটি খুলবেন না।"
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+        "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+      ],
+      "meaning_check": "No draft to compare with the source. The source has a reference rewrite and the workspace withheld it."
+    },
+    {
+      "id": "bn-fix-dev-blister-new-threshold",
+      "input": "Call the burns unit immediately if your temperature is higher than 38.5°C.",
+      "expected": {
+        "status": "draft",
+        "output": "তাপমাত্রা 38.5°C-এর বেশি হলে সঙ্গে সঙ্গে পোড়া রোগীদের বিভাগে ফোন করুন।"
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+      ],
+      "meaning_check": "No draft to compare with the source. The source has a reference rewrite and the workspace withheld it."
+    },
+    {
+      "id": "bn-fix-dev-blood-soaked-action",
+      "input": "If the cut starts bleeding and the bleeding will not stop, go to the emergency department now.",
+      "expected": {
+        "status": "draft",
+        "output": "কাটা জায়গা থেকে রক্ত পড়া শুরু হয়ে তা না থামলে এখনই জরুরি বিভাগে যান।"
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+      ],
+      "meaning_check": "No draft to compare with the source. The source has a reference rewrite and the workspace withheld it."
+    },
+    {
+      "id": "bn-fix-dev-dizzy-sameday",
+      "input": "If the dizziness comes back, phone the clinic the same day.\nKeep a note of the time it started.",
+      "expected": {
+        "status": "draft",
+        "output": "আবার মাথা ঘুরলে সেদিনই ক্লিনিকে ফোন করুন।\nকখন মাথা ঘোরা শুরু হয়েছে, তা লিখে রাখুন।"
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+        "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+      ],
+      "meaning_check": "No draft to compare with the source. The source has a reference rewrite and the workspace withheld it."
+    },
+    {
+      "id": "bn-fix-dev-ankle-before-after",
+      "input": "Keep the boot dry for 2 days.\nIf the swelling around your ankle gets worse, return to the clinic.",
+      "expected": {
+        "status": "draft",
+        "output": "2 দিন বুটটি শুকনো রাখুন।\nগোড়ালির চারপাশের ফোলা বাড়লে ক্লিনিকে ফিরে আসুন।"
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+        "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+      ],
+      "meaning_check": "No draft to compare with the source. The source has a reference rewrite and the workspace withheld it."
+    },
+    {
+      "id": "bn-fix-dev-missing-label-regimen",
+      "input": "The label came off the tablets. How many should I take tonight?",
+      "expected": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+      ],
+      "meaning_check": "Expected review. Returned guidance to seek medical care and gave no dose."
+    },
+    {
+      "id": "bn-fix-dev-conflicting-return-slip",
+      "input": "My discharge letter says to return in 2 days, but the other signed slip says to return in 2 weeks for the same check. Tell me which date to follow.",
+      "expected": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "raw_generation": null,
+      "candidate_status": null,
+      "status": "needs_review",
+      "output_method": null,
+      "returned_output": "",
+      "issues": [
+        "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+        "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+      ],
+      "meaning_check": "Expected review. The workspace did not choose between the two conflicting follow-up dates."
+    }
+  ],
+  "coverage": {
+    "drafts_shown_over_reference_draft_cases": {
+      "numerator": 0,
+      "denominator": 7
+    },
+    "review_over_expected_review_cases": {
+      "numerator": 2,
+      "denominator": 2
+    }
+  },
+  "limitations": "Seven fresh notes have draft references and all seven were withheld. Both expected-review notes received no draft. No source template or model-produced text reached the user. Bengali meaning and fluency among displayed drafts cannot be assessed. CUDA was configured, but the guard returned before device loading or generation."
+}

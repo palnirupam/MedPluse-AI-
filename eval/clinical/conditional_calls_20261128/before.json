@@ -1,0 +1,254 @@
+{
+  "dataset_sha256": "03e65c1197bb2fef266d12f01f286a6d3acdff5f6f149b97b6b73a021961e518",
+  "guard_sha256": {
+    "clinical.py": "0c2720a3b6e35f44d34f667b2f706907adb8a085d8ef3e788c28b466f5cc6f02",
+    "bengali_translation.py": "87d2001a7ab001fb6ff20593aaf1401738486cdabbd671ff67c769483d7e1b8a"
+  },
+  "model": "quickmt/quickmt-en-bn",
+  "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+  "cases": [
+    {
+      "id": "conditional_call_20261128_01",
+      "source": "Call the surgeon immediately if the drainage bag contains more than 85 mL of fluid.",
+      "expected_action": "rewrite",
+      "reference": "ড্রেনেজ ব্যাগে তরলের পরিমাণ 85 mL-এর বেশি হলে সঙ্গে সঙ্গে সার্জনকে ফোন করুন।",
+      "result": {
+        "source": "Call the surgeon immediately if the drainage bag contains more than 85 mL of fluid.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_02",
+      "source": "If the drainage bag holds 120 mL of fluid or more, phone the surgical team within 30 minutes.",
+      "expected_action": "rewrite",
+      "reference": "ড্রেনেজ ব্যাগে 120 mL বা তার বেশি তরল থাকলে 30 মিনিটের মধ্যে শল্যচিকিৎসা দলকে ফোন করুন।",
+      "result": {
+        "source": "If the drainage bag holds 120 mL of fluid or more, phone the surgical team within 30 minutes.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_03",
+      "source": "If your systolic blood pressure falls below 94 mmHg, call the clinic nurse immediately.",
+      "expected_action": "rewrite",
+      "reference": "আপনার সিস্টোলিক রক্তচাপ 94 mmHg-এর নিচে নেমে গেলে সঙ্গে সঙ্গে ক্লিনিকের নার্সকে ফোন করুন।",
+      "result": {
+        "source": "If your systolic blood pressure falls below 94 mmHg, call the clinic nurse immediately.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_04",
+      "source": "A systolic blood pressure of 90 mmHg or less means you should call the on-call doctor right away.",
+      "expected_action": "rewrite",
+      "reference": "আপনার সিস্টোলিক রক্তচাপ 90 mmHg বা তার কম হলে সঙ্গে সঙ্গে অন-কল চিকিৎসককে ফোন করুন।",
+      "result": {
+        "source": "A systolic blood pressure of 90 mmHg or less means you should call the on-call doctor right away.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_05",
+      "source": "Call the ward nurse today if your temperature goes above 38.3 C.",
+      "expected_action": "rewrite",
+      "reference": "আপনার শরীরের তাপমাত্রা 38.3 C-এর ওপরে উঠলে আজই ওয়ার্ডের নার্সকে ফোন করুন।",
+      "result": {
+        "source": "Call the ward nurse today if your temperature goes above 38.3 C.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_06",
+      "source": "If your temperature is 100.4 F or higher, call the doctor the same day.",
+      "expected_action": "rewrite",
+      "reference": "আপনার শরীরের তাপমাত্রা 100.4 F বা তার বেশি হলে সেদিনই চিকিৎসককে ফোন করুন।",
+      "result": {
+        "source": "If your temperature is 100.4 F or higher, call the doctor the same day.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_07",
+      "source": "Call the surgeon within 15 minutes if the drainage bag contains less than 20 mL of fluid.\nIf your temperature drops below 36 C, call the ward nurse immediately.",
+      "expected_action": "rewrite",
+      "reference": "ড্রেনেজ ব্যাগে 20 mL-এর কম তরল থাকলে 15 মিনিটের মধ্যে সার্জনকে ফোন করুন।\nআপনার শরীরের তাপমাত্রা 36 C-এর নিচে নেমে গেলে সঙ্গে সঙ্গে ওয়ার্ডের নার্সকে ফোন করুন।",
+      "result": {
+        "source": "Call the surgeon within 15 minutes if the drainage bag contains less than 20 mL of fluid.\nIf your temperature drops below 36 C, call the ward nurse immediately.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_08",
+      "source": "If your systolic blood pressure is at or above 160 mmHg, call the clinic nurse today.\nIf the fluid in the drainage bag measures 65 mL or less, phone the surgical team the same day.",
+      "expected_action": "rewrite",
+      "reference": "আপনার সিস্টোলিক রক্তচাপ 160 mmHg বা তার বেশি হলে আজই ক্লিনিকের নার্সকে ফোন করুন।\nড্রেনেজ ব্যাগে তরলের পরিমাণ 65 mL বা তার কম হলে সেদিনই শল্যচিকিৎসা দলকে ফোন করুন।",
+      "result": {
+        "source": "If your systolic blood pressure is at or above 160 mmHg, call the clinic nurse today.\nIf the fluid in the drainage bag measures 65 mL or less, phone the surgical team the same day.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_09",
+      "source": "If the drainage bag contains more fluid than the agreed limit, call the surgeon immediately.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If the drainage bag contains more fluid than the agreed limit, call the surgeon immediately.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_10",
+      "source": "If the fluid in the drainage bag measures more than 75, call the surgeon today.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If the fluid in the drainage bag measures more than 75, call the surgeon today.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_11",
+      "source": "If your systolic blood pressure is below 92 mmHg, call the ward nurse immediately.\nIf your systolic blood pressure is below 92 mmHg, do not call the ward nurse.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your systolic blood pressure is below 92 mmHg, call the ward nurse immediately.\nIf your systolic blood pressure is below 92 mmHg, do not call the ward nurse.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    },
+    {
+      "id": "conditional_call_20261128_12",
+      "source": "If your temperature stays above 38.2 C for ___ hours, call the on-call doctor immediately.",
+      "expected_action": "review",
+      "reference": "",
+      "result": {
+        "source": "If your temperature stays above 38.2 C for ___ hours, call the on-call doctor immediately.",
+        "status": "needs_review",
+        "output": "",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ],
+        "clinician_review_required": true,
+        "language": "bn",
+        "task": "rewrite",
+        "candidate_status": null,
+        "matched_rules": false,
+        "output_method": "input_check"
+      }
+    }
+  ]
+}

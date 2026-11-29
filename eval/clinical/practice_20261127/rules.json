@@ -1,0 +1,396 @@
+{
+  "system": "rules",
+  "dataset": "eval\\clinical\\practice_20261127\\abbreviations.jsonl",
+  "dataset_sha256": "acb8e37dd31db4033d50657aad4956230f3c5e9e8f2ae638f3d4e8b358d7af04",
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 0,
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 25,
+    "checks": {
+      "valid_response": {
+        "numerator": 25,
+        "denominator": 25,
+        "value": 1.0
+      },
+      "expected_result_exact": {
+        "numerator": 13,
+        "denominator": 25,
+        "value": 0.52
+      },
+      "expansion_exact": {
+        "numerator": 13,
+        "denominator": 25,
+        "value": 0.52
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/abbreviation": {
+      "case_count": 25,
+      "checks": {
+        "valid_response": {
+          "numerator": 25,
+          "denominator": 25,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 13,
+          "denominator": 25,
+          "value": 0.52
+        },
+        "expansion_exact": {
+          "numerator": 13,
+          "denominator": 25,
+          "value": 0.52
+        }
+      }
+    },
+    "synthetic/abbreviation/ambiguous": {
+      "case_count": 17,
+      "checks": {
+        "valid_response": {
+          "numerator": 17,
+          "denominator": 17,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 10,
+          "denominator": 17,
+          "value": 0.5882352941176471
+        },
+        "expansion_exact": {
+          "numerator": 10,
+          "denominator": 17,
+          "value": 0.5882352941176471
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {},
+  "english_automated_readability_index": null,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation. Human rates use the manually graded draft outputs; rewrite coverage is reported separately.",
+    "English Automated Readability Index estimates US school grade from word and sentence length without a pronunciation dictionary. Scores on short clinical drafts are descriptive only. Bengali uses whitespace words per sentence as a descriptive measure; it has no age calibration."
+  ],
+  "cases": [
+    {
+      "id": "practice-20261127-01",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-02",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-03",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-04",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-05",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-06",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-07",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-08",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "four times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-09",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-10",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-11",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-12",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "if needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-13",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "if needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-14",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-15",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-16",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-17",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-18",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "rheumatoid arthritis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-19",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right atrium",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-20",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "blood pressure",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-21",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "intravenous",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "practice-20261127-22",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-23",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-24",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "practice-20261127-25",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    }
+  ]
+}

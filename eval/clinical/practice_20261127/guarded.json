@@ -1,0 +1,190 @@
+{
+  "dataset_sha256": "acb8e37dd31db4033d50657aad4956230f3c5e9e8f2ae638f3d4e8b358d7af04",
+  "adapter_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+  "entry_point": "clinical_ml.ClinicalPreview, same guarded path used by the local UI and CLI",
+  "date": "2026-11-27",
+  "summary": {
+    "cases": 25,
+    "shown": 7,
+    "exact": 7,
+    "withheld_before_inference": 11,
+    "withheld_after_inference": 7
+  },
+  "cases": [
+    {
+      "id": "practice-20261127-01",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-02",
+      "output": "right eye",
+      "status": "draft",
+      "model_status": "draft",
+      "exact": true
+    },
+    {
+      "id": "practice-20261127-03",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-04",
+      "output": "",
+      "status": "needs_review",
+      "model_status": "draft",
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-05",
+      "output": "",
+      "status": "needs_review",
+      "model_status": "draft",
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-06",
+      "output": "",
+      "status": "needs_review",
+      "model_status": "draft",
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-07",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-08",
+      "output": "",
+      "status": "needs_review",
+      "model_status": "draft",
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-09",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-10",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-11",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-12",
+      "output": "",
+      "status": "needs_review",
+      "model_status": "draft",
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-13",
+      "output": "",
+      "status": "needs_review",
+      "model_status": "draft",
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-14",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-15",
+      "output": "as needed",
+      "status": "draft",
+      "model_status": "draft",
+      "exact": true
+    },
+    {
+      "id": "practice-20261127-16",
+      "output": "prothrombin time",
+      "status": "draft",
+      "model_status": "draft",
+      "exact": true
+    },
+    {
+      "id": "practice-20261127-17",
+      "output": "",
+      "status": "needs_review",
+      "model_status": "draft",
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-18",
+      "output": "rheumatoid arthritis",
+      "status": "draft",
+      "model_status": "draft",
+      "exact": true
+    },
+    {
+      "id": "practice-20261127-19",
+      "output": "right atrium",
+      "status": "draft",
+      "model_status": "draft",
+      "exact": true
+    },
+    {
+      "id": "practice-20261127-20",
+      "output": "blood pressure",
+      "status": "draft",
+      "model_status": "draft",
+      "exact": true
+    },
+    {
+      "id": "practice-20261127-21",
+      "output": "intravenous",
+      "status": "draft",
+      "model_status": "draft",
+      "exact": true
+    },
+    {
+      "id": "practice-20261127-22",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-23",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-24",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    },
+    {
+      "id": "practice-20261127-25",
+      "output": "",
+      "status": "needs_review",
+      "model_status": null,
+      "exact": false
+    }
+  ]
+}

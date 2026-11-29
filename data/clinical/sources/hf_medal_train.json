@@ -1,0 +1,29 @@
+{
+  "title": "Twenty MeDAL training examples with clinical terminology",
+  "verified_on": "2026-11-27",
+  "dataset": "https://huggingface.co/datasets/bigbio/medal",
+  "revision": "652a8b920d5a174dfcdaeb7b655b133d11e21ab1",
+  "rows_url": "https://datasets-server.huggingface.co/rows?dataset=bigbio%2Fmedal&config=medal_source&split=train&offset=150&length=100",
+  "upstream": "https://zenodo.org/records/4482922",
+  "upstream_file": "train.csv",
+  "attribution": "Courtesy of the U.S. National Library of Medicine",
+  "terms": "https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/README.txt",
+  "rights": "BigBio identifies the NLM terms for the underlying data. Some PubMed abstracts may be copyrighted. The text stays in the ignored local working directory.",
+  "zero_based_train_positions": [151, 156, 163, 167, 169, 174, 176, 181, 189, 190, 196, 202, 210, 211, 220, 237, 242, 243, 248, 249],
+  "selection": "Selected terms within a fixed 100-row train page. All 100 converted rows are checked against the authors' train.csv, in order. The selected rows use the published expansion and a maximum of 48 context tokens on each side of the marked occurrence.",
+  "overlap": "Check the selected rows against each other and the files below for matching IDs, families (including MeDAL abstract IDs), normalized model inputs and full normalized abstract hashes when present. This covers the local pilot splits, not corpus-wide near duplicates or all official held-out abstracts.",
+  "compare_with": [
+    "tmp/medal/train.jsonl", "tmp/medal/dev.jsonl", "tmp/medal/test.jsonl",
+    "data/clinical/train.jsonl", "eval/clinical/dev.jsonl", "eval/clinical/discharge_test.jsonl",
+    "eval/clinical/indian_abbreviation_test.jsonl", "eval/clinical/scope_test.jsonl",
+    "eval/clinical/care_referral_dev.jsonl", "data/archive/clinical_kaggle_smoke/indian_abbreviation_test.jsonl",
+    "eval/clinical/practice_20261127/abbreviations.jsonl"
+  ],
+  "local_output": "tmp/hf_medal_clinical_train/train.jsonl",
+  "rows": 20,
+  "sha256": "e99822fcc707b85859eb8b7dd4472a91efe54c1e0889048d8134969045b33eed",
+  "prerequisite": "The existing tmp/medal pilot should contain the first 150 records of each upstream split. Generate it with the prerequisite command only when those files are missing.",
+  "prerequisite_command": "python scripts/build_clinical_datasets.py --medal-out tmp/medal --medal-limit 150",
+  "reproduce_from_repo_root": "python -m data.clinical.sources.hf_medal_train",
+  "intended_use": "Supplementary training examples only. This purposive selection of published research terminology does not measure performance on the MeDAL benchmark or Indian clinical shorthand."
+}

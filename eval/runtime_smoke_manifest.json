@@ -1,0 +1,15 @@
+{
+  "purpose": "Selected eight development template drafts for runtime comparison, not representative performance. Three language QA examples selected for short complete source excerpts; two emergency, one negated, one ambiguity, one missing-evidence case.",
+  "candidate_reviewed": false,
+  "dev_sha256": "c15f05244f0370262e4568a498d2d449053a063eead51b514eb6b76e3e9dbd3e",
+  "ids": [
+    "dev-44d6de9fefe7791a",
+    "dev-ed86ec91602b3e46",
+    "dev-8c0c329efe0c2271",
+    "dev-6842f7745b94d6fd",
+    "dev-f6032fd51a0e0aaf",
+    "dev-2ee4bcd0bcee5c7f",
+    "dev-5525239f1640650c",
+    "dev-75dbef595ffbe39c"
+  ]
+}

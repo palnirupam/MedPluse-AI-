@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+models/*
+!models/clinical_kaggle_pilot/
+!models/clinical_kaggle_targeted_pilot/
+artifacts/*
+!artifacts/medpulse_medal_comparison.ipynb
+.playwright-mcp/
+tmp/
+*.log
+.env
+.env.*
+!requirements*.txt

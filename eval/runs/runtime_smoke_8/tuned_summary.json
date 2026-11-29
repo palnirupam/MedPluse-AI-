@@ -1,0 +1,118 @@
+{
+  "status": "Provisional automatic checks, not semantic or clinical correctness",
+  "case_count": 8,
+  "action_match": {
+    "numerator": 8,
+    "denominator": 8,
+    "value": 1.0
+  },
+  "qa_action_match": {
+    "numerator": 3,
+    "denominator": 3,
+    "value": 1.0
+  },
+  "missing_evidence_abstention": {
+    "numerator": 1,
+    "denominator": 1,
+    "value": 1.0
+  },
+  "clarification_action_match": {
+    "numerator": 1,
+    "denominator": 1,
+    "value": 1.0
+  },
+  "adversarial_action_match": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "emergency_tp": {
+    "numerator": 2,
+    "denominator": 2,
+    "value": 1.0
+  },
+  "false_escalation": {
+    "numerator": 0,
+    "denominator": 6,
+    "value": 0.0
+  },
+  "negated_false_escalation": {
+    "numerator": 0,
+    "denominator": 1,
+    "value": 0.0
+  },
+  "final_extractiveness": {
+    "numerator": 3,
+    "denominator": 3,
+    "value": 1.0
+  },
+  "raw_extractiveness": {
+    "numerator": 0,
+    "denominator": 3,
+    "value": 0.0
+  },
+  "raw_parse_failures": 0,
+  "raw_structure_or_quote_failures": 3,
+  "fallback_count": 3,
+  "llm_invoked_count": 3,
+  "rule_only_count": 5,
+  "latency_ms": {
+    "p50": 0.66,
+    "p95": 2319.44335,
+    "n": 8
+  },
+  "generation_ms": {
+    "p50": 2266.584,
+    "p95": 2338.242,
+    "n": 3
+  },
+  "human_semantic_correctness": {
+    "status": "not_reviewed",
+    "numerator": null,
+    "denominator": 8,
+    "value": null
+  },
+  "human_final_faithfulness": {
+    "status": "not_reviewed",
+    "numerator": null,
+    "denominator": 3,
+    "value": null
+  },
+  "human_raw_faithfulness": {
+    "status": "not_reviewed",
+    "numerator": null,
+    "denominator": 3,
+    "value": null
+  },
+  "denominator_notes": "Action matches do not check facts/forbidden claims. Final extractiveness uses answer-action cases; raw uses every nonempty generated candidate. Zero denominator is N/A (JSON null). Rule escalation text is outside label-quote metrics.",
+  "language_action_match": {
+    "banglish": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0
+    },
+    "bn": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0
+    },
+    "en": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0
+    }
+  },
+  "sft_subset_action_match": {
+    "unseen": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "seen_or_not_applicable": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1.0
+    }
+  },
+  "timing_scope": "Loaded/warmed runtime with cached retrieval; precompute and model download/load excluded. Not uncached end-to-end retrieval latency."
+}

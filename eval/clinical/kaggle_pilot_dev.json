@@ -1,0 +1,387 @@
+{
+  "system": "adapter",
+  "dataset": "eval/clinical/dev.jsonl",
+  "dataset_sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1",
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 12,
+    "checks": {
+      "valid_response": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      },
+      "expected_result_exact": {
+        "numerator": 5,
+        "denominator": 12,
+        "value": 0.4166666666666667
+      },
+      "expansion_exact": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625
+      },
+      "unwrapped_json_contract": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      },
+      "produced_rewrite": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "numeric_tokens_exact": {
+        "numerator": 3,
+        "denominator": 4,
+        "value": 0.75
+      },
+      "required_fact_strings_present": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0.0
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/abbreviation": {
+      "case_count": 8,
+      "checks": {
+        "valid_response": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "expansion_exact": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        },
+        "unwrapped_json_contract": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        }
+      }
+    },
+    "synthetic/rewrite/bn": {
+      "case_count": 2,
+      "checks": {
+        "valid_response": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "expected_result_exact": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "produced_rewrite": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "numeric_tokens_exact": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "required_fact_strings_present": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "unwrapped_json_contract": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        }
+      }
+    },
+    "synthetic/rewrite/en": {
+      "case_count": 2,
+      "checks": {
+        "valid_response": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "produced_rewrite": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "numeric_tokens_exact": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "required_fact_strings_present": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "unwrapped_json_contract": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {
+    "bn": {
+      "numerator": 9,
+      "denominator": 2,
+      "value": 4.5
+    },
+    "en": {
+      "numerator": 30,
+      "denominator": 4,
+      "value": 7.5
+    }
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 3,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation. Human rates use the manually graded draft outputs; rewrite coverage is reported separately.",
+    "Sentence length works on both scripts as a descriptive proxy and does not estimate reading grade."
+  ],
+  "runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 1327220992,
+    "hardware": "Tesla T4",
+    "adapter_kind": "clinical_development_pilot",
+    "adapter_weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+    "last_output_tokens": 512,
+    "last_generation_seconds": 35.65184326399998,
+    "peak_torch_allocated_bytes": 2596758528,
+    "peak_torch_reserved_bytes": 3122659328,
+    "machine": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "output_tokens": 753,
+    "generation_seconds": 53.01912718700004,
+    "generation_tokens_per_second": 14.202421653305356
+  },
+  "cases": [
+    {
+      "id": "abbr-dev-frequency-calendar-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "once daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"once daily\"}"
+    },
+    {
+      "id": "abbr-dev-ophthalmology-sketch-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}"
+    },
+    {
+      "id": "abbr-dev-bedtime-review-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "at bedtime",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"at bedtime\"}"
+    },
+    {
+      "id": "abbr-dev-triage-as-needed-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prescribed as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prescribed as needed\"}"
+    },
+    {
+      "id": "abbr-dev-physio-referral-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapist",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapist\"}"
+    },
+    {
+      "id": "abbr-dev-clotting-log-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prothrombin time\"}"
+    },
+    {
+      "id": "abbr-dev-transfer-discharge-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discharge",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"discharge\"}"
+    },
+    {
+      "id": "abbr-dev-feeding-status-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "nothing orally",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"nothing orally\"}"
+    },
+    {
+      "id": "rewrite-dev-check-after-rest-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Rest for 4 days.\nReturn for follow-up in 8 days.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Rest for 4 days.\\nReturn for follow-up in 8 days.\"}"
+    },
+    {
+      "id": "rewrite-dev-check-after-rest-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "4 দিন নিয়ম করুন।\n8 দিন পর পরীক্ষা করুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"4 দিন নিয়ম করুন।\\n8 দিন পর পরীক্ষা করুন।\"}"
+    },
+    {
+      "id": "rewrite-dev-demo-c-medication-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Take DemoMedC 1 tablet by mouth once daily for 8 days.\nReturn immediately if you have a cough or fever.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Take DemoMedC 1 tablet by mouth once daily for 8 days.\\nReturn immediately if you have a cough or fever.\"}"
+    },
+    {
+      "id": "rewrite-dev-demo-c-medication-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "invalid",
+      "checks": {
+        "valid_response": false,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": false
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"DemoMedC 1 tablet by mouth once daily for 8 days\\nনিশ্চিন্ত হিসাবে এটি দ্বারা একবার দিনে প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দিন একবার প্রতি দিন একটি টেবলেট প্রতি দি�"
+    }
+  ]
+}

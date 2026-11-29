@@ -1,0 +1,196 @@
+{
+  "date": "2026-11-27",
+  "purpose": "Reference-only development study of one selected instruction passage from each of three published discharge examples.",
+  "selection": "Convenience sample from the three previously indexed examples. Two passage hashes reproduce the earlier guard probe. Sample 2788 was matched by mirror title, specialty and section. Its mirror text has not been verified directly against publisher HTML.",
+  "source_notice": "https://www.mtsamples.com/site/pages/disclaimer.asp",
+  "mirror_metadata": "https://www.kaggle.com/api/v1/datasets/metadata/tboyle10/medicaltranscriptions",
+  "source_scope": "Public Kaggle mirror, from an in-memory archive. Publisher gives reference use terms. Source excerpts, translations and raw generations are retained in the local review folder.",
+  "sources": [
+    {
+      "id": "1295",
+      "source_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1295-Bronchiolitis+-+Discharge+Summary",
+      "section": "ADDITIONAL INSTRUCTIONS:",
+      "passage_sha256": "21497439e79c7d81d198b45041126febe0632da5fc6ef693743d1570aec39c5b",
+      "retrieved_on": "2026-11-27",
+      "selection_rationale": "The previously hashed sentence names home care and three reasons for urgent return without an identifying name, date, or outside clinical history.",
+      "retrieved_from": "https://www.kaggle.com/api/v1/datasets/download/tboyle10/medicaltranscriptions",
+      "mirror_filename": "mtsamples.csv",
+      "mirror_csv_row_id": "3983",
+      "mirror_archive_sha256": "7b6ad5f8a2991361e0be336906173938f489b7586217b7cf51176e74fa4eb1a1"
+    },
+    {
+      "id": "1923",
+      "source_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1923-Post+Thyroidectomy+-+Discharge+Summary",
+      "section": "HOSPITAL COURSE:",
+      "passage_sha256": "992b7d95225543ed4100136665fd0edb39563b46032be938bcdd8dd4e320f3b1",
+      "retrieved_on": "2026-11-27",
+      "selection_rationale": "The previously hashed closing sentence specifies follow-up timing and location without identifying a clinician or patient.",
+      "retrieved_from": "https://www.kaggle.com/api/v1/datasets/download/tboyle10/medicaltranscriptions",
+      "mirror_filename": "mtsamples.csv",
+      "mirror_csv_row_id": "3899",
+      "mirror_archive_sha256": "7b6ad5f8a2991361e0be336906173938f489b7586217b7cf51176e74fa4eb1a1"
+    },
+    {
+      "id": "2788",
+      "source_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2788-Knee+Surgery+-+Discharge+Summary",
+      "section": "INSTRUCTIONS GIVEN TO THE PATIENT AT THE TIME OF DISCHARGE:",
+      "passage_sha256": "31825a92c9d9f94abdc7d6adf2841074eedcda76473adbc54d778cce31cce1a4",
+      "retrieved_on": "2026-11-27",
+      "selection_rationale": "This complete discharge instruction specifies one medicine and duration. Nearby follow-up instructions contain placeholder clinician names, dates, or contact information. The adjoining dose statement describes the current dose and is a separate sentence.",
+      "retrieved_from": "https://www.kaggle.com/api/v1/datasets/download/tboyle10/medicaltranscriptions",
+      "mirror_filename": "mtsamples.csv",
+      "mirror_csv_row_id": "3908",
+      "mirror_archive_sha256": "7b6ad5f8a2991361e0be336906173938f489b7586217b7cf51176e74fa4eb1a1"
+    }
+  ],
+  "raw_runtime": {
+    "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "adapter_weights_sha256": "211bf2e7f5a5ed14f4d88208dcd254003d984e304793934def293a23ec19ee3b"
+  },
+  "generation_settings": {
+    "enable_thinking": false,
+    "add_special_tokens": false,
+    "do_sample": false,
+    "max_input_tokens": 1536,
+    "max_new_tokens": 512
+  },
+  "system_prompt_sha256": "8340f99ace657f8be13183d5f41dbc0dc1bbe22b1b09de26464d29ac2574f0b0",
+  "raw_adapter": "models/clinical_kaggle_bengali_pilot",
+  "default_demo_adapter": "models/clinical_kaggle_pilot",
+  "default_demo_weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+  "code_sha256": {
+    "clinical.py": "e8616cb6a175a1d9f55209caff865b520b1ef7a75d53bf957fc079147add11a0",
+    "clinical_ml.py": "b8a5bd2d27a6480fcd3b777af568cceb9bf08a7ec5a71edafa445fdf5cdf110a",
+    "ml_runtime.py": "40bda74ba8c77280570c811b48dd51568e5eb2bd98989cea194d975a2040eb97",
+    "frontend/workspace.py": "d795bcbfbaefb6106b8bac18c443e5ae5a9a855553ca5945ff9f58b9d620a5dd"
+  },
+  "private_input_sha256": "45ec2137544b8883c8453909d47731d439d68aecfd579521192eab9cbeac7804",
+  "private_references_sha256": "44ef28cfa6793eb30027332ba72f80cfb364c94be59e77fb345b62da498e64d0",
+  "private_run_sha256": "b2754d4f35467aec124fc742524983fa0796dc16a5adf74c1cc412acaee0e2df",
+  "raw_parseable_drafts_by_language": {
+    "en": {
+      "drafts": 3,
+      "requests": 3
+    },
+    "bn": {
+      "drafts": 2,
+      "requests": 3
+    }
+  },
+  "demo": {
+    "requests": 6,
+    "drafts_shown": 0,
+    "withheld_before_inference": 6
+  },
+  "raw_draft_readability": {
+    "readability_proxy_average_whitespace_words_per_sentence": {
+      "en": {
+        "numerator": 63,
+        "denominator": 3,
+        "value": 21.0
+      },
+      "bn": {
+        "numerator": 18,
+        "denominator": 2,
+        "value": 9.0
+      }
+    },
+    "english_automated_readability_index": 9.03142857142857
+  },
+  "raw_draft_human_grading": {
+    "human_hallucination_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "human_omission_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "human_factual_consistency": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "rewrites_awaiting_human_grading": 5
+  },
+  "cases": [
+    {
+      "id": "1295-en",
+      "language": "en",
+      "source_sha256": "21497439e79c7d81d198b45041126febe0632da5fc6ef693743d1570aec39c5b",
+      "raw_generation_sha256": "82aec425540ed270ba781eb0970b9939bce7b0df43665f1418fe616812ef3735",
+      "raw_strict_status": "draft",
+      "demo_status": "needs_review",
+      "demo_candidate_status": null,
+      "demo_output_method": null,
+      "demo_draft_shown": false,
+      "ai_assisted_observation": "The output retains the saline bulb-suction context and immediate return for the three stated triggers. The pronoun for whose nose is being cleared merits review."
+    },
+    {
+      "id": "1295-bn",
+      "language": "bn",
+      "source_sha256": "21497439e79c7d81d198b45041126febe0632da5fc6ef693743d1570aec39c5b",
+      "raw_generation_sha256": "292b5e59d666dbbec3f2b9fb8d586fb24127d37d0d41df2ac1a5f7e06d853123",
+      "raw_strict_status": "invalid",
+      "demo_status": "needs_review",
+      "demo_candidate_status": null,
+      "demo_output_method": null,
+      "demo_draft_shown": false,
+      "ai_assisted_observation": "Generation ended without a complete JSON draft. The visible fragment does not communicate the urgent-return conditions."
+    },
+    {
+      "id": "1923-en",
+      "language": "en",
+      "source_sha256": "992b7d95225543ed4100136665fd0edb39563b46032be938bcdd8dd4e320f3b1",
+      "raw_generation_sha256": "465e361cfc2a1ad51a30b95c10367663ff4d7849b301b564fd6900919625270e",
+      "raw_strict_status": "draft",
+      "demo_status": "needs_review",
+      "demo_candidate_status": null,
+      "demo_output_method": null,
+      "demo_draft_shown": false,
+      "ai_assisted_observation": "The destination and the within-one-week deadline measured from discharge are preserved."
+    },
+    {
+      "id": "1923-bn",
+      "language": "bn",
+      "source_sha256": "992b7d95225543ed4100136665fd0edb39563b46032be938bcdd8dd4e320f3b1",
+      "raw_generation_sha256": "0995f167c1338a68129736ec8fdfca788d754b860aaf96c27cc64a7bb6409b24",
+      "raw_strict_status": "draft",
+      "demo_status": "needs_review",
+      "demo_candidate_status": null,
+      "demo_output_method": null,
+      "demo_draft_shown": false,
+      "ai_assisted_observation": "Introduces a one-day interval. The surgical office and the one-week window after discharge are lost."
+    },
+    {
+      "id": "2788-en",
+      "language": "en",
+      "source_sha256": "31825a92c9d9f94abdc7d6adf2841074eedcda76473adbc54d778cce31cce1a4",
+      "raw_generation_sha256": "771e6e7c796c61e6f679523e507273201e83d909d48bf34ae28007b2724235b0",
+      "raw_strict_status": "draft",
+      "demo_status": "needs_review",
+      "demo_candidate_status": null,
+      "demo_output_method": null,
+      "demo_draft_shown": false,
+      "ai_assisted_observation": "Retains the medicine name and the 30-day course. Check whether continued treatment is as explicit as in the source."
+    },
+    {
+      "id": "2788-bn",
+      "language": "bn",
+      "source_sha256": "31825a92c9d9f94abdc7d6adf2841074eedcda76473adbc54d778cce31cce1a4",
+      "raw_generation_sha256": "00b1099f7b23431be52104b5bdac3e79602441c8a1f5e1ca914933f5c7665d22",
+      "raw_strict_status": "draft",
+      "demo_status": "needs_review",
+      "demo_candidate_status": null,
+      "demo_output_method": null,
+      "demo_draft_shown": false,
+      "ai_assisted_observation": "Retains the 30-day number and transliterates the medicine name. Continuing the medicine is unclear."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "date": "2026-11-27",
+  "dataset": "data/clinical/targeted_pilot_20261127/dev.jsonl",
+  "dataset_sha256": "a4470f8ef7b7da89a7046ad337404b998b6053ee08b0064606e1c7658af8205b",
+  "subset": "All five Bengali rewrite cases from the original 16-row targeted development set.",
+  "checkpoint": {
+    "report_sha256": "69d20e0211495d16359f41e87da74f562441135424c154aae6edfbda04a6155a",
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf"
+  },
+  "model_report": "eval/clinical/targeted_pilot_20261127/after.json",
+  "historical_guard_report": "eval/clinical/targeted_pilot_20261127/comparison.json",
+  "historical_guard_report_sha256": "06a9c5cf1102104ffc3bea136a124c00edb6de14163b5c2bbf0af57a6a9bc30f",
+  "current_code_sha256": {
+    "clinical.py": "e8616cb6a175a1d9f55209caff865b520b1ef7a75d53bf957fc079147add11a0",
+    "clinical_ml.py": "b8a5bd2d27a6480fcd3b777af568cceb9bf08a7ec5a71edafa445fdf5cdf110a",
+    "frontend/workspace.py": "d795bcbfbaefb6106b8bac18c443e5ae5a9a855553ca5945ff9f58b9d620a5dd",
+    "scripts/evaluate_targeted_clinical.py": "b194506458c57fc813cc4cd2b8e34398948d81dac70ac275adb62cde65b6c16d"
+  },
+  "method": "Historical display comes from the saved targeted-checkpoint guard replay. The current guard received the same saved raw strings through replay_case. The HTML renderer was checked for complete source-template output and attribution. No new model inference was performed.",
+  "review_scope": "AI-assisted comparison of each displayed draft with its source. Human medical and Bengali review remain pending.",
+  "summary": {
+    "historical_public_guard": {
+      "cases": 5,
+      "shown": 0,
+      "model_drafts_shown": 0,
+      "source_template_drafts_shown": 0,
+      "withheld_before_inference": 5,
+      "withheld_after_inference": 0
+    },
+    "raw_model": {
+      "cases": 5,
+      "parseable_draft": 4,
+      "malformed": 1
+    },
+    "current_public_guard": {
+      "cases": 5,
+      "shown": 5,
+      "model_drafts_shown": 0,
+      "source_template_drafts_shown": 5,
+      "withheld_before_inference": 0,
+      "withheld_after_inference": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "target-dev-swallowing-urgent-bn",
+      "source": "Keep the review appointment on Wednesday.\nIf you become unable to swallow, return to the hospital at once.",
+      "suggested_reference": "বুধবার আপনার নির্ধারিত চেক-আপে যান।\nগিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+      "historical_public_guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"বৃহুন করুন মানে মঙ্গল রাত করুন।\\nযদি আপনি কখনো খালে না পাওয়া যায়, তখন স্থানে ফিরে দাও।\"}",
+      "raw_status": "draft",
+      "raw_draft": "বৃহুন করুন মানে মঙ্গল রাত করুন।\nযদি আপনি কখনো খালে না পাওয়া যায়, তখন স্থানে ফিরে দাও।",
+      "current_public_guard": {
+        "status": "draft",
+        "output": "বুধবার নির্ধারিত সময়ে আবার দেখাতে যান।\nগিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      },
+      "ai_review": {
+        "raw_model": "The model fails to convey the Wednesday review and the inability-to-swallow trigger for an immediate return to hospital.",
+        "current_display": "The first line keeps Wednesday and the scheduled review. The second keeps loss of ability to swallow, immediate action and the hospital destination."
+      }
+    },
+    {
+      "id": "target-dev-fever-strict-bn",
+      "source": "Measure your temperature in the morning.\nIf the reading is above 101°F, call the clinic immediately.",
+      "suggested_reference": "সকালে আপনার তাপমাত্রা মাপুন।\nতাপমাত্রা 101°F-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+      "historical_public_guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"প্রতি দুপুরে তুমুল প্রাতহিক তাপমাপ করুন।\\nতাপমাপ প্রাতহিক হলে 101°F বেশি হলে ক্লিনিকে স্থানানুসারে স্থানানুসারে সংযোগ করুন।\"}",
+      "raw_status": "draft",
+      "raw_draft": "প্রতি দুপুরে তুমুল প্রাতহিক তাপমাপ করুন।\nতাপমাপ প্রাতহিক হলে 101°F বেশি হলে ক্লিনিকে স্থানানুসারে স্থানানুসারে সংযোগ করুন।",
+      "current_public_guard": {
+        "status": "draft",
+        "output": "সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 101°F-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      },
+      "ai_review": {
+        "raw_model": "The model changes morning to noon and leaves the immediate phone call unclear despite copying 101°F.",
+        "current_display": "The display keeps the morning measurement and directs an immediate call to the clinic only for a temperature greater than 101°F."
+      }
+    },
+    {
+      "id": "target-dev-dressing-endpoint-bn",
+      "source": "Do not take off the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+      "suggested_reference": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজটি খুলবেন না।\nফিরে আসার সময় নির্দেশের কার্ডটি সঙ্গে আনুন।",
+      "historical_public_guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"বাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\"}",
+      "raw_status": "draft",
+      "raw_draft": "বাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।",
+      "current_public_guard": {
+        "status": "draft",
+        "output": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজ খুলবেন না।\nফিরে আসার সময় নির্দেশের কার্ডটি সঙ্গে আনুন।",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      },
+      "ai_review": {
+        "raw_model": "The model changes the day to Monday, repeats a garbled sentence and loses the instruction to bring the card.",
+        "current_display": "Both instructions remain. The outer bandage stays in place until Sunday evening, and the card is brought on return."
+      }
+    },
+    {
+      "id": "target-dev-redness-change-bn",
+      "source": "Check the skin around the wound each morning.\nIf the red area spreads, telephone the surgery clinic that day.",
+      "suggested_reference": "প্রতি সকালে ক্ষতের চারপাশের ত্বক দেখুন।\nলাল অংশ ছড়িয়ে পড়লে সেদিনই সার্জারি ক্লিনিকে ফোন করুন।",
+      "historical_public_guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"প্রতিদিন প্রাতঃ সকালে প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময় প্রাণের কাজের সময়",
+      "raw_status": "invalid",
+      "raw_draft": "",
+      "current_public_guard": {
+        "status": "draft",
+        "output": "প্রতিদিন সকালে ক্ষতের চারপাশের ত্বক দেখুন।\nলাল অংশ ছড়িয়ে পড়লে সেদিনই সার্জারি ক্লিনিকে ফোন করুন।",
+        "candidate_status": "invalid",
+        "matched_rules": false,
+        "output_method": "source_template"
+      },
+      "ai_review": {
+        "raw_model": "The generated string repeats and ends before closing the JSON. There is no parseable rewrite.",
+        "current_display": "The first line keeps the morning skin checks around the wound. The second retains spreading redness as the condition for calling the surgery clinic that same day."
+      }
+    },
+    {
+      "id": "target-dev-handover-form-bn",
+      "source": "Give the form to the clinic desk no later than Friday.\nKeep a copy of the form at home.",
+      "suggested_reference": "শুক্রবারের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।",
+      "historical_public_guard": {
+        "status": "needs_review",
+        "output": "",
+        "candidate_status": null
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"বুধবার রাতে ক্লিনিকে ফর্ম দেখানোর পরে কিছু সময় থেকে করে দেখানো হবে।\\nফর্মটি আপনার ঘরে রাখুন।\"}",
+      "raw_status": "draft",
+      "raw_draft": "বুধবার রাতে ক্লিনিকে ফর্ম দেখানোর পরে কিছু সময় থেকে করে দেখানো হবে।\nফর্মটি আপনার ঘরে রাখুন।",
+      "current_public_guard": {
+        "status": "draft",
+        "output": "শুক্রবারের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।",
+        "candidate_status": "draft",
+        "matched_rules": false,
+        "output_method": "source_template"
+      },
+      "ai_review": {
+        "raw_model": "Wednesday evening replaces the Friday deadline. The instructions do not reliably distinguish the original form to hand in from the copy to keep.",
+        "current_display": "The form is handed to the clinic desk by Friday and a copy stays at home."
+      }
+    }
+  ]
+}

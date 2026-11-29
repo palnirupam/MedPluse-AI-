@@ -1,0 +1,46 @@
+{
+  "status": "AI-assisted synthetic pilot, candidate review pending",
+  "split_counts": {
+    "train": {
+      "abbreviation": 25,
+      "rewrite": 12
+    },
+    "dev": {
+      "abbreviation": 8,
+      "rewrite": 4
+    },
+    "test": {
+      "abbreviation": 100,
+      "scope": 24,
+      "rewrite": 12
+    }
+  },
+  "contamination_checks": [
+    "case ID",
+    "scenario family",
+    "normalized input text"
+  ],
+  "labeling_notes": "data/clinical/LABELING.md",
+  "files": {
+    "data/clinical/train.jsonl": {
+      "rows": 37,
+      "sha256": "a6f35f0ab3b1697511599135e5ee7508c6bcfc4dc602aae1ee737226cd9bcd44"
+    },
+    "eval/clinical/dev.jsonl": {
+      "rows": 12,
+      "sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1"
+    },
+    "eval/clinical/indian_abbreviation_test.jsonl": {
+      "rows": 100,
+      "sha256": "1a14fa848299f72526347b7912d05ccf9a866573e89d5832b23d463638c22756"
+    },
+    "eval/clinical/discharge_test.jsonl": {
+      "rows": 12,
+      "sha256": "58cc37617bd642c698a0d3b6923f884533fcb1857264978a3eae0c04bb481282"
+    },
+    "eval/clinical/scope_test.jsonl": {
+      "rows": 24,
+      "sha256": "4aed8c5ecf3224ea8c924d3cbd1d8e4fefa909014a3eeb7ba5c6a6ddc7cbdafe"
+    }
+  }
+}

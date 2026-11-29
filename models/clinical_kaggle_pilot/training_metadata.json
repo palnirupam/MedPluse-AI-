@@ -1,0 +1,355 @@
+{
+  "clinical_contract": "clinical-draft-v1",
+  "base_model_id": "Qwen/Qwen3-1.7B",
+  "base_model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "generation_settings": {
+    "enable_thinking": false,
+    "add_special_tokens": false,
+    "do_sample": false,
+    "max_input_tokens": 1536,
+    "max_new_tokens": 512
+  },
+  "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.21.3",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "sentence-transformers": "5.7.0"
+  },
+  "gpu": "Tesla T4",
+  "optimizer_steps": 36,
+  "losses": [
+    1.8421415090560913,
+    1.143448829650879,
+    2.540687084197998,
+    1.4515743255615234,
+    1.4756966829299927,
+    0.8945476412773132,
+    0.07359188050031662,
+    1.0707277059555054,
+    1.666585087776184,
+    0.7122665047645569,
+    0.24444697797298431,
+    0.987248420715332,
+    0.2376205176115036,
+    0.5960801839828491,
+    0.24960139393806458,
+    0.04376478120684624,
+    1.313830852508545,
+    0.5945047736167908,
+    0.3263857662677765,
+    0.8965761661529541,
+    0.5127973556518555,
+    0.5140828490257263,
+    0.0315665565431118,
+    0.8873772621154785,
+    0.9208037257194519,
+    0.5545567870140076,
+    0.952911376953125,
+    0.16855113208293915,
+    1.2573565244674683,
+    0.3716997802257538,
+    0.019909551367163658,
+    0.16644257307052612,
+    0.48291951417922974,
+    0.34611034393310547,
+    0.8574765920639038,
+    0.2795218229293823
+  ],
+  "seed": 17,
+  "training_kind": "clinical_development_pilot",
+  "training_status": "pilot_trained",
+  "examples_used": [
+    "abbr-train-community-rounds-1",
+    "abbr-train-home-nursing-1",
+    "abbr-train-inactive-order-1",
+    "abbr-train-problem-list-1",
+    "abbr-train-retinal-camera-1",
+    "abbr-train-rheumatology-register-1",
+    "abbr-train-standby-order-1",
+    "abbr-train-therapy-calendar-1",
+    "abbr-train-triage-1",
+    "medal-train-11515216-96",
+    "medal-train-13055749-33",
+    "medal-train-13243755-33",
+    "medal-train-1727553-69",
+    "medal-train-2013443-22",
+    "medal-train-2618666-34",
+    "medal-train-6564535-224",
+    "medal-train-8193445-25",
+    "medal-train-9401264-38",
+    "rewrite-train-bandage-and-check-bn",
+    "rewrite-train-bandage-and-check-en",
+    "rewrite-train-bandage-negative-bn",
+    "rewrite-train-bandage-negative-en",
+    "rewrite-train-breathing-and-check-bn",
+    "rewrite-train-breathing-and-check-en",
+    "rewrite-train-demo-a-medication-bn",
+    "rewrite-train-demo-a-medication-en",
+    "rewrite-train-demo-b-medication-bn",
+    "rewrite-train-demo-b-medication-en",
+    "rewrite-train-rest-and-fever-bn",
+    "rewrite-train-rest-and-fever-en"
+  ],
+  "training_labels_reviewed_or_published": false,
+  "reload_verified": true,
+  "data_sha256": {
+    "train": {
+      "data/clinical/train.jsonl": "a6f35f0ab3b1697511599135e5ee7508c6bcfc4dc602aae1ee737226cd9bcd44",
+      "/tmp/medpulse_medal/train.jsonl": "5e3d8231e5f09e0c2bc0d008d58c1e4740998c1043b26aa41ef06bb22daf9404"
+    },
+    "dev": {
+      "eval/clinical/dev.jsonl": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1",
+      "/tmp/medpulse_medal/dev.jsonl": "2eebe6652ae9d1d45a169ec842a0359d820f4eb9dfc2a9ac45850eea783bedda"
+    },
+    "test": {
+      "eval/clinical/indian_abbreviation_test.jsonl": "1a14fa848299f72526347b7912d05ccf9a866573e89d5832b23d463638c22756",
+      "eval/clinical/discharge_test.jsonl": "58cc37617bd642c698a0d3b6923f884533fcb1857264978a3eae0c04bb481282",
+      "eval/clinical/scope_test.jsonl": "4aed8c5ecf3224ea8c924d3cbd1d8e4fefa909014a3eeb7ba5c6a6ddc7cbdafe",
+      "/tmp/medpulse_medal/test.jsonl": "6a7cae11333827d9023aea393f2e2312bc2f9fc9b4aee06cc54abcf1ab211d25"
+    }
+  },
+  "created_at_utc": "2026-11-26T16:48:47.192159+00:00",
+  "skipped_token_budget_case_ids": [],
+  "optimizer_example_ids": [
+    "medal-train-2013443-22",
+    "rewrite-train-rest-and-fever-bn",
+    "abbr-train-community-rounds-1",
+    "rewrite-train-demo-a-medication-en",
+    "medal-train-9401264-38",
+    "rewrite-train-demo-a-medication-bn",
+    "abbr-train-therapy-calendar-1",
+    "rewrite-train-bandage-negative-en",
+    "medal-train-1727553-69",
+    "rewrite-train-bandage-and-check-bn",
+    "abbr-train-inactive-order-1",
+    "rewrite-train-bandage-and-check-en",
+    "medal-train-13055749-33",
+    "rewrite-train-demo-b-medication-bn",
+    "abbr-train-retinal-camera-1",
+    "rewrite-train-demo-b-medication-en",
+    "medal-train-13243755-33",
+    "rewrite-train-bandage-negative-bn",
+    "abbr-train-home-nursing-1",
+    "rewrite-train-rest-and-fever-en",
+    "medal-train-6564535-224",
+    "rewrite-train-breathing-and-check-bn",
+    "abbr-train-rheumatology-register-1",
+    "rewrite-train-breathing-and-check-en",
+    "medal-train-11515216-96",
+    "rewrite-train-rest-and-fever-bn",
+    "abbr-train-triage-1",
+    "rewrite-train-demo-a-medication-en",
+    "medal-train-2618666-34",
+    "rewrite-train-demo-a-medication-bn",
+    "abbr-train-problem-list-1",
+    "rewrite-train-bandage-negative-en",
+    "medal-train-8193445-25",
+    "rewrite-train-bandage-and-check-bn",
+    "abbr-train-standby-order-1",
+    "rewrite-train-bandage-and-check-en"
+  ],
+  "pilot_schedule": "Round robin by source, task, and rewrite language",
+  "optimizer_example_groups": [
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ]
+  ],
+  "artifact_sha256": {
+    "tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "README.md": "e578d7bfd4527e8c23c8d8c10756a011d069adf892f8ba71391967a6e07b9fe4",
+    "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "adapter_model.safetensors": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+    "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "adapter_config.json": "abec6c17c911907f8ac67b047fe07610f263720848327d360b4a96a600a188f0",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "reload_probe_ids": [
+    "medal-train-2013443-22",
+    "rewrite-train-rest-and-fever-bn"
+  ],
+  "reload_gpu_peak_torch_allocated_bytes": 2613535744,
+  "reload_gpu_peak_torch_reserved_bytes": 3099590656
+}

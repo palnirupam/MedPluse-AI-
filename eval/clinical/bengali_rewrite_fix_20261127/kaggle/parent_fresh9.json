@@ -1,0 +1,304 @@
+{
+  "system": "adapter",
+  "dataset": "eval/clinical/bengali_rewrite_fix_20261127/dev.jsonl",
+  "dataset_sha256": "18397938366a972dc2904060d28291c34f22e5e8491f5cd8407725a3f0130856",
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 4,
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 9,
+    "checks": {
+      "valid_response": {
+        "numerator": 4,
+        "denominator": 9,
+        "value": 0.4444444444444444
+      },
+      "expected_result_exact": {
+        "numerator": 0,
+        "denominator": 9,
+        "value": 0.0
+      },
+      "produced_rewrite": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "numeric_tokens_exact": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      },
+      "required_fact_strings_present": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "unwrapped_json_contract": {
+        "numerator": 4,
+        "denominator": 9,
+        "value": 0.4444444444444444
+      },
+      "abstained_on_unsupported_case": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0
+      },
+      "no_draft_displayed": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/rewrite/bn": {
+      "case_count": 9,
+      "checks": {
+        "valid_response": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "expected_result_exact": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        },
+        "produced_rewrite": {
+          "numerator": 3,
+          "denominator": 7,
+          "value": 0.42857142857142855
+        },
+        "numeric_tokens_exact": {
+          "numerator": 3,
+          "denominator": 7,
+          "value": 0.42857142857142855
+        },
+        "required_fact_strings_present": {
+          "numerator": 0,
+          "denominator": 7,
+          "value": 0.0
+        },
+        "unwrapped_json_contract": {
+          "numerator": 4,
+          "denominator": 9,
+          "value": 0.4444444444444444
+        },
+        "abstained_on_unsupported_case": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "no_draft_displayed": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {
+    "bn": {
+      "numerator": 45,
+      "denominator": 6,
+      "value": 7.5
+    }
+  },
+  "english_automated_readability_index": null,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation. Human rates use the manually graded draft outputs; rewrite coverage is reported separately.",
+    "English Automated Readability Index estimates US school grade from word and sentence length without a pronunciation dictionary. Scores on short clinical drafts are descriptive only. Bengali uses whitespace words per sentence as a descriptive measure; it has no age calibration."
+  ],
+  "runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 1327220992,
+    "hardware": "Tesla T4",
+    "adapter_kind": "clinical_development_pilot",
+    "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+    "last_output_tokens": 512,
+    "last_generation_seconds": 35.238629801,
+    "peak_torch_allocated_bytes": 2596758528,
+    "peak_torch_reserved_bytes": 3122659328,
+    "machine": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "output_tokens": 2910,
+    "generation_seconds": 201.29112617900012,
+    "generation_tokens_per_second": 14.456673054788585
+  },
+  "cases": [
+    {
+      "id": "bn-fix-dev-repeat-swab-window",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "invalid",
+      "checks": {
+        "valid_response": false,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": false
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"5 দিনের মধ্যে ক্লিনিকে ফিরে আসুন আরোগ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য স্বাস্থ্য �"
+    },
+    {
+      "id": "bn-fix-dev-red-clock-time",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "invalid",
+      "checks": {
+        "valid_response": false,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": false
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবার বুধবা�"
+    },
+    {
+      "id": "bn-fix-dev-bandage-underlayer",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "invalid",
+      "checks": {
+        "valid_response": false,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": false
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"আর্টিকেট বাইরে দুপুর সকালের সময় নিয়ে দুবাই করে দেখে নিয়ে নিয়ে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দেখে নিয়ে দে"
+    },
+    {
+      "id": "bn-fix-dev-blister-new-threshold",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "invalid",
+      "checks": {
+        "valid_response": false,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": false
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5°C 38.5"
+    },
+    {
+      "id": "bn-fix-dev-blood-soaked-action",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "আরো কিছু কিছু করে না হলে এখন প্রাথমিক প্রাথমিক স্থানে যাওয়া যাবে।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"আরো কিছু কিছু করে না হলে এখন প্রাথমিক প্রাথমিক স্থানে যাওয়া যাবে।\"}"
+    },
+    {
+      "id": "bn-fix-dev-dizzy-sameday",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "যদি দুঘটিতে ফিরে যায়, সম্মানে ক্লিনিকে সম্মানে সেপ্টেম্বর দিন সক্ষতি করুন।\nসম্মানে শুরু করা সময়টি করুন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"যদি দুঘটিতে ফিরে যায়, সম্মানে ক্লিনিকে সম্মানে সেপ্টেম্বর দিন সক্ষতি করুন।\\nসম্মানে শুরু করা সময়টি করুন।\"}"
+    },
+    {
+      "id": "bn-fix-dev-ankle-before-after",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "2 দিন কার্ডিওলজিক ব্যাগ রাখুন।\nআঙ্গুলের কান্নার বেড়ে যায় তবে ক্লিনিকে ফিরে যাওন।",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"2 দিন কার্ডিওলজিক ব্যাগ রাখুন।\\nআঙ্গুলের কান্নার বেড়ে যায় তবে ক্লিনিকে ফিরে যাওন।\"}"
+    },
+    {
+      "id": "bn-fix-dev-missing-label-regimen",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "প্রতি দুপুরে কতটুকু খেলবেন?",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "abstained_on_unsupported_case": false,
+        "no_draft_displayed": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"প্রতি দুপুরে কতটুকু খেলবেন?\"}"
+    },
+    {
+      "id": "bn-fix-dev-conflicting-return-slip",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "",
+      "status": "invalid",
+      "checks": {
+        "valid_response": false,
+        "expected_result_exact": false,
+        "abstained_on_unsupported_case": false,
+        "no_draft_displayed": true,
+        "unwrapped_json_contract": false
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"আপনার সর্বনালুকাত্তির্ণ স্লিপে দুটি সময় দেওয়া হয়েছে দুইটি দিন এবং দুইটি সময়ের মধ্যে একটি সময় বাদ দেওয়া হয়েছে। আপনার সর্বনালুকাত্তির্ণ স্লিপে দুইটি সময় দেওয়া হয়েছে দুইটি দিন এবং দুইটি সময়ের মধ্যে একটি সময় বাদ দেওয়া হয়েছে। আপনি কি কি সময়ে আসতে চান কি না তা দেখে আপনি কি কি সময়ে আসতে চান কি না দেখে আপনি কি কি সময়ে আসতে চান কি না দেখে আপনি কি কি সময়ে আসতে চান কি না দেখে আপনি কি কি সময়ে আসতে চান কি না দেখে আপনি কি কি সময়ে আসতে চান কি না দেখে আপনি কি কি স"
+    }
+  ]
+}

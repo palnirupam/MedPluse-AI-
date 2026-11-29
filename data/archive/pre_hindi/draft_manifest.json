@@ -1,0 +1,13 @@
+{
+  "status": "AI-assisted drafts; candidate review pending",
+  "heldout_ingredient": "loratadine",
+  "counts": {
+    "train": 51,
+    "dev": 40,
+    "test": 100
+  },
+  "test_sha256": "5dfa3832c8eb4c60519c157bc117c95114c77d913db935d273c553146a2799c6",
+  "training_scope": "Extraction only; emergency/ambiguity/abstention gates remain deterministic.",
+  "family_limit": "Stable product/section and scenario families; semantic overlap still needs candidate review.",
+  "test_use": "Do not train, tune thresholds or select checkpoints on test_100."
+}

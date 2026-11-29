@@ -1,0 +1,345 @@
+--- a/clinical.py
++++ b/clinical.py
+@@ -179,7 +179,6 @@
+     "blood_pressure": rf"(?:(?:the|your) )?{_PRESSURE}(?: readings?)?",
+     "systolic": (rf"(?:(?:the|your) )?(?:{_UPPER} {_PRESSURE}(?: (?:number|reading|value))?|systolic (?:pressure|reading)"
+                  rf"|{_UPPER} (?:number|reading|value) (?:of|in|on|for) (?:your|the|a) {_PRESSURE}(?: reading)?"
+-                 r"(?: \((?:the )?systolic (?:blood )?pressure\))?"
+                  rf"|{_UPPER} (?:number|reading|value) (?:shown |displayed )?on (?:your|the|a) {_PRESSURE} monitor"
+                  rf"|{_PRESSURE}(?: monitor)?(?:['’]s)? {_UPPER} (?:number|reading|value))"),
+     "bag": (rf"(?:(?:the|your) )?(?:(?:amount|volume)(?: of (?:drainage|fluid))? in {_DRAIN_BAG}"
+@@ -214,8 +213,6 @@
+     **_BN_FREQUENCY, "daily": "প্রতিদিন", "each day": "প্রতিদিন", "every day": "প্রতিদিন",
+     "before bed": "শুতে যাওয়ার আগে", "before bedtime": "শুতে যাওয়ার আগে",
+     "before going to bed": "শুতে যাওয়ার আগে", "at noon": "দুপুরে", "at night": "রাতে",
+-    "on waking": "ঘুম থেকে ওঠার সময়", "upon waking": "ঘুম থেকে ওঠার সময়",
+-    "when you wake up": "ঘুম থেকে ওঠার সময়", "after waking up": "ঘুম থেকে ওঠার পর",
+ }
+ _CHECK_SCHEDULE = (rf"(?P<schedule>{'|'.join(_BN_CHECK_SCHEDULE)}|(?:once|twice|three times|four times) a day"
+                    r"|every [0-9]+(?:\.[0-9]+)? (?:hours?|minutes?))")
+@@ -319,19 +316,14 @@
+                   rf"(?P<service>(?:(?:{'|'.join(_BN_SPECIALTY)}) )?(?:clinic|team))(?P<staff_after> nurse)?")
+ _CALL_CLOCK_12 = r"(0?[1-9]|1[0-2])(:[0-5][0-9])? ?([ap])(?:m|\.m\.?)"
+ _CALL_CLOCK_24 = r"(?:[01][0-9]|2[0-3]):[0-5][0-9]"
+-_DAY_CLOCK = rf"(?:{_CALL_CLOCK_24}|{_CALL_CLOCK_12}|noon|midday)"
+-_COLLECTION_CLOCKS = re.compile(
+-    rf"(?P<start_prep>between|from) (?P<start_clock>{_DAY_CLOCK}) (?P<end_prep>and|to) (?P<end_clock>{_DAY_CLOCK})", re.I)
+ _BN_MERIDIEM = {
+     "a": ((4, "রাত"), (6, "ভোর"), (12, "সকাল")),
+     "p": ((3, "দুপুর"), (6, "বিকেল"), (8, "সন্ধ্যা"), (12, "রাত")),
+ }
+-_CLOCK_POINT = rf"(?:{_DAY_CLOCK}|[1-9](?::[0-5][0-9])?(?= (?:that|the same) morning))"
++_CLOCK_POINT = rf"(?:noon|midday|{_CALL_CLOCK_12}|{_CALL_CLOCK_24})"
+ _CALL_CLOCK = re.compile(rf"(?:(today|tomorrow) )?(by|before|at) (?:(today|tomorrow) at )?"
+-                         rf"({_CLOCK_POINT})(?: (today|tomorrow|(?:that|the same) (?:day|morning)))?", re.I)
+-_READING_ANCHOR = r"(?:of|after|from) (?:the|that) (?:reading|measurement)"
+-_RELATIVE_CALL = rf"within (?:the next )?([0-9]+(?:\.[0-9]+)?) (minutes?|hours?)(?: ({_READING_ANCHOR}))?"
+-_CALL_TIME = (rf"(?:{'|'.join(_BN_CALL_TIMING)}|{_RELATIVE_CALL}"
++                         rf"({_CLOCK_POINT})(?: (today|tomorrow))?", re.I)
++_CALL_TIME = (rf"(?:{'|'.join(_BN_CALL_TIMING)}|within (?:the next )?[0-9]+(?:\.[0-9]+)? (?:minutes?|hours?)"
+               rf"|{_CALL_CLOCK.pattern})")
+ _CALL = re.compile(rf"(?:(?P<first>{_CALL_TIME}),? )?{_CALL_VERB} (?:(?P<middle>{_CALL_TIME}) (?=the |your |Dr\.? |Nurse ))?"
+                    rf"(?:(?P<article>the|your) )?(?P<recipient>{'|'.join(_BN_RECIPIENT)}|{_TITLED_PERSON}|{_NAMED_SERVICE})"
+@@ -377,11 +369,7 @@
+     (rf"{_MEASUREMENT_CHECK} at {_CLOCK} {_CLOCK_TIMING}", "{timing} {clock}-এ {measured} {check}।"),
+     (rf"{_MEASUREMENT_CHECK} {_CLOCK_TIMING} at {_CLOCK}", "{timing} {clock}-এ {measured} {check}।"),
+     (rf"{_MEASUREMENT_CHECK} {_CLOCK_TIMING}", "{timing} {measured} {check}।"),
+-    (rf"At (?P<at_clock>{_DAY_CLOCK}),? {_MEASUREMENT_CHECK}", "{at_clock} {measured} {check}।"),
+-    (rf"{_MEASUREMENT_CHECK} at (?P<at_clock>{_DAY_CLOCK})", "{at_clock} {measured} {check}।"),
+     (rf"{_MEASUREMENT_CHECK} {_CHECK_SCHEDULE}", "{schedule} {measured} {check}।"),
+-    (rf"(?:Add up|Total) the (?:fluid|drainage) collected from {_DRAIN} {_COLLECTION_CLOCKS.pattern}",
+-     "{collection_range} ড্রেন থেকে বের হওয়া তরলের মোট পরিমাণ হিসাব করুন।"),
+     (_MEASUREMENT_CHECK, "{measured} {check}।"),
+     (rf"{_BP_CHECK}(?: (?:with|using) (?P<cuff>{_ARM_CUFF}))?(?P<bedtime> at bedtime)?",
+      "{bedtime}{cuff}রক্তচাপ মাপুন।"),
+@@ -403,46 +391,8 @@
+     return next((kind for kind, pattern in _MEASURE_SUBJECTS.items() if re.fullmatch(pattern, subject, re.I)), None)
+ 
+ 
+-def _clock_time(point, relation):
+-    """Return minutes after midnight and Bengali wording with the source digits."""
+-    if point in ("noon", "midday"):
+-        return 720, {"by": "দুপুরের মধ্যে", "before": "দুপুরের আগে", "at": "দুপুরে", "bare": "দুপুর"}[relation]
+-    meridiem = re.fullmatch(_CALL_CLOCK_12, point)
+-    if meridiem:
+-        hour, minutes, marker = meridiem.groups()
+-        clock_hour = int(hour) % 12
+-        if marker == "a" and clock_hour == 0:
+-            return None, None
+-        part = next(name for end, name in _BN_MERIDIEM[marker] if clock_hour < end)
+-        suffix = {"by": "টার মধ্যে", "before": "টার আগে", "at": "টায়", "bare": "টা"}[relation]
+-        count = (clock_hour + (12 if marker == "p" else 0)) * 60 + (int(minutes[1:]) if minutes else 0)
+-        return count, f"{part} {hour}{minutes or ''}{suffix}"
+-    hour, minute = point.split(":")
+-    suffix = {"by": "-এর মধ্যে", "before": "-এর আগে", "at": "-এ", "bare": ""}[relation]
+-    return int(hour) * 60 + int(minute), point + suffix
+-
+-
+-def _collection_clock_range(match):
+-    """Translate a single increasing same-day interval. Overnight dates need review."""
+-    if (match["start_prep"].lower(), match["end_prep"].lower()) not in (("between", "and"), ("from", "to")):
+-        return None
+-    start, start_text = _clock_time(match["start_clock"].lower(), "bare")
+-    end, end_text = _clock_time(match["end_clock"].lower(), "bare")
+-    if start is None or end is None or start >= end:
+-        return None
+-    return f"{start_text} থেকে {end_text} পর্যন্ত"
+-
+-
+ def _bengali_fields(match):
+     fields = match.groupdict()
+-    if "at_clock" in fields:
+-        _, fields["at_clock"] = _clock_time(fields["at_clock"].lower(), "at")
+-        if fields["at_clock"] is None:
+-            return None
+-    if "start_clock" in fields:
+-        fields["collection_range"] = _collection_clock_range(match)
+-        if fields["collection_range"] is None:
+-            return None
+     if "bp_check" in fields:
+         fields["cuff"] = "বাহুর ওপরের অংশে কাফ লাগিয়ে " if fields["cuff"] else ""
+         fields["bedtime"] = "শুতে যাওয়ার সময় " if fields["bedtime"] else ""
+@@ -514,69 +464,10 @@
+     return fields
+ 
+ 
+-def _previous_measurement_minute(match):
+-    fields = match.groupdict()
+-    point = fields.get("at_clock") or fields.get("end_clock")
+-    if point:
+-        return _clock_time(point.lower(), "bare")[0]
+-    if "measured" in fields and "timing" in fields:
+-        part = fields["timing"].lower().replace("tonight", "this night").split()[-1]
+-        if "clock" in fields:
+-            hour, minute = map(int, fields["clock"].split(":"))
+-            return (hour % 12 + (0 if part == "morning" else 12)) * 60 + minute
+-        # An afternoon or evening reading cannot take place that morning.
+-        if part in ("afternoon", "evening"):
+-            return 12 * 60
+-    return None
+-
+-
+-def _bengali_threshold(condition, previous_measure, is_call, latest_minute, previous_minute):
+-    if previous_measure == "drain_total":
+-        condition = re.sub(r"^(?:the total|this total|that total|it)(?= )", "the total drain output", condition)
+-        previous_measure = "drain"
+-    qualifier = ""
+-    qualified_kinds = None
+-    observed_minute = None
+-    daypart = re.fullmatch(rf"(?:an? |the |your )?({'|'.join(_BN_DAYPARTS)}) ((?:body )?temperature reading .+)", condition)
+-    quiet = re.search(r" after (?:you sit|sitting) quietly for ([0-9]+(?:\.[0-9]+)?) minutes?$", condition)
+-    if daypart:
+-        condition = daypart[2]
+-        qualifier = _BN_DAYPARTS[daypart[1]]["on"] + " মাপা "
+-        qualified_kinds = ("temperature",)
+-        if daypart[1] in ("afternoon", "evening"):
+-            observed_minute = 12 * 60
+-    elif quiet:
+-        if not Decimal(quiet[1]):
+-            return None
+-        condition = condition[:quiet.start()]
+-        qualifier = f"{quiet[1]} মিনিট চুপচাপ বসে থাকার পর "
+-        qualified_kinds = ("systolic",)
+-    elif condition.endswith(" at any time"):
+-        condition = condition.removesuffix(" at any time")
+-        qualifier = "যেকোনো সময় "
+-    else:
+-        check_time = re.search(rf" when you (?:check|measure) it at ({_DAY_CLOCK})$", condition)
+-        if check_time:
+-            condition = condition[:check_time.start()]
+-            observed_minute, clock_text = _clock_time(check_time[1], "at")
+-            if clock_text is None:
+-                return None
+-            qualifier = clock_text + " মাপা "
+-            qualified_kinds = ("temperature", "systolic")
+-
+-    clock_window = _COLLECTION_CLOCKS.search(condition)
+-    clock_interval = ""
+-    if clock_window:
+-        if clock_window.end() != len(condition):
+-            return None
+-        clock_interval = _collection_clock_range(clock_window)
+-        if not clock_interval:
+-            return None
+-        observed_minute = _clock_time(clock_window["end_clock"], "bare")[0]
+-        condition = condition[:clock_window.start()].rstrip()
++def _bengali_threshold(condition, previous_measure, is_call):
+     window = _COLLECTION_WINDOW.search(condition)
+     if window:
+-        if (clock_interval or not Decimal(window["count"]) or (window["sep"] == "-" and not window["period"])
++        if (not Decimal(window["count"]) or (window["sep"] == "-" and not window["period"])
+                 or (window["prep"] == "for" and window.end() == len(condition))):
+             return None
+         condition = condition[:window.start()] + condition[window.end():]
+@@ -631,16 +522,11 @@
+         if subject == "the reading" and kind is None:
+             # A temperature scale uniquely identifies the legacy standalone reading form.
+             kind = "temperature"
+-    if (qualified_kinds and kind not in qualified_kinds) or (not is_call and kind != "temperature"):
+-        return None
+-    if latest_minute is not None:
+-        if not qualifier and not clock_window and (kind == previous_measure or (kind == "systolic" and previous_measure == "blood_pressure")):
+-            observed_minute = previous_minute
+-        if observed_minute is not None and observed_minute > latest_minute:
+-            return None
++    if not is_call and kind != "temperature":
++        return None
+     if verb == "totals" and kind not in ("drain", "urine_output") and not total:
+         return None
+-    if (window or clock_interval) and not (total or kind in ("drain", "urine_output") or collected or verb in ("collects", "has collected")):
++    if window and not (total or kind in ("drain", "urine_output") or collected or verb in ("collects", "has collected")):
+         return None
+     if kind in _VOLUME_KINDS:
+         content = "(?:fluid|urine)" if kind.endswith("_urine") or kind == "urine_output" else "(?:fluid|drainage)"
+@@ -670,7 +556,7 @@
+         unit = " mL"
+     else:
+         return None
+-    interval = clock_interval + " " if clock_interval else ""
++    interval = ""
+     if window:
+         period = "ঘণ্টায়" if window["unit"].startswith("hour") else "মিনিটে"
+         span = window["span"] or ""
+@@ -685,7 +571,7 @@
+     measured = _BN_MEASURE[kind]
+     if total:
+         measured = measured.replace("পরিমাণ", "মোট পরিমাণ")
+-    return f"{qualifier}{measured} {interval}{value}{unit}{boundary} হলে"
++    return f"{measured} {interval}{value}{unit}{boundary} হলে"
+ 
+ 
+ def _bengali_call_clock(timing):
+@@ -693,31 +579,20 @@
+     days = [day for day in (first, middle, last) if day]
+     if len(days) > 1 or (middle and relation == "at"):
+         return None
+-    day = {"today": "আজ ", "tomorrow": "আগামীকাল "}.get(days[0], "সেদিন ") if days else ""
+-    if last and last.endswith("morning"):
+-        if point in ("noon", "midday") or meridiem == "p":
+-            return None
+-        clock = (hour + (minutes or "")) if meridiem else point
+-        if int(clock.split(":")[0]) not in _CLOCK_HOURS["morning"]:
+-            return None
+-        hours, _, minutes = clock.partition(":")
+-        minute = int(hours) * 60 + int(minutes or 0)
+-        wording = "সকাল " + clock + {"by": "টার মধ্যে", "before": "টার আগে", "at": "টায়"}[relation]
+-    else:
+-        minute, wording = _clock_time(point, relation)
+-        if wording is None:
+-            return None
+-    # Only an explicit source link establishes a deadline on the day of the reading.
+-    latest = None
+-    if last and last.startswith(("that ", "the same ")):
+-        latest = minute - 1 if relation == "before" else minute
+-    return day + wording, latest
+-
+-
+-def _bengali_conditional(line, previous_measure, previous_minute):
+-    drain_topic = re.match(rf"for ({_DRAIN}), (?={_CALL_VERB} )", line, re.I)
+-    if drain_topic:
+-        line = line[drain_topic.end():]
++    day = {"today": "আজ ", "tomorrow": "আগামীকাল "}[days[0]] if days else ""
++    if point in ("noon", "midday"):
++        return day + {"by": "দুপুরের মধ্যে", "before": "দুপুরের আগে", "at": "দুপুরে"}[relation]
++    if not meridiem:
++        return day + point + {"by": "-এর মধ্যে", "before": "-এর আগে", "at": "-এ"}[relation]
++    clock_hour = int(hour) % 12
++    if meridiem == "a" and clock_hour == 0:
++        return None
++    part = next(name for end, name in _BN_MERIDIEM[meridiem] if clock_hour < end)
++    suffix = {"by": "টার মধ্যে", "before": "টার আগে", "at": "টায়"}[relation]
++    return f"{day}{part} {hour}{minutes or ''}{suffix}"
++
++
++def _bengali_conditional(line, previous_measure):
+     start = re.match(r"(?:if|when|for) ", line, re.I)
+     if start:
+         parts = re.split(rf",\s*|\s+(?=(?:then )?(?:{_LEADING_TIMING} )?{_CALL_VERB} )",
+@@ -736,16 +611,9 @@
+             if len(parts) != 2:
+                 return None
+             action, condition = parts
+-    if drain_topic:
+-        # The topic supplies the subject only for an explicitly collected volume.
+-        collection = re.fullmatch(r"(.+?) (?:collects|is collected)( (?:in|over|during|between|from) .+)?", condition, re.I)
+-        if not collection:
+-            return None
+-        condition = f"{drain_topic[1]} collects {collection[1]}{collection[2] or ''}"
+     action = re.sub(rf"^(?:then )?(?:you should )?(?:please )?(?=(?:{_CALL_TIME},? )?{_CALL_VERB} )",
+                     "", action.strip(), flags=re.I)
+     action_key = action.lower()
+-    latest_minute = None
+     translated_action = _BN_ACTION.get(action_key)
+     if translated_action is not None and not re.search(r"(?:^|\s)if\s", line, re.I):
+         return None
+@@ -758,19 +626,18 @@
+             return None
+         timing = ""
+         if times and times[0].startswith("within "):
+-            count, unit, anchor = re.fullmatch(_RELATIVE_CALL, times[0]).groups()
++            count, unit = times[0].split()[-2:]
+             if not Decimal(count):
+                 return None
+             period = "ঘণ্টার" if unit.startswith("hour") else "মিনিটের"
+-            timing = ("মাপার সময় থেকে " if anchor else "") + f"{count} {period} মধ্যে "
++            timing = f"{count} {period} মধ্যে "
+         elif times and times[0] in _BN_CALL_TIMING:
+             timing = _BN_CALL_TIMING[times[0]] + " "
+         elif times:
+             clock = _bengali_call_clock(times[0])
+             if clock is None:
+                 return None
+-            clock_text, latest_minute = clock
+-            timing = clock_text + " "
++            timing = clock + " "
+         possessive = "আপনার " if (call["article"] or "").lower() == "your" else ""
+         if call["person"]:
+             if call["person"].lower() in _NON_NAMES:
+@@ -800,8 +667,7 @@
+     condition = condition.strip().lower()
+     trigger = _BN_CONDITION.get(condition)
+     if trigger is None:
+-        trigger = _bengali_threshold(condition, previous_measure, action_key not in _BN_ACTION,
+-                                    latest_minute, previous_minute)
++        trigger = _bengali_threshold(condition, previous_measure, action_key not in _BN_ACTION)
+         if trigger is None:
+             return None
+     elif action_key not in _BN_ACTION and action_key not in _SYMPTOM_CALLS:
+@@ -834,7 +700,7 @@
+     sentence_end = r"(?<!\bDr\.)(?<=\.)[ \t]+"
+     if language == "bn":
+         # A dotted meridiem can end a sentence or precede its condition, day, or action.
+-        continuation = r"(?-i:if|when|for|today|tomorrow|that|and|to|call|phone|telephone|ring|the|your|Dr|Nurse)\b"
++        continuation = r"(?-i:if|when|for|today|tomorrow|call|phone|telephone|ring|the|your|Dr|Nurse)\b"
+         sentence_end = rf"(?!(?<=[ap]\.m\.)[ \t]+{continuation})" + sentence_end
+     sentences = re.split(rf"{sentence_end}|\r\n?|\n", text.strip(), flags=re.I)
+     if language == "bn" and ";" in text:
+@@ -844,7 +710,6 @@
+     outputs, issues = [], []
+     scheduled_doses = {}
+     previous_measure = None
+-    previous_minute = None
+     for index, line in enumerate(original_lines, 1):
+         output = None
+         for pattern, template in _INSTRUCTIONS[language]:
+@@ -863,19 +728,14 @@
+                 break
+         else:
+             if language == "bn":
+-                output = _bengali_conditional(line, previous_measure, previous_minute)
++                output = _bengali_conditional(line, previous_measure)
+         previous_measure = None
+-        previous_minute = None
+         if output:
+             outputs.append(output)
+             if match is not None and "measured" in match.re.groupindex:
+                 previous_measure = _measure_kind(match["measured"])
+             elif match is not None and "bp_check" in match.re.groupindex:
+                 previous_measure = "blood_pressure"
+-            elif match is not None and "start_clock" in match.re.groupindex:
+-                previous_measure = "drain_total"
+-            if previous_measure:
+-                previous_minute = _previous_measurement_minute(match)
+         else:
+             issues.append(f"{index} নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।" if language == "bn"
+                           else f"Instruction {index} needs manual review. Its full content could not be safely rewritten.")

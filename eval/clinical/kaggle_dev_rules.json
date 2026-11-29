@@ -1,0 +1,307 @@
+{
+  "system": "rules",
+  "dataset": "eval/clinical/dev.jsonl",
+  "dataset_sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1",
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 12,
+    "checks": {
+      "valid_response": {
+        "numerator": 12,
+        "denominator": 12,
+        "value": 1
+      },
+      "expected_result_exact": {
+        "numerator": 7,
+        "denominator": 12,
+        "value": 0.5833333333333334
+      },
+      "expansion_exact": {
+        "numerator": 6,
+        "denominator": 8,
+        "value": 0.75
+      },
+      "produced_rewrite": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1
+      },
+      "numeric_tokens_exact": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1
+      },
+      "required_fact_strings_present": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/abbreviation": {
+      "case_count": 8,
+      "checks": {
+        "valid_response": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1
+        },
+        "expected_result_exact": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        },
+        "expansion_exact": {
+          "numerator": 6,
+          "denominator": 8,
+          "value": 0.75
+        }
+      }
+    },
+    "synthetic/rewrite/bn": {
+      "case_count": 2,
+      "checks": {
+        "valid_response": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "expected_result_exact": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0
+        },
+        "produced_rewrite": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "numeric_tokens_exact": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "required_fact_strings_present": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0
+        }
+      }
+    },
+    "synthetic/rewrite/en": {
+      "case_count": 2,
+      "checks": {
+        "valid_response": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "expected_result_exact": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "produced_rewrite": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "numeric_tokens_exact": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1
+        },
+        "required_fact_strings_present": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {
+    "bn": {
+      "numerator": 32,
+      "denominator": 7,
+      "value": 4.571428571428571
+    },
+    "en": {
+      "numerator": 32,
+      "denominator": 4,
+      "value": 8
+    }
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 4,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation.",
+    "Sentence length works on both scripts as a descriptive proxy and does not estimate reading grade."
+  ],
+  "cases": [
+    {
+      "id": "abbr-dev-frequency-calendar-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-dev-ophthalmology-sketch-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-dev-bedtime-review-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "",
+      "status": "needs_review",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false
+      }
+    },
+    {
+      "id": "abbr-dev-triage-as-needed-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-dev-physio-referral-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-dev-clotting-log-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-dev-transfer-discharge-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discharge",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "abbr-dev-feeding-status-1",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "nothing by mouth",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true
+      }
+    },
+    {
+      "id": "rewrite-dev-check-after-rest-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Rest for 4 days.\nCome back for a check-up in 8 days.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": true
+      }
+    },
+    {
+      "id": "rewrite-dev-check-after-rest-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "4 days ??????? ????\n8 days ??? ???? ?????? ?????",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-dev-demo-c-medication-en",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "Take DemoMedC 1 tablet by mouth once daily for 8 days.\nCome back right away if you have trouble breathing.",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "rewrite-dev-demo-c-medication-bn",
+      "task": "rewrite",
+      "source": "synthetic",
+      "draft": "???? ???: DemoMedC 1 tablet? ??: by mouth? ?????: once daily? ?????: 8 days?\n????? ???? ???? ??? ????? ????? ???? ?????",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": true,
+        "numeric_tokens_exact": true,
+        "required_fact_strings_present": false
+      }
+    }
+  ]
+}

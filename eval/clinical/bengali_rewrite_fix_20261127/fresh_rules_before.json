@@ -1,0 +1,213 @@
+{
+  "system": "archived_quick_rules_before_bengali_rewrite_changes",
+  "dataset": "eval/clinical/bengali_rewrite_fix_20261127/dev.jsonl",
+  "dataset_sha256": "18397938366a972dc2904060d28291c34f22e5e8491f5cd8407725a3f0130856",
+  "provenance": {
+    "notebook": "artifacts/medpulse_targeted_clinical_pilot.ipynb",
+    "notebook_sha256": "8224b76e9d05e95b0f058c78d58affa44b5668e2bb763557c4a9ab75114a4766",
+    "embedded_zip_sha256": "cb5edd58b34aeaa6eca1e9700cc862d0b78fea3b74a208b519a7acf3d5bd888c",
+    "member": "clinical.py",
+    "member_sha256": "56c72e073ad6cfe6fb48fd3074e126be10195b871f3c2da161a0f4b850e8bb6e",
+    "method": "Read the encoded ZIP literal from the local targeted Kaggle notebook. Imported only its clinical.py in a temporary directory and invoked rewrite_discharge on each source note. Notebook cells were not executed."
+  },
+  "counts": {
+    "expected_rewrites": 7,
+    "displayed_expected_rewrites": 0,
+    "expected_withholds": 2,
+    "correct_withholds": 2,
+    "any_displayed_drafts": 0
+  },
+  "summary": {
+    "case_count": 9,
+    "checks": {
+      "valid_response": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0
+      },
+      "expected_result_exact": {
+        "numerator": 2,
+        "denominator": 9,
+        "value": 0.2222222222222222
+      },
+      "produced_rewrite": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "numeric_tokens_exact": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "required_fact_strings_present": {
+        "numerator": 0,
+        "denominator": 7,
+        "value": 0.0
+      },
+      "abstained_on_unsupported_case": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      },
+      "no_draft_displayed": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0
+      }
+    }
+  },
+  "notes": [
+    "Coverage counts displayed drafts among the seven cases labelled for a rewrite. Correct withholding counts an empty needs_review result on the two labelled control cases.",
+    "The source notes and Bengali references are synthetic development material. These counts measure baseline availability and control handling; no model inference or clinical grading was performed."
+  ],
+  "results": [
+    {
+      "id": "bn-fix-dev-repeat-swab-window",
+      "expected_status": "draft",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "bn-fix-dev-red-clock-time",
+      "expected_status": "draft",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "Instruction 1 needs manual review. Its full content could not be safely rewritten.",
+        "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "bn-fix-dev-bandage-underlayer",
+      "expected_status": "draft",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "Instruction 1 needs manual review. Its full content could not be safely rewritten.",
+        "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "bn-fix-dev-blister-new-threshold",
+      "expected_status": "draft",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "bn-fix-dev-blood-soaked-action",
+      "expected_status": "draft",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "bn-fix-dev-dizzy-sameday",
+      "expected_status": "draft",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "Instruction 1 needs manual review. Its full content could not be safely rewritten.",
+        "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "bn-fix-dev-ankle-before-after",
+      "expected_status": "draft",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "Instruction 1 needs manual review. Its full content could not be safely rewritten.",
+        "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "produced_rewrite": false,
+        "numeric_tokens_exact": false,
+        "required_fact_strings_present": false
+      }
+    },
+    {
+      "id": "bn-fix-dev-missing-label-regimen",
+      "expected_status": "needs_review",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    },
+    {
+      "id": "bn-fix-dev-conflicting-return-slip",
+      "expected_status": "needs_review",
+      "status": "needs_review",
+      "draft": "",
+      "issues": [
+        "Instruction 1 needs manual review. Its full content could not be safely rewritten.",
+        "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+      ],
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "abstained_on_unsupported_case": true,
+        "no_draft_displayed": true
+      }
+    }
+  ]
+}

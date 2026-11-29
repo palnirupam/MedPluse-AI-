@@ -1,0 +1,445 @@
+{
+  "clinical_contract": "clinical-draft-v1",
+  "base_model_id": "Qwen/Qwen3-1.7B",
+  "base_model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "generation_settings": {
+    "enable_thinking": false,
+    "add_special_tokens": false,
+    "do_sample": false,
+    "max_input_tokens": 1536,
+    "max_new_tokens": 512
+  },
+  "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.21.3",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "sentence-transformers": "5.7.0"
+  },
+  "gpu": "Tesla T4",
+  "optimizer_steps": 48,
+  "losses": [
+    2.378474235534668,
+    1.3993607759475708,
+    3.843355894088745,
+    0.855659008026123,
+    2.3572187423706055,
+    0.8929047584533691,
+    0.9754238724708557,
+    2.5566859245300293,
+    1.0466868877410889,
+    1.4021786451339722,
+    0.7883532643318176,
+    1.2317359447479248,
+    0.27674657106399536,
+    0.4913578927516937,
+    0.14847423136234283,
+    0.7737518548965454,
+    1.0442107915878296,
+    0.8244994282722473,
+    0.3881509006023407,
+    0.854712724685669,
+    0.16304254531860352,
+    0.5639674663543701,
+    0.08345193415880203,
+    0.7144232392311096,
+    0.08295458555221558,
+    1.2271976470947266,
+    0.10013996064662933,
+    0.23870143294334412,
+    0.2757725417613983,
+    0.8160707354545593,
+    0.01889253407716751,
+    0.35263243317604065,
+    0.0708380714058876,
+    0.5420291423797607,
+    0.041706863790750504,
+    0.3464132249355316,
+    0.6938425302505493,
+    0.8524742722511292,
+    0.002444577170535922,
+    0.35853317379951477,
+    0.17478515207767487,
+    0.3081013858318329,
+    0.009787950664758682,
+    0.3914162516593933,
+    0.3677215576171875,
+    0.44393080472946167,
+    0.16301342844963074,
+    0.19438046216964722
+  ],
+  "seed": 17,
+  "training_kind": "clinical_development_pilot",
+  "training_status": "pilot_trained",
+  "examples_used": [
+    "medal-train-10501485-25",
+    "medal-train-11397282-28",
+    "medal-train-11917224-18",
+    "medal-train-12386560-0",
+    "medal-train-14406480-88",
+    "medal-train-16153301-7",
+    "medal-train-3149071-127",
+    "medal-train-4327226-141",
+    "medal-train-7020320-79",
+    "medal-train-7263145-98",
+    "medal-train-7649636-3",
+    "medal-train-8853416-103",
+    "target-train-alarm-copy",
+    "target-train-cast-numbness-bn",
+    "target-train-cast-numbness-en",
+    "target-train-clockface-stickers",
+    "target-train-dispensed-portion-folds",
+    "target-train-dose-diary-pair",
+    "target-train-drainage-onset-bn",
+    "target-train-drainage-onset-en",
+    "target-train-frequency-legend",
+    "target-train-results-window-bn",
+    "target-train-results-window-en",
+    "target-train-return-demo-tokens",
+    "target-train-round-timetable",
+    "target-train-sachet-sorter",
+    "target-train-school-handover",
+    "target-train-signed-counterfoils",
+    "target-train-supervisor-handover",
+    "target-train-telephone-by-noon-bn",
+    "target-train-telephone-by-noon-en",
+    "target-train-temperature-bound-bn",
+    "target-train-temperature-bound-en",
+    "target-train-treatment-log-tally",
+    "target-train-vision-new-loss-bn",
+    "target-train-vision-new-loss-en",
+    "target-train-wound-bleeding-bn",
+    "target-train-wound-bleeding-en"
+  ],
+  "training_labels_reviewed_or_published": false,
+  "reload_verified": true,
+  "data_sha256": {
+    "train": {
+      "data/clinical/targeted_pilot_20261127/train.jsonl": "019ecf5feb2806b3bf1842724005e1fd26d16a16b12bf05091417f732536b5bf",
+      "/tmp/medpulse-targeted-aqk4sfjt/public_training.jsonl": "e99822fcc707b85859eb8b7dd4472a91efe54c1e0889048d8134969045b33eed"
+    },
+    "dev": {
+      "data/clinical/targeted_pilot_20261127/dev.jsonl": "a4470f8ef7b7da89a7046ad337404b998b6053ee08b0064606e1c7658af8205b"
+    },
+    "test": {
+      "eval/clinical/indian_abbreviation_test.jsonl": "1a14fa848299f72526347b7912d05ccf9a866573e89d5832b23d463638c22756",
+      "eval/clinical/discharge_test.jsonl": "58cc37617bd642c698a0d3b6923f884533fcb1857264978a3eae0c04bb481282",
+      "eval/clinical/scope_test.jsonl": "4aed8c5ecf3224ea8c924d3cbd1d8e4fefa909014a3eeb7ba5c6a6ddc7cbdafe"
+    }
+  },
+  "created_at_utc": "2026-11-27T05:59:00.869713+00:00",
+  "skipped_token_budget_case_ids": [],
+  "optimizer_example_ids": [
+    "medal-train-3149071-127",
+    "target-train-drainage-onset-bn",
+    "target-train-return-demo-tokens",
+    "target-train-results-window-en",
+    "medal-train-7649636-3",
+    "target-train-wound-bleeding-bn",
+    "target-train-round-timetable",
+    "target-train-cast-numbness-en",
+    "medal-train-4327226-141",
+    "target-train-vision-new-loss-bn",
+    "target-train-dose-diary-pair",
+    "target-train-vision-new-loss-en",
+    "medal-train-8853416-103",
+    "target-train-temperature-bound-bn",
+    "target-train-school-handover",
+    "target-train-temperature-bound-en",
+    "medal-train-7263145-98",
+    "target-train-telephone-by-noon-bn",
+    "target-train-clockface-stickers",
+    "target-train-telephone-by-noon-en",
+    "medal-train-11917224-18",
+    "target-train-results-window-bn",
+    "target-train-dispensed-portion-folds",
+    "target-train-drainage-onset-en",
+    "medal-train-10501485-25",
+    "target-train-cast-numbness-bn",
+    "target-train-treatment-log-tally",
+    "target-train-wound-bleeding-en",
+    "medal-train-12386560-0",
+    "target-train-drainage-onset-bn",
+    "target-train-sachet-sorter",
+    "target-train-results-window-en",
+    "medal-train-11397282-28",
+    "target-train-wound-bleeding-bn",
+    "target-train-frequency-legend",
+    "target-train-cast-numbness-en",
+    "medal-train-7020320-79",
+    "target-train-vision-new-loss-bn",
+    "target-train-supervisor-handover",
+    "target-train-vision-new-loss-en",
+    "medal-train-16153301-7",
+    "target-train-temperature-bound-bn",
+    "target-train-signed-counterfoils",
+    "target-train-temperature-bound-en",
+    "medal-train-14406480-88",
+    "target-train-telephone-by-noon-bn",
+    "target-train-alarm-copy",
+    "target-train-telephone-by-noon-en"
+  ],
+  "pilot_schedule": "Round robin by source, task, and rewrite language",
+  "optimizer_example_groups": [
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ],
+    [
+      "medal",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "bn"
+    ],
+    [
+      "synthetic",
+      "abbreviation",
+      null
+    ],
+    [
+      "synthetic",
+      "rewrite",
+      "en"
+    ]
+  ],
+  "artifact_sha256": {
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "adapter_config.json": "d70b544e85a5cdf2b18986df546f97c32f4cfa4efe7c86246f1448fe8ea3cfbe",
+    "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+    "tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "README.md": "e578d7bfd4527e8c23c8d8c10756a011d069adf892f8ba71391967a6e07b9fe4",
+    "adapter_model.safetensors": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "reload_probe_ids": [
+    "medal-train-3149071-127",
+    "target-train-drainage-onset-bn"
+  ],
+  "reload_gpu_peak_torch_allocated_bytes": 2612749312,
+  "reload_gpu_peak_torch_reserved_bytes": 3120562176
+}

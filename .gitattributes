@@ -1,0 +1,3 @@
+# Dataset, source and model manifests record the original bytes, including line endings.
+* -text
+*.pdf binary

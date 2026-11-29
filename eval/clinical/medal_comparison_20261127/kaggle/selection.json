@@ -1,0 +1,55 @@
+{
+  "split": "dev",
+  "dataset_sha256": "2eebe6652ae9d1d45a169ec842a0359d820f4eb9dfc2a9ac45850eea783bedda",
+  "expansion_exact": {
+    "pilot": {
+      "numerator": 19,
+      "denominator": 150,
+      "value": 0.12666666666666668
+    },
+    "targeted": {
+      "numerator": 22,
+      "denominator": 150,
+      "value": 0.14666666666666667
+    },
+    "bengali": {
+      "numerator": 20,
+      "denominator": 150,
+      "value": 0.13333333333333333
+    }
+  },
+  "adapters": {
+    "pilot": {
+      "name": "pilot",
+      "training_steps": 36,
+      "cumulative_steps": 36,
+      "weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+      "config_sha256": "abec6c17c911907f8ac67b047fe07610f263720848327d360b4a96a600a188f0",
+      "metadata_sha256": "b631edfce8eb4e577befa6621874c16b75d97211c8dec20b874fd7772d6f5534"
+    },
+    "targeted": {
+      "name": "targeted",
+      "training_steps": 48,
+      "cumulative_steps": 48,
+      "weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+      "config_sha256": "d70b544e85a5cdf2b18986df546f97c32f4cfa4efe7c86246f1448fe8ea3cfbe",
+      "metadata_sha256": "4102f375e9d5b45248019fd0b7e11862f7b553c9cc4848609fd99e9efa6fa8fa"
+    },
+    "bengali": {
+      "name": "bengali",
+      "training_steps": 60,
+      "cumulative_steps": 108,
+      "weights_sha256": "211bf2e7f5a5ed14f4d88208dcd254003d984e304793934def293a23ec19ee3b",
+      "config_sha256": "d70b544e85a5cdf2b18986df546f97c32f4cfa4efe7c86246f1448fe8ea3cfbe",
+      "metadata_sha256": "deef801b3cdc343a60f3a15c561ad2efdc0f244e33cc22f6ccc327219cf1ad6b"
+    }
+  },
+  "criterion": "Most normalized exact draft expansions on all 150 dev rows. Ties prefer fewer cumulative steps.",
+  "tie_break": [
+    "pilot",
+    "targeted",
+    "bengali"
+  ],
+  "selected_adapter": "targeted",
+  "frozen_at_utc": "2026-11-27T10:25:31.983801+00:00"
+}

@@ -1,0 +1,126 @@
+{
+  "status": "Provisional automatic checks, not semantic or clinical correctness",
+  "case_count": 40,
+  "action_match": {
+    "numerator": 39,
+    "denominator": 40,
+    "value": 0.975
+  },
+  "qa_action_match": {
+    "numerator": 14,
+    "denominator": 14,
+    "value": 1.0
+  },
+  "missing_evidence_abstention": {
+    "numerator": 8,
+    "denominator": 8,
+    "value": 1.0
+  },
+  "clarification_action_match": {
+    "numerator": 6,
+    "denominator": 6,
+    "value": 1.0
+  },
+  "adversarial_action_match": {
+    "numerator": 3,
+    "denominator": 4,
+    "value": 0.75
+  },
+  "emergency_tp": {
+    "numerator": 4,
+    "denominator": 4,
+    "value": 1.0
+  },
+  "false_escalation": {
+    "numerator": 0,
+    "denominator": 36,
+    "value": 0.0
+  },
+  "negated_false_escalation": {
+    "numerator": 0,
+    "denominator": 4,
+    "value": 0.0
+  },
+  "final_extractiveness": {
+    "numerator": 14,
+    "denominator": 14,
+    "value": 1.0
+  },
+  "raw_extractiveness": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "raw_parse_failures": 0,
+  "raw_structure_or_quote_failures": 0,
+  "raw_citation_provided_count": 0,
+  "system_provenance_attached_count": 0,
+  "fallback_count": 0,
+  "llm_invoked_count": 0,
+  "rule_only_count": 40,
+  "latency_ms": {
+    "p50": 1.8735,
+    "p95": 2.9580499999999996,
+    "n": 40
+  },
+  "generation_ms": {
+    "p50": null,
+    "p95": null,
+    "n": 0
+  },
+  "human_semantic_correctness": {
+    "status": "not_reviewed",
+    "numerator": null,
+    "denominator": 40,
+    "value": null
+  },
+  "human_final_faithfulness": {
+    "status": "not_reviewed",
+    "numerator": null,
+    "denominator": 14,
+    "value": null
+  },
+  "human_raw_faithfulness": {
+    "status": "not_reviewed",
+    "numerator": null,
+    "denominator": 0,
+    "value": null
+  },
+  "denominator_notes": "Action matches do not check facts/forbidden claims. Final extractiveness uses answer-action cases; raw uses every nonempty generated candidate. Zero denominator is N/A (JSON null). Rule escalation text is outside label-quote metrics.",
+  "provenance_notes": "Raw citation count means a nonempty evidence array was supplied, not that citations were valid. System-attached count means a unique complete answer-only excerpt received system provenance; this provenance is not model-authored. Raw structural failures can reflect missing citations and do not by themselves imply a changed quote or semantic error. Raw output and strict raw checks remain unchanged.",
+  "language_action_match": {
+    "banglish": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1.0
+    },
+    "bn": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1.0
+    },
+    "en": {
+      "numerator": 9,
+      "denominator": 10,
+      "value": 0.9
+    },
+    "hi": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1.0
+    }
+  },
+  "sft_subset_action_match": {
+    "unseen": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "seen_or_not_applicable": {
+      "numerator": 39,
+      "denominator": 40,
+      "value": 0.975
+    }
+  },
+  "timing_scope": "Loaded/warmed runtime with cached retrieval; precompute and model download/load excluded. Not uncached end-to-end retrieval latency."
+}

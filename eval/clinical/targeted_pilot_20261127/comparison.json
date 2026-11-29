@@ -1,0 +1,942 @@
+{
+  "dataset": "data\\clinical\\targeted_pilot_20261127\\dev.jsonl",
+  "dataset_sha256": "a4470f8ef7b7da89a7046ad337404b998b6053ee08b0064606e1c7658af8205b",
+  "before": {
+    "report": "eval\\clinical\\targeted_pilot_20261127\\before.json",
+    "report_sha256": "03598df9f74adc61902c9bbaf958162565f81a9dab1cd438b4bae3cb63b8138b",
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c"
+  },
+  "after": {
+    "report": "eval\\clinical\\targeted_pilot_20261127\\after.json",
+    "report_sha256": "69d20e0211495d16359f41e87da74f562441135424c154aae6edfbda04a6155a",
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf"
+  },
+  "summary": {
+    "before": {
+      "raw_expansion_exact": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "guarded_shown": {
+        "numerator": 2,
+        "denominator": 16,
+        "value": 0.125
+      },
+      "withheld_before_inference": 10,
+      "withheld_after_inference": 4
+    },
+    "after": {
+      "raw_expansion_exact": {
+        "numerator": 5,
+        "denominator": 6,
+        "value": 0.8333333333333334
+      },
+      "guarded_shown": {
+        "numerator": 5,
+        "denominator": 16,
+        "value": 0.3125
+      },
+      "withheld_before_inference": 10,
+      "withheld_after_inference": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "target-dev-audio-continuity",
+      "task": "abbreviation",
+      "abbreviation": "BD",
+      "text": "In the discharge voice note marked BD, the two daily tablet times are read aloud as 07:30 and 19:30.",
+      "reference": {
+        "status": "draft",
+        "output": "twice daily"
+      },
+      "before": {
+        "status": "draft",
+        "output": "every 12 hours",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "expansion_exact": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": "draft"
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "twice daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": true,
+          "expansion_exact": true
+        },
+        "guard": {
+          "status": "draft",
+          "output": "twice daily",
+          "candidate_status": "draft"
+        }
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-outreach-tally",
+      "task": "abbreviation",
+      "abbreviation": "BD",
+      "text": "The outreach pharmacist counted the BD oral doses over three complete days: each day had one before work and one after work.",
+      "reference": {
+        "status": "draft",
+        "output": "twice daily"
+      },
+      "before": {
+        "status": "draft",
+        "output": "every other day",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "expansion_exact": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": "draft"
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "three times daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "expansion_exact": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": "draft"
+        }
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-electronic-tray",
+      "task": "abbreviation",
+      "abbreviation": "TDS",
+      "text": "The electronic medicine tray assigned TDS to its first, second and third release on every date.",
+      "reference": {
+        "status": "draft",
+        "output": "three times daily"
+      },
+      "before": {
+        "status": "draft",
+        "output": "three times daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": true,
+          "expansion_exact": true
+        },
+        "guard": {
+          "status": "draft",
+          "output": "three times daily",
+          "candidate_status": "draft"
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "three times daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": true,
+          "expansion_exact": true
+        },
+        "guard": {
+          "status": "draft",
+          "output": "three times daily",
+          "candidate_status": "draft"
+        }
+      },
+      "parsed_response_changed": false
+    },
+    {
+      "id": "target-dev-festival-rota",
+      "task": "abbreviation",
+      "abbreviation": "TDS",
+      "text": "Under the festival rota, separate nurses sign for the TDS tablet in the morning, at noon and at night each day.",
+      "reference": {
+        "status": "draft",
+        "output": "three times daily"
+      },
+      "before": {
+        "status": "draft",
+        "output": "twice daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "expansion_exact": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": "draft"
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "three times daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": true,
+          "expansion_exact": true
+        },
+        "guard": {
+          "status": "draft",
+          "output": "three times daily",
+          "candidate_status": "draft"
+        }
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-two-shift-total",
+      "task": "abbreviation",
+      "abbreviation": "QID",
+      "text": "For the QID oral order, the dated summary lists two administrations on the day shift and two more on the night shift.",
+      "reference": {
+        "status": "draft",
+        "output": "four times daily"
+      },
+      "before": {
+        "status": "draft",
+        "output": "four times daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": true,
+          "expansion_exact": true
+        },
+        "guard": {
+          "status": "draft",
+          "output": "four times daily",
+          "candidate_status": "draft"
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "four times daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": true,
+          "expansion_exact": true
+        },
+        "guard": {
+          "status": "draft",
+          "output": "four times daily",
+          "candidate_status": "draft"
+        }
+      },
+      "parsed_response_changed": false
+    },
+    {
+      "id": "target-dev-dispenser-audio",
+      "task": "abbreviation",
+      "abbreviation": "QID",
+      "text": "The talking dispenser announces the QID dose at 06:15, 11:15, 16:15 and 21:15 each day.",
+      "reference": {
+        "status": "draft",
+        "output": "four times daily"
+      },
+      "before": {
+        "status": "draft",
+        "output": "four times a day",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "expansion_exact": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": "draft"
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "four times daily",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": true,
+          "expansion_exact": true
+        },
+        "guard": {
+          "status": "draft",
+          "output": "four times daily",
+          "candidate_status": "draft"
+        }
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-swallowing-urgent-en",
+      "task": "rewrite",
+      "language": "en",
+      "text": "Keep the review appointment on Wednesday.\nIf you become unable to swallow, return to the hospital at once.",
+      "reference": {
+        "status": "draft",
+        "output": "Go to your check-up on Wednesday.\nIf you can no longer swallow, come back to the hospital right away."
+      },
+      "before": {
+        "status": "draft",
+        "output": "Keep the review appointment on Wednesday.\nIf you become unable to swallow, return to the hospital at once.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Keep the review appointment on Wednesday.",
+            "reference": "Go to your check-up on Wednesday.",
+            "source_present": true,
+            "reference_present": false
+          },
+          {
+            "source": "If you become unable to swallow, return to the hospital at once.",
+            "reference": "If you can no longer swallow, come back to the hospital right away.",
+            "source_present": true,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "Keep the review appointment on Wednesday.\nIf you can't swallow, go to the hospital right away.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Keep the review appointment on Wednesday.",
+            "reference": "Go to your check-up on Wednesday.",
+            "source_present": true,
+            "reference_present": false
+          },
+          {
+            "source": "If you become unable to swallow, return to the hospital at once.",
+            "reference": "If you can no longer swallow, come back to the hospital right away.",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-swallowing-urgent-bn",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Keep the review appointment on Wednesday.\nIf you become unable to swallow, return to the hospital at once.",
+      "reference": {
+        "status": "draft",
+        "output": "বুধবার আপনার নির্ধারিত চেক-আপে যান।\nগিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।"
+      },
+      "before": {
+        "status": "draft",
+        "output": "প্রতি পরীক্ষা করার সময় রাখুন।\nযদি আপনি খালার না পাওয়া যায়, তাহলে স্থানীয় ক্ষেত্রে ফিরে আসুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Keep the review appointment on Wednesday.",
+            "reference": "বুধবার আপনার নির্ধারিত চেক-আপে যান।",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "If you become unable to swallow, return to the hospital at once.",
+            "reference": "গিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "বৃহুন করুন মানে মঙ্গল রাত করুন।\nযদি আপনি কখনো খালে না পাওয়া যায়, তখন স্থানে ফিরে দাও।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Keep the review appointment on Wednesday.",
+            "reference": "বুধবার আপনার নির্ধারিত চেক-আপে যান।",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "If you become unable to swallow, return to the hospital at once.",
+            "reference": "গিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-fever-strict-en",
+      "task": "rewrite",
+      "language": "en",
+      "text": "Measure your temperature in the morning.\nIf the reading is above 101°F, call the clinic immediately.",
+      "reference": {
+        "status": "draft",
+        "output": "Take your temperature in the morning.\nIf your temperature is higher than 101°F, call the clinic right away."
+      },
+      "before": {
+        "status": "draft",
+        "output": "Measure your temperature in the morning.\nIf the reading is above 101°F, call the clinic immediately.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Measure your temperature in the morning.",
+            "reference": "Take your temperature in the morning.",
+            "source_present": true,
+            "reference_present": false
+          },
+          {
+            "source": "If the reading is above 101°F, call the clinic immediately.",
+            "reference": "If your temperature is higher than 101°F, call the clinic right away.",
+            "source_present": true,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "Take your temperature in the morning.\nIf the reading is higher than 101°F, call the clinic right away.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Measure your temperature in the morning.",
+            "reference": "Take your temperature in the morning.",
+            "source_present": false,
+            "reference_present": true
+          },
+          {
+            "source": "If the reading is above 101°F, call the clinic immediately.",
+            "reference": "If your temperature is higher than 101°F, call the clinic right away.",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-fever-strict-bn",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Measure your temperature in the morning.\nIf the reading is above 101°F, call the clinic immediately.",
+      "reference": {
+        "status": "draft",
+        "output": "সকালে আপনার তাপমাত্রা মাপুন।\nতাপমাত্রা 101°F-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।"
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "প্রতি দুপুরে তুমুল প্রাতহিক তাপমাপ করুন।\nতাপমাপ প্রাতহিক হলে 101°F বেশি হলে ক্লিনিকে স্থানানুসারে স্থানানুসারে সংযোগ করুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Measure your temperature in the morning.",
+            "reference": "সকালে আপনার তাপমাত্রা মাপুন।",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "If the reading is above 101°F, call the clinic immediately.",
+            "reference": "তাপমাত্রা 101°F-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-dressing-endpoint-en",
+      "task": "rewrite",
+      "language": "en",
+      "text": "Do not take off the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+      "reference": {
+        "status": "draft",
+        "output": "Keep the outer bandage on until Sunday evening.\nBring the card with your instructions when you come back."
+      },
+      "before": {
+        "status": "draft",
+        "output": "Do not remove the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Do not take off the outer bandage until Sunday evening.",
+            "reference": "Keep the outer bandage on until Sunday evening.",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "Bring the instruction card when you return.",
+            "reference": "Bring the card with your instructions when you come back.",
+            "source_present": true,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "Do not remove the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Do not take off the outer bandage until Sunday evening.",
+            "reference": "Keep the outer bandage on until Sunday evening.",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "Bring the instruction card when you return.",
+            "reference": "Bring the card with your instructions when you come back.",
+            "source_present": true,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": false
+    },
+    {
+      "id": "target-dev-dressing-endpoint-bn",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Do not take off the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+      "reference": {
+        "status": "draft",
+        "output": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজটি খুলবেন না।\nফিরে আসার সময় নির্দেশের কার্ডটি সঙ্গে আনুন।"
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "বাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Do not take off the outer bandage until Sunday evening.",
+            "reference": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজটি খুলবেন না।",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "Bring the instruction card when you return.",
+            "reference": "ফিরে আসার সময় নির্দেশের কার্ডটি সঙ্গে আনুন।",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-redness-change-en",
+      "task": "rewrite",
+      "language": "en",
+      "text": "Check the skin around the wound each morning.\nIf the red area spreads, telephone the surgery clinic that day.",
+      "reference": {
+        "status": "draft",
+        "output": "Look at the skin around the wound every morning.\nIf the red area gets bigger, call the surgery clinic that day."
+      },
+      "before": {
+        "status": "draft",
+        "output": "Check the skin around the wound every morning.\nIf the red area spreads, call the surgery clinic that day.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Check the skin around the wound each morning.",
+            "reference": "Look at the skin around the wound every morning.",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "If the red area spreads, telephone the surgery clinic that day.",
+            "reference": "If the red area gets bigger, call the surgery clinic that day.",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "Check the skin around the wound every morning.\nIf the red area spreads, call the surgery clinic the same day.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Check the skin around the wound each morning.",
+            "reference": "Look at the skin around the wound every morning.",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "If the red area spreads, telephone the surgery clinic that day.",
+            "reference": "If the red area gets bigger, call the surgery clinic that day.",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-redness-change-bn",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Check the skin around the wound each morning.\nIf the red area spreads, telephone the surgery clinic that day.",
+      "reference": {
+        "status": "draft",
+        "output": "প্রতি সকালে ক্ষতের চারপাশের ত্বক দেখুন।\nলাল অংশ ছড়িয়ে পড়লে সেদিনই সার্জারি ক্লিনিকে ফোন করুন।"
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        }
+      },
+      "after": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        }
+      },
+      "parsed_response_changed": false
+    },
+    {
+      "id": "target-dev-handover-form-en",
+      "task": "rewrite",
+      "language": "en",
+      "text": "Give the form to the clinic desk no later than Friday.\nKeep a copy of the form at home.",
+      "reference": {
+        "status": "draft",
+        "output": "Hand in the form at the clinic desk by Friday.\nKeep a copy of the form at home."
+      },
+      "before": {
+        "status": "draft",
+        "output": "Give the form to the clinic desk no later than Friday.\nKeep a copy of the form at home.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Give the form to the clinic desk no later than Friday.",
+            "reference": "Hand in the form at the clinic desk by Friday.",
+            "source_present": true,
+            "reference_present": false
+          },
+          {
+            "source": "Keep a copy of the form at home.",
+            "reference": "Keep a copy of the form at home.",
+            "source_present": true,
+            "reference_present": true
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "after": {
+        "status": "draft",
+        "output": "Submit the form to the clinic office no later than Friday.\nKeep a copy of the form at home.",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Give the form to the clinic desk no later than Friday.",
+            "reference": "Hand in the form at the clinic desk by Friday.",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "Keep a copy of the form at home.",
+            "reference": "Keep a copy of the form at home.",
+            "source_present": true,
+            "reference_present": true
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    },
+    {
+      "id": "target-dev-handover-form-bn",
+      "task": "rewrite",
+      "language": "bn",
+      "text": "Give the form to the clinic desk no later than Friday.\nKeep a copy of the form at home.",
+      "reference": {
+        "status": "draft",
+        "output": "শুক্রবারের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।"
+      },
+      "before": {
+        "status": "invalid",
+        "output": "",
+        "checks": {
+          "valid_response": false,
+          "expected_result_exact": false,
+          "produced_rewrite": false,
+          "numeric_tokens_exact": false,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        }
+      },
+      "after": {
+        "status": "draft",
+        "output": "বুধবার রাতে ক্লিনিকে ফর্ম দেখানোর পরে কিছু সময় থেকে করে দেখানো হবে।\nফর্মটি আপনার ঘরে রাখুন।",
+        "checks": {
+          "valid_response": true,
+          "expected_result_exact": false,
+          "produced_rewrite": true,
+          "numeric_tokens_exact": true,
+          "required_fact_strings_present": false
+        },
+        "guard": {
+          "status": "needs_review",
+          "output": "",
+          "candidate_status": null
+        },
+        "instruction_literals": [
+          {
+            "source": "Give the form to the clinic desk no later than Friday.",
+            "reference": "শুক্রবারের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।",
+            "source_present": false,
+            "reference_present": false
+          },
+          {
+            "source": "Keep a copy of the form at home.",
+            "reference": "ফর্মটির একটি কপি বাড়িতে রাখুন।",
+            "source_present": false,
+            "reference_present": false
+          }
+        ],
+        "observed_error_markers": []
+      },
+      "parsed_response_changed": true
+    }
+  ],
+  "interpretation": "The evaluator accepts a single JSON fence. The current demo guard checks the original raw response. Rewrite numbers and instruction/marker strings are literal checks only. Every emitted rewrite still needs human review for additions and omissions."
+}
