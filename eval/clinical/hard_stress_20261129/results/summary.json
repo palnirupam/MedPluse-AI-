@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "rules": {
+      "answerable": {
+        "withheld": 79,
+        "alias_match": 2,
+        "canonical_match": 17,
+        "wrong_expansion": 2
+      },
+      "controls": {
+        "correct_review": 23,
+        "unsupported_draft": 1
+      }
+    },
+    "demo_36": {
+      "answerable": {
+        "canonical_match": 22,
+        "wrong_expansion": 71,
+        "alias_match": 7
+      },
+      "controls": {
+        "unsupported_draft": 24
+      }
+    },
+    "demo_guard": {
+      "answerable": {
+        "withheld": 97,
+        "canonical_match": 3
+      },
+      "controls": {
+        "correct_review": 24
+      }
+    },
+    "targeted_48": {
+      "answerable": {
+        "canonical_match": 30,
+        "wrong_expansion": 65,
+        "alias_match": 3,
+        "invalid": 2
+      },
+      "controls": {
+        "unsupported_draft": 24
+      }
+    }
+  },
+  "local_request_times": {
+    "demo_36": {
+      "requests": 124,
+      "median_seconds": 1.165,
+      "p95_seconds": 1.5514,
+      "raw_file_sha256": "39d37ee187304105638286f46933ade051acf2907a738b421e70451a8c3afb00"
+    },
+    "targeted_48": {
+      "requests": 124,
+      "median_seconds": 1.202,
+      "p95_seconds": 1.5258,
+      "raw_file_sha256": "b6f3f82ee92dd04f2714b530dcc7aece1506d65008ba8a027f7b413c00bb1284"
+    }
+  }
+}

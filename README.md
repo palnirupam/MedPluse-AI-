@@ -36,6 +36,8 @@ On 29 November the revised app displayed 5/8 complete Bengali drafts on a separa
 
 ## Clinical data and evaluation
 
+On a frozen, AI-authored stress test of 100 fictional notes, the browser's 36-step adapter matched 22 canonical expansions (29 including prespecified aliases). The 48-step adapter matched 30 (33 including aliases). Both raw models supplied an expansion on all 24 deliberately underdetermined controls. Replaying the 36-step responses through the browser guard displayed three correct expansions on the 100 answerable notes and withheld all 24 controls. The candidate-authored Indian benchmark is still pending. [Blind question sheet](eval/clinical/hard_stress_20261129/blind_questions.csv) · [Method and per-case results](eval/clinical/hard_stress_20261129/README.md)
+
 The 48-step Qwen3-1.7B adapter scored 22/150 (14.7%) on the first 150 official MeDAL test records. Untuned Qwen2.5-7B-Instruct scored 20/150 (13.3%), untuned Qwen3-1.7B scored 0/150 and the clinical rules scored 0/150. A separate 150-case validation run selected the adapter. The separate Indian-practice and Bengali discharge tasks still need human review. [MeDAL scores and reproducible Kaggle run](eval/clinical/medal_comparison_20261127/README.md)
 
 - `data/clinical/train.jsonl` and `eval/clinical/` contain synthetic AI-assisted draft cases. Review the context, label and wording before treating them as candidate work. Keep the held-out test and scope challenges out of training and tuning.

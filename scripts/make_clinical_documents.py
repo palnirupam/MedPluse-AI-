@@ -66,6 +66,24 @@ def main():
     for key, label in labels:
         metric = test[key]["checks"]["expansion_exact"]
         scores.append([label, ratio(metric), f"{metric['value']:.1%}", test[key]["status_counts"].get("draft", 0)])
+    stress = read("hard_stress_20261129/results/summary.json")
+    stress_counts = stress["counts"]
+    stress_times = stress["local_request_times"]
+    raw_control_guesses = sum(stress_counts[key]["controls"].get("unsupported_draft", 0)
+                              for key in ("demo_36", "targeted_48"))
+    stress_rows = [["System", "Canonical", "With aliases", "Wrong drafts", "Controls sent to review"]]
+    accepted, reviews = {}, {}
+    for key, label in [("rules", "Rules"), ("demo_36", "36-step raw"), ("demo_guard", "36-step browser checks"),
+                       ("targeted_48", "48-step raw")]:
+        answerable, controls = stress_counts[key]["answerable"], stress_counts[key]["controls"]
+        n, m = sum(answerable.values()), sum(controls.values())
+        if (n, m) != (100, 24):
+            raise ValueError(f"Incomplete abbreviation stress test for {key}")
+        canonical = answerable.get("canonical_match", 0)
+        accepted[key] = f"{canonical + answerable.get('alias_match', 0)}/{n}"
+        reviews[key] = f"{controls.get('correct_review', 0)}/{m}"
+        stress_rows.append([label, f"{canonical}/{n}", accepted[key], f"{answerable.get('wrong_expansion', 0)}/{n}",
+                            reviews[key]])
     calls = [["Panel and app revision", "Correct / eligible", "Controls withheld"],
              ["28 Nov · familiar first panel, replay", "8/8", "4/4"]]
     for label, result in [
@@ -88,25 +106,26 @@ def main():
                  "match ignores letter case and repeated spaces. A review request, invalid response or different "
                  "expansion earns zero. The table counts raw responses before the app checks them."),
                matrix(scores, [68, 34, 24, 39])]
-    report += section("How the checkpoint was chosen",
-                      f"On a separate 150-record validation prefix, the 36-step browser adapter matched "
-                      f"{ratio(dev['pilot'])}, the 48-step targeted adapter {ratio(dev['targeted'])}, and the "
-                      f"108-step Bengali continuation {ratio(dev['bengali'])}. The highest-scoring checkpoint "
-                      "was frozen before this test comparison. The 48-step adapter and 7B baseline differed "
-                      "by two correct answers on this prefix. The official test split has one million records.")
-    report += section("A frequency error that exact match caught",
-                      "In a fictional note describing one dose before work and one after work, the 48-step "
-                      "adapter expanded BD as three times daily. Following that wording would add a third dose. "
-                      "Exact match can also penalize equivalent wording. On a different development note, "
-                      "the 36-step adapter's four times a day missed the reference four times daily.")
-    report += section("Indian-practice abbreviations",
-                      f"Rules matched {ratio(indian)} on an earlier set that informed development. A separate "
-                      "AI-authored pack contains 100 Indian-practice cases and 24 challenges. The candidate's "
-                      "own cases, context clues and frozen labels are pending. Independent Indian-practice "
-                      "accuracy remains unmeasured.")
-    report += [p("Saved scores and overlap checks are in eval/clinical/medal_comparison_20261127/. "
-                 "The frequency examples are in eval/clinical/targeted_pilot_20261127/. The answer-free "
-                 "Indian worksheet is in eval/clinical/indian_holdout_draft_20261127/.", "SmallMed")]
+    report += [p(f"Validation exact matches were {ratio(dev['pilot'])} for the 36-step browser adapter, "
+                 f"{ratio(dev['targeted'])} for the 48-step adapter and {ratio(dev['bengali'])} for the "
+                 "108-step Bengali continuation. The highest scorer was frozen before testing. The two-answer "
+                 "lead over the 7B model applies to this prefix of a million-record test split.", "SmallMed"),
+               p("AI-authored abbreviation stress test", "SectionMed"),
+               p("A separate panel used fictional Indian chart notes with competing meanings, including ambiguous "
+                 "controls. Each model received the abbreviation and its note. The browser checks replayed the "
+                 "36-step responses through the app's rules. The scoring key and aliases were frozen before inference."),
+               matrix(stress_rows, [45, 24, 28, 27, 41]),
+               p("The first three counts use all 100 answerable cases. A valid draft outside the accepted set is "
+                 "wrong. Withheld and invalid responses earn zero matches. Controls require an explicit review request. "
+                 "In Q058 and Q117, a counterfoil number links C/S to a laboratory slip or a birth record. "
+                 "The 36-step model answered cesarean section on both, overlooking the laboratory link in Q058.", "SmallMed"),
+               p(f"Median request times after loading were {stress_times['demo_36']['median_seconds']:.2f} s "
+                 f"for the 36-step model and {stress_times['targeted_48']['median_seconds']:.2f} s for the "
+                 "48-step model on the local RTX 3050. Each received the 124 notes one at a time.", "SmallMed"),
+               p(f"Rules matched {ratio(indian)} on an earlier Indian set that informed development. A separate "
+                 "AI-drafted worksheet awaits candidate review. The candidate's own 100 items, labeling notes and "
+                 "final Indian-practice score are pending. Per-case stress results and grading keys are in "
+                 "eval/clinical/hard_stress_20261129/.", "SmallMed")]
 
     report += [PageBreak(), p("Discharge instructions", "TitleMed"),
                p("Published reference passages", "SectionMed"),
@@ -197,7 +216,11 @@ def main():
         ("Abbreviation results",
          f"The 48-step adapter matched {ratio(targeted_em)} ({targeted_em['value']:.1%}) on the first 150 "
          "official MeDAL test records. Untuned Qwen2.5-7B-Instruct matched 20/150, untuned Qwen3-1.7B "
-         "and rules each matched 0/150. Candidate-authored Indian-practice accuracy is pending."),
+         "and rules each matched 0/150. On a separate AI-authored stress test, the 36-step and 48-step "
+         f"raw models matched {accepted['demo_36']} and {accepted['targeted_48']} including predefined aliases. "
+         f"Across the two raw runs, {raw_control_guesses}/48 responses to ambiguous controls were unsupported guesses. "
+         f"The 36-step browser checks showed {accepted['demo_guard']} correct answers and requested review "
+         f"on {reviews['demo_guard']} ambiguous controls. Candidate-authored Indian-practice accuracy is pending."),
         ("Discharge results and risks",
          "A raw Bengali model draft replaced a one-week clinic follow-up with a one-day interval. "
          "The 36-step demo withheld all six MTSamples requests. Added-fact, omission and factual-consistency rates "
@@ -211,8 +234,8 @@ def main():
          f"The 48-step adapter used {gpu_peak:.2f} GiB peak Torch-reserved memory and generated "
          f"{gpu['generation_tokens_per_second']:.2f} tokens/s on a 6 GB RTX 3050. The 36-step adapter generated "
          f"{cpu['output_tokens_per_second']:.3f} tokens/s on an i5-13420H in a single two-thread NF4 CPU probe. "
-         "Local bundles are artifacts/medpulse_clinical_pilot.zip and artifacts/medpulse_targeted_pilot.zip. "
-         "See README.md for the offline demo and model versions."),
+         "The project ZIP includes both adapters under models/. README.md gives the base-model setup "
+         "and offline demo command."),
     ):
         card += [p(title, "SectionMed"), p(content)]
 

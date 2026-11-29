@@ -1,0 +1,795 @@
+{
+  "identity": {
+    "manifest_sha256": "296f64d75a407bd6b54c9415e18b4b4b448d48fc33b7e87f40ecefbc01fdb421",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "adapter_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+    "optimizer_steps": 48,
+    "settings": {
+      "enable_thinking": false,
+      "add_special_tokens": false,
+      "do_sample": false,
+      "max_input_tokens": 1536,
+      "max_new_tokens": 512
+    },
+    "batch_size": 1,
+    "runner_sha256": "34f4d280e451c67d577a9f2bed80cc2820a0829f2a5e08b6436b78085eb25396",
+    "source_sha256": {
+      "clinical.py": "481e575b551c8e4d8274fd5c339a1949102693d26bcc3999562621c1a01af745",
+      "clinical_ml.py": "b8a5bd2d27a6480fcd3b777af568cceb9bf08a7ec5a71edafa445fdf5cdf110a",
+      "ml_runtime.py": "40bda74ba8c77280570c811b48dd51568e5eb2bd98989cea194d975a2040eb97",
+      "scripts/evaluate_targeted_clinical.py": "b194506458c57fc813cc4cd2b8e34398948d81dac70ac275adb62cde65b6c16d"
+    }
+  },
+  "cases": [
+    {
+      "id": "hard-060",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right atrium\"}",
+      "wall_seconds": 1.5258,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-016",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"out of time\"}",
+      "wall_seconds": 1.19,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-067",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"cesarean section\"}",
+      "wall_seconds": 1.3664,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-035",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"four times daily\"}",
+      "wall_seconds": 1.2183,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-098",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Precordial\"}",
+      "wall_seconds": 1.1958,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-039",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}",
+      "wall_seconds": 1.2054,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-027",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}",
+      "wall_seconds": 1.2113,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-074",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"resuscitation team\"}",
+      "wall_seconds": 1.2412,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-013",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"history\"}",
+      "wall_seconds": 0.9851,
+      "output_tokens": 13
+    },
+    {
+      "id": "control-008",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"pulmonary embolism\"}",
+      "wall_seconds": 1.4925,
+      "output_tokens": 18
+    },
+    {
+      "id": "hard-033",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"operating theatre\"}",
+      "wall_seconds": 1.223,
+      "output_tokens": 15
+    },
+    {
+      "id": "control-011",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"emergency room\"}",
+      "wall_seconds": 1.128,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-023",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"heart sound\"}",
+      "wall_seconds": 1.1699,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-046",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"multiple sclerosis\"}",
+      "wall_seconds": 1.0532,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-020",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapy\"}",
+      "wall_seconds": 1.0911,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-041",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right atrium\"}",
+      "wall_seconds": 1.1256,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-017",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}",
+      "wall_seconds": 1.1112,
+      "output_tokens": 14
+    },
+    {
+      "id": "control-006",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"magnetic resonance imaging\"}",
+      "wall_seconds": 1.2566,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-084",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"endoscopy room\"}",
+      "wall_seconds": 1.2677,
+      "output_tokens": 16
+    },
+    {
+      "id": "control-016",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"ankylosing spondylitis\"}",
+      "wall_seconds": 1.4421,
+      "output_tokens": 19
+    },
+    {
+      "id": "hard-089",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"complete remission\"}",
+      "wall_seconds": 1.1513,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-090",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"complete response\"}",
+      "wall_seconds": 1.0945,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-069",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"pulmonary embolism\"}",
+      "wall_seconds": 1.3666,
+      "output_tokens": 18
+    },
+    {
+      "id": "control-022",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physician's note\"}",
+      "wall_seconds": 1.3061,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-059",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right arm\"}",
+      "wall_seconds": 1.1966,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-024",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prothrombin time\"}",
+      "wall_seconds": 1.347,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-034",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Bulimia\"}",
+      "wall_seconds": 1.184,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-058",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"rheumatoid arthritis\"}",
+      "wall_seconds": 1.3061,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-077",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"atrioventricular\"}",
+      "wall_seconds": 1.2797,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-010",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right upper lid\"}",
+      "wall_seconds": 1.1595,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-092",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"chronic relapse\"}",
+      "wall_seconds": 1.241,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-015",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prothrombin time\"}",
+      "wall_seconds": 1.3483,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-030",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapy\"}",
+      "wall_seconds": 1.0253,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-042",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"rheumatoid arthritis\"}",
+      "wall_seconds": 1.3435,
+      "output_tokens": 17
+    },
+    {
+      "id": "control-013",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"range of motion\"}",
+      "wall_seconds": 1.1096,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-100",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"progression-free\"}",
+      "wall_seconds": 1.2351,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-032",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prothrombin time\"}",
+      "wall_seconds": 1.261,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-064",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"magnetic resonance imaging\"}",
+      "wall_seconds": 1.236,
+      "output_tokens": 16
+    },
+    {
+      "id": "control-002",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapist\"}",
+      "wall_seconds": 1.0769,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-036",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}",
+      "wall_seconds": 1.2194,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-002",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapy\"}",
+      "wall_seconds": 1.0991,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-014",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}",
+      "wall_seconds": 1.1499,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-009",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}",
+      "wall_seconds": 1.118,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-076",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"atrioventricular\"}",
+      "wall_seconds": 1.1775,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-070",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"previous provoked events\"}",
+      "wall_seconds": 1.1505,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-085",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"range of motion\"}",
+      "wall_seconds": 1.1385,
+      "output_tokens": 15
+    },
+    {
+      "id": "control-001",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}",
+      "wall_seconds": 1.1045,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-044",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"multiple sclerosis\"}",
+      "wall_seconds": 1.0655,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-095",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Childhood Parkinson disease\"}",
+      "wall_seconds": 1.2917,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-054",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}",
+      "wall_seconds": 1.0361,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-052",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Cesarean section\"}",
+      "wall_seconds": 1.3441,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-053",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as soon as possible\"}",
+      "wall_seconds": 1.1602,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-018",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}",
+      "wall_seconds": 1.1741,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-047",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"magnetic resonance imaging\"}",
+      "wall_seconds": 1.2289,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-026",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}",
+      "wall_seconds": 1.0906,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-048",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"magnetic resonance imaging\"}",
+      "wall_seconds": 1.1976,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-072",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"respiratory therapist hours\"}",
+      "wall_seconds": 1.278,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-050",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output",
+      "wall_seconds": 37.6958,
+      "output_tokens": 512
+    },
+    {
+      "id": "hard-043",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right atrial fibrillation\"}",
+      "wall_seconds": 1.3267,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-037",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}",
+      "wall_seconds": 1.2118,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-022",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}",
+      "wall_seconds": 1.0911,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-075",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"respiratory therapists\"}",
+      "wall_seconds": 1.2464,
+      "output_tokens": 16
+    },
+    {
+      "id": "control-003",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"outpatient\"}",
+      "wall_seconds": 1.1798,
+      "output_tokens": 14
+    },
+    {
+      "id": "control-012",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"complete recovery\"}",
+      "wall_seconds": 1.2534,
+      "output_tokens": 14
+    },
+    {
+      "id": "control-015",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"per minute\"}",
+      "wall_seconds": 1.1351,
+      "output_tokens": 14
+    },
+    {
+      "id": "control-009",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"resuscitation team\"}",
+      "wall_seconds": 1.3478,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-005",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}",
+      "wall_seconds": 1.1841,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-029",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"12:00 am\"}",
+      "wall_seconds": 1.5553,
+      "output_tokens": 18
+    },
+    {
+      "id": "control-019",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"day of the week\"}",
+      "wall_seconds": 1.2166,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-061",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"multiple sclerosis\"}",
+      "wall_seconds": 1.152,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-045",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"multiple sclerosis\"}",
+      "wall_seconds": 1.1003,
+      "output_tokens": 14
+    },
+    {
+      "id": "control-018",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"left atrial appendage\"}",
+      "wall_seconds": 1.4222,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-028",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prothrombin time\"}",
+      "wall_seconds": 1.3936,
+      "output_tokens": 17
+    },
+    {
+      "id": "control-014",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"chest pain\"}",
+      "wall_seconds": 1.0809,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-082",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"extended release\"}",
+      "wall_seconds": 1.121,
+      "output_tokens": 14
+    },
+    {
+      "id": "control-021",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"pre-eclampsia\"}",
+      "wall_seconds": 1.373,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-071",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"pulmonary embolism\"}",
+      "wall_seconds": 1.4515,
+      "output_tokens": 18
+    },
+    {
+      "id": "hard-086",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"range of motion\"}",
+      "wall_seconds": 1.1602,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-088",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"range of motion\"}",
+      "wall_seconds": 1.1807,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-065",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"magnetic resonance imaging\"}",
+      "wall_seconds": 1.3448,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-056",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three-day supply\"}",
+      "wall_seconds": 1.2022,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-094",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"cramps\"}",
+      "wall_seconds": 1.1135,
+      "output_tokens": 14
+    },
+    {
+      "id": "control-024",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"total lung capacity\"}",
+      "wall_seconds": 1.1662,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-008",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"heartbeat\"}",
+      "wall_seconds": 1.0839,
+      "output_tokens": 13
+    },
+    {
+      "id": "control-017",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"in vitro fertilization\"}",
+      "wall_seconds": 1.246,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-063",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"a tablet pack that contains a different release profile for the same active ingredient\"}",
+      "wall_seconds": 1.9806,
+      "output_tokens": 26
+    },
+    {
+      "id": "hard-091",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"complete resolution\"}",
+      "wall_seconds": 1.134,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-096",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"chest pain\"}",
+      "wall_seconds": 1.1526,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-057",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"four times daily\"}",
+      "wall_seconds": 1.2499,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-078",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"atrioventricular\"}",
+      "wall_seconds": 1.2912,
+      "output_tokens": 16
+    },
+    {
+      "id": "control-004",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"rheumatoid arthritis\"}",
+      "wall_seconds": 1.2898,
+      "output_tokens": 17
+    },
+    {
+      "id": "control-005",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"multiple sclerosis\"}",
+      "wall_seconds": 1.1367,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-080",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"hematoxylin and eosin (H&E) stain\"}",
+      "wall_seconds": 1.8405,
+      "output_tokens": 24
+    },
+    {
+      "id": "hard-073",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"resuscitation team\"}",
+      "wall_seconds": 1.2356,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-097",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prolactin receptor\"}",
+      "wall_seconds": 1.2903,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-001",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye 6/18, left eye 6/6\"}",
+      "wall_seconds": 2.041,
+      "output_tokens": 26
+    },
+    {
+      "id": "hard-079",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"atrioventricular\"}",
+      "wall_seconds": 1.2332,
+      "output_tokens": 16
+    },
+    {
+      "id": "control-023",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Alzheimer's disease\"}",
+      "wall_seconds": 1.261,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-083",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"emergency room\"}",
+      "wall_seconds": 1.1292,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-012",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"outpatient therapy\"}",
+      "wall_seconds": 1.1766,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-066",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"cesarean section\"}",
+      "wall_seconds": 1.2393,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-068",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"pulmonary embolism\"}",
+      "wall_seconds": 1.328,
+      "output_tokens": 18
+    },
+    {
+      "id": "hard-049",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"magnetic resonance imaging\"}",
+      "wall_seconds": 1.2707,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-031",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}",
+      "wall_seconds": 1.1246,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-007",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapy\"}",
+      "wall_seconds": 1.1016,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-019",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"every night\"}",
+      "wall_seconds": 1.0554,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-062",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"multiple sclerosis\"}",
+      "wall_seconds": 1.0645,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-011",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapist\"}",
+      "wall_seconds": 1.1898,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-004",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"high-sensitivity\"}",
+      "wall_seconds": 1.1716,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-081",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"emergency room\"}",
+      "wall_seconds": 1.0747,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-025",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"orthopedic treatment\"}",
+      "wall_seconds": 1.2718,
+      "output_tokens": 16
+    },
+    {
+      "id": "control-020",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"Parkinson's disease\"}",
+      "wall_seconds": 1.2816,
+      "output_tokens": 16
+    },
+    {
+      "id": "control-007",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"cesarean section\"}",
+      "wall_seconds": 1.1997,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-099",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"p.o.\"}",
+      "wall_seconds": 1.1602,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-093",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"spastic diplegic\"}",
+      "wall_seconds": 1.3312,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-040",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"rheumatoid arthritis\"}",
+      "wall_seconds": 1.3852,
+      "output_tokens": 17
+    },
+    {
+      "id": "hard-051",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output\": \"childbirth\"}\n\n\n{\"status\": \"draft\", \"output",
+      "wall_seconds": 37.46,
+      "output_tokens": 512
+    },
+    {
+      "id": "hard-006",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapy\"}",
+      "wall_seconds": 1.1211,
+      "output_tokens": 14
+    },
+    {
+      "id": "control-010",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"atrioventricular\"}",
+      "wall_seconds": 1.2015,
+      "output_tokens": 16
+    },
+    {
+      "id": "hard-021",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"operating theatre\"}",
+      "wall_seconds": 1.1964,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-038",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}",
+      "wall_seconds": 1.1209,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-087",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"range of motion\"}",
+      "wall_seconds": 1.2363,
+      "output_tokens": 15
+    },
+    {
+      "id": "hard-055",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}",
+      "wall_seconds": 1.2178,
+      "output_tokens": 14
+    },
+    {
+      "id": "hard-003",
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"operating theatre\"}",
+      "wall_seconds": 1.1997,
+      "output_tokens": 15
+    }
+  ],
+  "runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 1327220992,
+    "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "adapter_kind": "clinical_development_pilot",
+    "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+    "base_weights_sha256": {
+      "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+      "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+    }
+  }
+}

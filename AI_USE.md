@@ -30,6 +30,8 @@ Codex then added source-spelled clinic and team names and expanded the handling 
 
 On 29 November Codex restored project-local Python, exercised the actual browser with the 36-step Qwen adapter and the CPU translator, and prepared the clinical ZIP, updated report and model card. One AI session revised Bengali source templates using earlier development examples. Another froze new fictional notes and their expected meaning before running either version and compared each visible draft with its source. A separate review examined impossible same-day deadlines. No new model training took place. The 100 Indian-practice examples and the clinical grades still require the candidate's and reviewers' own work. [Evaluation record](eval/clinical/named_clinic_followup_20261129/README.md)
 
+Codex and collaborating AI agents then authored a separate synthetic stress test of 100 contextual abbreviation questions and 24 ambiguity controls. The answer key, permitted aliases, case order and scoring code were committed before model inference. The two existing clinical adapters each received one offline request per note, and the 36-step outputs were replayed through the browser guard. The stress set remains AI-authored and pending human review. [Blind questions and experiment](eval/clinical/hard_stress_20261129/README.md)
+
 ## Original OTC label prototype
 
 This provisional project was built with OpenAI Codex and collaborating AI agents on 25 November 2026 at the candidate's request.
