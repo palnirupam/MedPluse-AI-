@@ -188,7 +188,7 @@ def main():
 
             from clinical_app import LocalBrowserContent, create_clinical_app
 
-            demo = create_clinical_app()
+            demo = create_clinical_app(warm_ai=True)
             app_kwargs = {"middleware": [Middleware(LocalBrowserContent)]}
         demo.queue(default_concurrency_limit=1).launch(server_name="127.0.0.1", server_port=args.port,
                                                        share=False, show_error=False, pwa=False, app_kwargs=app_kwargs)

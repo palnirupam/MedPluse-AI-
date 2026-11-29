@@ -51,7 +51,7 @@ def main():
     args = parser.parse_args()
     OUTPUT.mkdir(exist_ok=True)
     names = ["demo.py", "app.py", "bengali_translation.py", "clinical.py", "clinical_app.py", "clinical_ml.py", "medpulse.py", "ml_runtime.py", "train.py", "train.ipynb", "README.md", "NOTICE.md", "AI_USE.md", "PROJECT_PLAN.md", "pyproject.toml", "requirements.txt", "requirements-ml.txt", "requirements-docs.txt", "requirements-lock.txt"]
-    frontend_files = ["frontend/__init__.py", "frontend/workspace.py", "frontend/workspace.css"]
+    frontend_files = ["frontend/__init__.py", "frontend/workspace.py", "frontend/workspace.css", "frontend/local_ai.py"]
     files = [(ROOT / name, name) for name in names + frontend_files]
     for folder in ("scripts", "tests", "data", "eval", "docs"):
         files += [(file, file.relative_to(ROOT).as_posix()) for file in (ROOT / folder).rglob("*")

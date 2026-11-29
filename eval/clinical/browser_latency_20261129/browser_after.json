@@ -1,0 +1,70 @@
+{
+  "browser": "158.0.8127.88",
+  "url": "http://127.0.0.1:7860/",
+  "rows": [
+    {
+      "id": "first_click",
+      "abbreviation": "OD",
+      "text": "The patient has OD pain and blurred vision.",
+      "seconds": 0.22620000000018625,
+      "status": "draft",
+      "wording": "right eye",
+      "method": "Local AI · Qwen3-1.7B"
+    },
+    {
+      "id": "coagulation",
+      "abbreviation": "PT",
+      "text": "At the coagulation bench the registrar entered PT beside the INR.",
+      "seconds": 0.19470000000018625,
+      "status": "draft",
+      "wording": "prothrombin time",
+      "method": "Local AI · Qwen3-1.7B"
+    },
+    {
+      "id": "therapy",
+      "abbreviation": "OT",
+      "text": "During rehabilitation the therapist recorded OT for daily living skills.",
+      "seconds": 0.22179999999981373,
+      "status": "draft",
+      "wording": "occupational therapy",
+      "method": "Local AI · Qwen3-1.7B"
+    },
+    {
+      "id": "frequency",
+      "abbreviation": "BD",
+      "text": "An inpatient medication chart lists the oral tablets as BD.",
+      "seconds": 1.4934000000003724,
+      "status": "needs_review",
+      "wording": "",
+      "method": "Local AI · Qwen3-1.7B"
+    },
+    {
+      "id": "clinic",
+      "abbreviation": "OPD",
+      "text": "The clinic registrar put OPD in the follow-up appointment column.",
+      "seconds": 1.2932000000001862,
+      "status": "needs_review",
+      "wording": "",
+      "method": "Local AI · Qwen3-1.7B"
+    },
+    {
+      "id": "pressure",
+      "abbreviation": "BP",
+      "text": "On the vitals sheet the nurse entered BP alongside the systolic reading.",
+      "seconds": 0.23790000000037254,
+      "status": "draft",
+      "wording": "blood pressure",
+      "method": "Local AI · Qwen3-1.7B"
+    },
+    {
+      "id": "ambiguous",
+      "abbreviation": "OD",
+      "text": "The referral note says OD at the next visit.",
+      "seconds": 0.1415,
+      "status": "needs_review",
+      "wording": "",
+      "method": "Input checked before AI"
+    }
+  ],
+  "median_warm_supported_s": 0.23790000000037254
+}

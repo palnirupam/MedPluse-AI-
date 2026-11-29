@@ -32,6 +32,8 @@ On 29 November Codex restored project-local Python, exercised the actual browser
 
 Codex and collaborating AI agents then authored a separate synthetic stress test of 100 contextual abbreviation questions and 24 ambiguity controls. The answer key, permitted aliases, case order and scoring code were committed before model inference. The two existing clinical adapters each received one offline request per note, and the 36-step outputs were replayed through the browser guard. The stress set remains AI-authored and pending human review. [Blind questions and experiment](eval/clinical/hard_stress_20261129/README.md)
 
+Codex added browser-only verification of proposed abbreviation tokens by the existing local model, background model warm-up and CPU regression tests. Paired Chrome measurements compared seven fictional notes, and the live Gradio application was checked against the stored decisions on all 22 stress cases eligible for model inference. [Timing and verification results](eval/clinical/browser_latency_20261129/README.md)
+
 ## Original OTC label prototype
 
 This provisional project was built with OpenAI Codex and collaborating AI agents on 25 November 2026 at the candidate's request.

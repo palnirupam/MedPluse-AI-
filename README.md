@@ -14,7 +14,8 @@ From the project root on this Windows machine, start the demo with its private P
 
 Open http://127.0.0.1:7860. The demo runs on this computer. Use the built-in examples or type a fictional English note.
 
-- **Local AI** is selected initially. It loads the clinical adapter on the first supported request. Use **Quick rules** for the deterministic baseline. Each result identifies the method used. If the adapter, cached base weights or CUDA are unavailable, the AI path reports the problem.
+- **Local AI** is selected initially. The browser server starts loading the clinical adapter in the background using the fictional opening example. A first click during startup waits for it. Use **Quick rules** for the deterministic baseline. Each result identifies the method used. If the adapter, cached base weights or CUDA are unavailable, the AI path reports the problem.
+- On the local RTX 3050, the median time from clicking **Show meaning** to seeing the result on five warmed-up fictional notes fell from 1.27 s to 0.24 s. Local AI checks proposed abbreviation tokens with the trained model and continues normal generation when needed. Two notes that required review took 1.29–1.49 s after the change. [Browser measurements](eval/clinical/browser_latency_20261129/README.md)
 - **Explain an abbreviation** opens with a fictional eye note. Click **Show meaning** to see **right eye** using Local AI. The medication example went to clinician review in the same browser test. **Quick rules** can show both contextual expansions.
 - **Simplify discharge instructions** creates an English or Bengali draft. For supported Bengali instructions it keeps the medicine name, numbers and measurement units, and translates the route, frequency, duration and follow-up timing. If it cannot account for every instruction, it withholds the whole note. A clinician must check the draft against the original before sharing it with a patient.
 

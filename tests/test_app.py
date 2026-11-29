@@ -32,7 +32,7 @@ class DisplayTests(unittest.TestCase):
         self.assertIn('data-state="needs_review"', withheld)
         self.assertNotIn("ড্রেসিং শুকনো রাখুন", withheld)
 
-        with patch("clinical_ml.ClinicalGenerator.__call__", return_value='{"status":"draft","output":"physical therapy"}'):
+        with patch("frontend.workspace.BrowserClinicalGenerator.__call__", return_value='{"status":"draft","output":"physical therapy"}'):
             body = click("Show meaning", "PT is part of the gait rehabilitation session.", "PT", "ai")
         self.assertIn("physical therapy", body)
         self.assertIn("Local AI · Qwen3-1.7B", body)

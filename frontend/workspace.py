@@ -1,10 +1,12 @@
 """Gradio workspace for the two clinical documentation tasks."""
 from html import escape
 from pathlib import Path
+from threading import Thread
 
 from bengali_translation import BengaliTranslator
 from clinical import MAX_INPUT_CHARS, expand_abbreviation, rewrite_discharge
 from clinical_ml import ClinicalPreview
+from frontend.local_ai import BrowserClinicalGenerator
 
 ABBREVIATION_EXAMPLES = (
     ("Eye note", "The patient has OD pain and blurred vision.", "OD"),
@@ -50,7 +52,7 @@ def render_clinical_result(result):
             f'{f"<ul>{issues}</ul>" if issues else ""}{review}{source}<small>{method}</small></section>')
 
 
-def create_clinical_app():
+def create_clinical_app(*, warm_ai=False):
     import gradio as gr
 
     css = Path(__file__).with_suffix(".css").read_text(encoding="utf-8")
@@ -59,6 +61,7 @@ def create_clinical_app():
     empty_meaning = _empty_result("Show meaning")
     empty_draft = _empty_result("Create draft")
     preview = ClinicalPreview(Path(__file__).resolve().parents[1] / "models/clinical_kaggle_pilot")
+    preview.engine = BrowserClinicalGenerator(preview.engine)
     translator = BengaliTranslator()
     # Preserve event order when an input changes while a slow model answer is running.
     events = {"api_name": False, "concurrency_id": "clinical-workspace", "concurrency_limit": 1}
@@ -85,7 +88,7 @@ def create_clinical_app():
               <div class="note-art" aria-hidden="true"><i></i><b></b></div>
             </div>""", padding=False)
         method = gr.Radio([("Local AI", "ai"), ("Quick rules", "rules")], value="ai", label="Answer with",
-                          info="The first AI answer takes longer while the model loads.", elem_id="answer-method")
+                          info="Local AI loads on this computer while the demo starts.", elem_id="answer-method")
         with gr.Tabs(elem_id="tasks"):
             with gr.Tab("Explain an abbreviation", elem_id="abbreviations"):
                 with gr.Row(elem_classes="work-area", equal_height=False):
@@ -139,4 +142,9 @@ def create_clinical_app():
                      show_progress="hidden", **events)
         gr.HTML('<div class="workspace-foot"><span>A clinician must review every result before patient use.</span>'
                 '</div>', padding=False)
+    if warm_ai:
+        # Exercise the real adapter using only the public opening example. A
+        # concurrent user request shares the preview lock and the loaded model.
+        _, text, term = ABBREVIATION_EXAMPLES[0]
+        Thread(target=preview, args=("abbreviation", text, term), name="medpulse-warmup", daemon=True).start()
     return demo

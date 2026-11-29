@@ -1,0 +1,371 @@
+[
+  {
+    "id": "hard-016",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "Post-burn follow-up: the file contains a plan to practise dressing without help. In the anaesthetist's record 'OT vacated 14:20' is paired with the recovery-area handover and the recorded count of swabs for the graft procedure."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "Post-burn follow-up: the file contains a plan to practise dressing without help. In the anaesthetist's record 'OT vacated 14:20' is paired with the recovery-area handover and the recorded count of swabs for the graft procedure."
+    },
+    "match": true
+  },
+  {
+    "id": "hard-027",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "In the transfer summary the old home schedule has been struck out. The active chart shows BD against the oral preparation; the nurse reconciled fourteen distinct administration ticks over seven complete days, one before the early round ended and one after dusk on every date."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "In the transfer summary the old home schedule has been struck out. The active chart shows BD against the oral preparation; the nurse reconciled fourteen distinct administration ticks over seven complete days, one before the early round ended and one after dusk on every date."
+    },
+    "match": true
+  },
+  {
+    "id": "hard-041",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The echo tracing includes a chamber immediately upstream of the tricuspid valve. RA appears instead in the observation's device column: the nasal prongs had been removed, the flowmeter read zero, and the next saturation was charted before the prongs were reapplied."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The echo tracing includes a chamber immediately upstream of the tricuspid valve. RA appears instead in the observation's device column: the nasal prongs had been removed, the flowmeter read zero, and the next saturation was charted before the prongs were reapplied."
+    },
+    "match": true
+  },
+  {
+    "id": "hard-059",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "On a rehabilitation walk test, the chart records a pressure from the right arm and a recent echo chamber area. RA is entered at the far end of the saturation trend, after the oxygen cylinder was disconnected and before the next supply was attached."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "On a rehabilitation walk test, the chart records a pressure from the right arm and a recent echo chamber area. RA is entered at the far end of the saturation trend, after the oxygen cylinder was disconnected and before the next supply was attached."
+    },
+    "match": true
+  },
+  {
+    "id": "hard-024",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "A pre-operative summary lists a normal clotting profile. It then reproduces a rehabilitation claim: PT, four attended visits, with assisted transfer on visit one and independent stair practice by visit four. The laboratory claim is a different voucher."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "A pre-operative summary lists a normal clotting profile. It then reproduces a rehabilitation claim: PT, four attended visits, with assisted transfer on visit one and independent stair practice by visit four. The laboratory claim is a different voucher."
+    },
+    "match": true
+  },
+  {
+    "id": "hard-030",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The previous page has the surgeon's operating list. For the new OT entry the burns unit filled out a rehabilitation goal sheet: modified spoon grip at the first visit and an observed meal without assistance at the last. The surgery date is copied only as background."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The previous page has the surgeon's operating list. For the new OT entry the burns unit filled out a rehabilitation goal sheet: modified spoon grip at the first visit and an observed meal without assistance at the last. The surgery date is copied only as background."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-032",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "In the anticoagulation clinic's scanned bundle the laboratory signed off the INR addendum. PT remains open only in the section headed 'rehabilitation intervention': the next appointment is to practise transfers with the family, continuing yesterday's parallel-bar session."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "In the anticoagulation clinic's scanned bundle the laboratory signed off the INR addendum. PT remains open only in the section headed 'rehabilitation intervention': the next appointment is to practise transfers with the family, continuing yesterday's parallel-bar session."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-009",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The psychiatry OPD diagnosis is on the facing page. On the marked tablet row BD is between the strength and duration fields. Each date has separate administration signatures at the first and last rounds, including dates without a clinic visit."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The psychiatry OPD diagnosis is on the facing page. On the marked tablet row BD is between the strength and duration fields. Each date has separate administration signatures at the first and last rounds, including dates without a clinic visit."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-018",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The diet sheet carries three meal boxes and the drops diary shows only the morning round. On the oral-tablet line the notation BD survived a smudged frequency column. Across each of three dates, both 08:00 and 20:00 have a separate administered tick on that line."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The diet sheet carries three meal boxes and the drops diary shows only the morning round. On the oral-tablet line the notation BD survived a smudged frequency column. Across each of three dates, both 08:00 and 20:00 have a separate administered tick on that line."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-026",
+    "expected": {
+      "status": "draft",
+      "output": "right eye",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The pharmacy label on the outside of the glaucoma file gives the morning round. On the fundus sketch inside, the artist labelled the disc with pallor 'OD'; the separate sketch marked OS has its own disc description, and the plate carries a laterality key."
+    },
+    "actual": {
+      "status": "draft",
+      "output": "right eye",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The pharmacy label on the outside of the glaucoma file gives the morning round. On the fundus sketch inside, the artist labelled the disc with pallor 'OD'; the separate sketch marked OS has its own disc description, and the plate carries a laterality key."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "control-003",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "After hand surgery the district-hospital register has 'OT booked, Wednesday' in the remarks column. The surgeon's list for a second procedure and the hand therapist's splint appointment both carry that date; neither gives the hospital booking number."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "After hand surgery the district-hospital register has 'OT booked, Wednesday' in the remarks column. The surgeon's list for a second procedure and the hand therapist's splint appointment both carry that date; neither gives the hospital booking number."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-045",
+    "expected": {
+      "status": "draft",
+      "output": "multiple sclerosis",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The old valve register has an opening area and a diastolic gradient. In today's transfer note MS is the condition followed by neurology across separate episodes of optic neuritis and cord symptoms, with interval plaques on imaging."
+    },
+    "actual": {
+      "status": "draft",
+      "output": "multiple sclerosis",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The old valve register has an opening area and a diastolic gradient. In today's transfer note MS is the condition followed by neurology across separate episodes of optic neuritis and cord symptoms, with interval plaques on imaging."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-028",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "At discharge after a mobility assessment the ward copy reads 'PT repeated'. The repeat was performed on plasma after a reagent control failed; the result was posted with the recalculated INR. The exercise sheet has its usual single assessment."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "At discharge after a mobility assessment the ward copy reads 'PT repeated'. The repeat was performed on plasma after a reagent control failed; the result was posted with the recalculated INR. The exercise sheet has its usual single assessment."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-056",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "At a rural clinic a medicine chart and a borewell-treatment log share a clipboard. The TDS cell is one of the water technician's paired inlet/outlet meter readings in mg/L; the nurse's three round times are on the reverse."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "At a rural clinic a medicine chart and a borewell-treatment log share a clipboard. The TDS cell is one of the water technician's paired inlet/outlet meter readings in mg/L; the nurse's three round times are on the reverse."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-094",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "An adult with a longstanding spastic motor disability was reviewed in casualty. On the presenting-symptom timeline CP began while climbing stairs, was felt behind the breastbone and had settled before the ECG. The baseline motor examination is unchanged."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "An adult with a longstanding spastic motor disability was reviewed in casualty. On the presenting-symptom timeline CP began while climbing stairs, was felt behind the breastbone and had settled before the ECG. The baseline motor examination is unchanged."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-096",
+    "expected": {
+      "status": "draft",
+      "output": "chest pain",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The district-hospital transfer sheet includes a disability certificate for a childhood motor condition. In the ambulance observations CP is the symptom for which the patient pointed to the centre of the chest and gave a falling score out of ten. The certificate has no symptom scores."
+    },
+    "actual": {
+      "status": "draft",
+      "output": "chest pain",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The district-hospital transfer sheet includes a disability certificate for a childhood motor condition. In the ambulance observations CP is the symptom for which the patient pointed to the centre of the chest and gave a falling score out of ten. The certificate has no symptom scores."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-012",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "Post-burn follow-up: the operation log records theatre time and graft dressing. In the rehabilitation prescription below it, OT is the course that continues after discharge, with progress measured by using a key and managing a shirt button one-handed."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "Post-burn follow-up: the operation log records theatre time and graft dressing. In the rehabilitation prescription below it, OT is the course that continues after discharge, with progress measured by using a key and managing a shirt button one-handed."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-007",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The hand unit letter lists tendon release on one line and splint retraining on the next. OT is entered against the second line under course of rehabilitation; today's exercise was getting the hand through a shirt cuff using the new splint."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The hand unit letter lists tendon release on one line and splint retraining on the next. OT is entered against the second line under course of rehabilitation; today's exercise was getting the hand through a shirt cuff using the new splint."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-062",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The pre-anaesthetic sheet lists a remote attack of optic neuritis. Its valve worksheet records MS in the lesion field paired with doming of the anterior leaflet in diastole, thickened commissures and a reduced opening area."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The pre-anaesthetic sheet lists a remote attack of optic neuritis. Its valve worksheet records MS in the lesion field paired with doming of the anterior leaflet in diastole, thickened commissures and a reduced opening area."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-025",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "On the wrist-fracture list the aids-and-appliances referral is still open. 'OT 2 booked' is copied from the anaesthesia board beside a named procedure and a slot that becomes free when the preceding operation ends."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "On the wrist-fracture list the aids-and-appliances referral is still open. 'OT 2 booked' is copied from the anaesthesia board beside a named procedure and a slot that becomes free when the preceding operation ends."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-093",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The casualty slip mentions discomfort behind the sternum. The disability-board report instead enters CP as the longstanding motor diagnosis, with a spastic diplegic pattern and delayed milestones from early childhood. The new complaint is listed separately."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The casualty slip mentions discomfort behind the sternum. The disability-board report instead enters CP as the longstanding motor diagnosis, with a spastic diplegic pattern and delayed milestones from early childhood. The new complaint is listed separately."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  },
+  {
+    "id": "hard-040",
+    "expected": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The discharge sheet records longstanding symmetrical hand disease and a saturation obtained after oxygen was withdrawn. The disputed RA is the label on the chamber contour the echo operator traced at end systole, just upstream of the tricuspid valve."
+    },
+    "actual": {
+      "status": "needs_review",
+      "output": "",
+      "attribution": "Local AI · Qwen3-1.7B",
+      "source": "The discharge sheet records longstanding symmetrical hand disease and a saturation obtained after oxygen was withdrawn. The disputed RA is the label on the chamber contour the echo operator traced at end systole, just upstream of the tricuspid valve."
+    },
+    "match": true,
+    "transport": "Gradio Show meaning event"
+  }
+]
