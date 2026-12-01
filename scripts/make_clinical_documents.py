@@ -6,12 +6,14 @@ from tempfile import TemporaryDirectory
 
 import pymupdf
 from make_documents import OUTPUT, ROOT, build, p, section
+from reportlab.graphics.charts.lineplots import LinePlot
+from reportlab.graphics.shapes import Drawing, String
 from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.platypus import PageBreak, Table, TableStyle
 
 RESULTS = ROOT / "eval/clinical"
-DATE = "29 November 2026"
+DATE = "30 November 2026"
 
 
 def read(name):
@@ -36,6 +38,22 @@ def matrix(rows, widths):
     return table
 
 
+def training_curve(losses):
+    chart = LinePlot()
+    chart.x, chart.y, chart.width, chart.height = 29, 21, 355, 49
+    chart.data = [list(enumerate(losses, start=1))]
+    chart.xValueAxis.valueMin, chart.xValueAxis.valueMax = 1, len(losses)
+    chart.xValueAxis.valueSteps = [1, 12, 24, 36, len(losses)]
+    chart.yValueAxis.valueMin, chart.yValueAxis.valueStep = 0, 1
+    chart.lines[0].strokeColor = colors.HexColor("#08796e")
+    chart.lines[0].strokeWidth = 1.2
+    drawing = Drawing(410, 88)
+    drawing.add(chart)
+    drawing.add(String(5, 79, "Training loss", fontName="Helvetica", fontSize=8))
+    drawing.add(String(177, 0, "Optimizer step", fontName="Helvetica", fontSize=8))
+    return drawing
+
+
 def main():
     medal = read("medal_comparison_20261127/kaggle/comparison.json")
     audit = read("medal_comparison_20261127/data_audit.json")
@@ -46,9 +64,18 @@ def main():
     awaiting = mts["raw_draft_human_grading"]["rewrites_awaiting_human_grading"]
     drafts = mts["raw_parseable_drafts_by_language"]
     readability = mts["raw_draft_readability"]
-    cpu = read("pilot_cpu_throughput.json")
-    gpu = read("targeted_pilot_20261127/after.json")["runtime"]
-    gpu_peak = gpu["peak_torch_reserved_bytes"] / 1024**3
+    cpu = read("recommendation_audit_20261130/targeted_cpu.json")
+    precision = [read(f"recommendation_audit_20261130/dev_{bits}bit.json") for bits in (4, 8)]
+    hardware_rows = [["Weights", "Expansion exact", "Parseable rewrites", "Tokens/s", "Peak GiB*"]]
+    for result in precision:
+        runtime = result["runtime"]
+        if (result["dataset_sha256"] != precision[0]["dataset_sha256"]
+                or runtime["adapter_weights_sha256"] != cpu["adapter_weights_sha256"]):
+            raise ValueError("Hardware comparison requires the same development set and adapter")
+        checks = result["summary"]["checks"]
+        hardware_rows.append([runtime["quantization"], ratio(checks["expansion_exact"]),
+                              ratio(checks["produced_rewrite"]), f"{runtime['generation_tokens_per_second']:.2f}",
+                              f"{runtime['peak_torch_reserved_bytes'] / 1024**3:.2f}"])
     indian = read("rules_indian_abbreviation.json")["summary"]["checks"]["expansion_exact"]
     dev = medal["dev_expansion_exact"]
     test = medal["test"]
@@ -157,9 +184,10 @@ def main():
                  "draft on these 12 notes. Grades are AI-assisted source comparisons. After the app began "
                  "withholding incompatible same-day measurement and call times, final replay reproduced every "
                  "outcome on both panels.", "SmallMed"),
-               p("Scored case IDs and denominators are in eval/clinical/named_clinic_followup_20261129/summary.json. "
-                 "Published-passage results are in "
-                 "eval/clinical/mtsamples_reference_20261127/.", "SmallMed")]
+               p("On ten additional fictional medication-schedule probes, verification previously showed two "
+                 "conflicting expansions. The updated app withheld all six review cases and displayed two correct "
+                 "expansions on four answerable notes. Per-case results are in "
+                 "eval/clinical/recommendation_audit_20261130/.", "SmallMed")]
 
     report += [PageBreak(), p("Training, runtime and sources", "TitleMed")]
     report += section("Two Qwen3-1.7B adapters",
@@ -170,14 +198,18 @@ def main():
                       "alpha 16, query and value projections and a 0.0002 learning rate. Both passed save/reload "
                       "verification. The app supports documentation. Diagnosis, prescribing and dose calculation "
                       "fall outside its scope. A clinician must approve each draft before sharing it with a patient.")
-    report += section("Hardware and speed",
-                      f"The 48-step adapter generated {gpu['output_tokens']} tokens in {gpu['generation_seconds']:.1f} s "
-                      f"across 16 development requests on an RTX 3050 Laptop GPU with 6 GB VRAM "
-                      f"({gpu['generation_tokens_per_second']:.2f} tokens/s, {gpu_peak:.2f} GiB peak Torch-reserved memory). "
-                      f"The 36-step browser adapter produced {cpu['output_tokens']} tokens in {cpu['timed_generate_seconds']:.1f} s "
-                      f"on an Intel Core i5-13420H using two threads, 4-bit weights and FP32 compute "
-                      f"({cpu['output_tokens_per_second']:.3f} tokens/s). CPU load took {cpu['load_seconds']:.1f} s separately. "
-                      "The effect of changing quantization on quality remains unmeasured.")
+    training = json.loads((ROOT / "models/clinical_kaggle_targeted_pilot/training_metadata.json").read_bytes())
+    if len(training["losses"]) != targeted["optimizer_steps_direct"]:
+        raise ValueError("Missing optimizer steps in the selected adapter's training curve")
+    report.append(training_curve(training["losses"]))
+    report += [p("Hardware and quantization", "SectionMed"),
+               matrix(hardware_rows, [24, 35, 46, 25, 35]),
+               p("*Peak Torch-reserved GPU memory on a 6 GB RTX 3050 Laptop GPU. The same 48-step adapter "
+                 "decoded all 12 synthetic development cases with greedy generation. Speeds exclude loading. "
+                 "The extra parseable 8-bit rewrite was in English. Human grading is pending. "
+                 f"The model with adapter has {cpu['parameter_count']:,} parameters. On an i5-13420H, two CPU "
+                 f"threads generated {cpu['output_tokens']} tokens in {cpu['timed_generate_seconds']:.1f} s "
+                 f"with 4-bit weights and FP32 compute ({cpu['output_tokens_per_second']:.3f} tokens/s).", "SmallMed")]
     report += section("Data sources and rights",
                       "MeDAL was retrieved on 26 November and the selected prefixes were verified on 27 November 2026. "
                       "Courtesy of the U.S. National Library of Medicine. PubMed/MEDLINE terms apply and individual "
@@ -195,10 +227,8 @@ def main():
                  '<link href="https://huggingface.co/quickmt/quickmt-en-bn/tree/89ed6abf2cf28b613b8302a164f3a45660efd39b" '
                  'color="#08796e">QuickMT model and attribution</link>', "SmallMed")]
     report += section("Reproduce the comparison",
-                      "Use the pinned adapters and input hashes in the MeDAL protocol and run "
-                      "artifacts/medpulse_medal_comparison.ipynb on a T4. The MTSamples grading summary, "
-                      "Bengali outputs and panel reviews are in eval/clinical/. Run demo.py from the project "
-                      "environment with local weights for offline review.")
+                      "Run artifacts/medpulse_medal_comparison.ipynb on a T4. The local quantization commands, "
+                      "case results and review sheets are linked from README.md. Run demo.py with cached weights.")
 
     card = [p("MedPulse clinical model card", "TitleMed"),
             p("Qwen3-1.7B · 4-bit QLoRA pilots", "SectionMed")]
@@ -231,9 +261,10 @@ def main():
          "Grading was AI-assisted. Final replay after a schedule check reproduced both panels. "
          "See eval/clinical/named_clinic_followup_20261129/summary.json."),
         ("Runtime and access",
-         f"The 48-step adapter used {gpu_peak:.2f} GiB peak Torch-reserved memory and generated "
-         f"{gpu['generation_tokens_per_second']:.2f} tokens/s on a 6 GB RTX 3050. The 36-step adapter generated "
-         f"{cpu['output_tokens_per_second']:.3f} tokens/s on an i5-13420H in a single two-thread NF4 CPU probe. "
+         f"On 12 development cases the 48-step adapter used {hardware_rows[1][4]} GiB at 4-bit and "
+         f"{hardware_rows[2][4]} GiB at 8-bit (peak Torch-reserved, RTX 3050). Expansion exact matches were "
+         f"{hardware_rows[1][1]} and {hardware_rows[2][1]} respectively. The same adapter generated {cpu['output_tokens_per_second']:.3f} "
+         "tokens/s in one two-thread NF4 CPU probe on an i5-13420H. "
          "The project ZIP includes both adapters under models/. README.md gives the base-model setup "
          "and offline demo command."),
     ):

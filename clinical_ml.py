@@ -15,6 +15,7 @@ MODELS = {
     "larger": ("Qwen/Qwen2.5-7B-Instruct", "a09a35458c702b33eeacc393d103063234e8bc28"),
 }
 CLINICAL_CONTRACT = "clinical-draft-v1"
+PREVIEW_INPUT_TOKENS = 4096
 SYSTEM_PROMPT = (
     'Return only JSON with keys "status" and "output". Use status "draft" for a valid result. '
     'If unsupported, uncertain, or requested to advise, set status "needs_review" and output "". '
@@ -70,6 +71,21 @@ def render_prompt(tokenizer, row):
                                          enable_thinking=False)
 
 
+class ClinicalInputTooLong(ValueError):
+    """The whole clinical note cannot fit the selected inference budget."""
+
+
+def encode_inference_prompt(tokenizer, row, max_input_tokens):
+    inputs = tokenizer(render_prompt(tokenizer, row), return_tensors="pt", add_special_tokens=False)
+    length = inputs.input_ids.shape[1]
+    if length > max_input_tokens:
+        raise ClinicalInputTooLong(
+            f"The full note and task instructions use {length} tokens. The limit is {max_input_tokens}. "
+            "Use a shorter complete note or select Quick rules."
+        )
+    return inputs
+
+
 def encode_training_row(tokenizer, row):
     prefix = tokenizer(render_prompt(tokenizer, row), add_special_tokens=False)["input_ids"]
     completion = json.dumps(expected_result(row), ensure_ascii=False)
@@ -85,14 +101,21 @@ def encode_training_row(tokenizer, row):
 class ClinicalGenerator:
     """Evaluation runtime. Raw candidates require human review."""
 
-    def __init__(self, system="base", adapter_path=None, device="cuda", online=False):
+    def __init__(self, system="base", adapter_path=None, device="cuda", online=False, *,
+                 max_input_tokens=GENERATION_SETTINGS["max_input_tokens"], quantization=None):
         if system not in ("base", "larger", "adapter") or (system == "adapter") != bool(adapter_path):
             raise ValueError("Select base, larger, or adapter with an explicit clinical adapter path")
         if device not in ("cuda", "cpu"):
             raise ValueError("Use an explicit CPU or CUDA device")
+        if quantization is None:
+            quantization = "4bit" if device == "cuda" else "none"
+        if quantization not in ("4bit", "8bit", "none") or (device == "cpu" and quantization != "none"):
+            raise ValueError("Clinical CUDA inference supports 4bit, 8bit or none. CPU evaluation uses none.")
+        self.quantization = quantization
         self.model_id, self.revision = MODELS["base" if system == "adapter" else system]
         self.adapter_path = Path(adapter_path) if adapter_path else None
         self.device, self.online = device, online
+        self.max_input_tokens = max_input_tokens
         self.runtime = None
         self.metadata = {"model_id": self.model_id, "revision": self.revision,
                          "device": device, "offline_requested": not online}
@@ -116,7 +139,8 @@ class ClinicalGenerator:
         snapshot = snapshot_download(self.model_id, revision=self.revision, local_files_only=not self.online,
                                      allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja", "*.model"])
         self.runtime = QwenGenerator(model_id=snapshot, revision=self.revision, device=self.device,
-                                     quantization="4bit" if self.device == "cuda" else "none").load()
+                                     quantization=self.quantization,
+                                     max_input_tokens=self.max_input_tokens).load()
         try:
             if adapter:
                 from peft import PeftModel
@@ -127,7 +151,8 @@ class ClinicalGenerator:
                                                                is_trainable=False, use_safetensors=True)
                 self.model.eval()
             self.metadata.update({key: self.runtime.metadata[key] for key in
-                                  ("packages", "chat_template_sha256", "quantization", "dtype", "memory_bytes")})
+                                  ("packages", "chat_template_sha256", "quantization", "dtype")})
+            self.metadata["memory_bytes"] = self.model.get_memory_footprint()
             if self.device == "cuda":
                 self.metadata["hardware"] = self.runtime.metadata["hardware"]
             if adapter:
@@ -150,16 +175,18 @@ class ClinicalGenerator:
         import torch
 
         self.load()
-        inputs = self.tokenizer(render_prompt(self.tokenizer, row), return_tensors="pt", add_special_tokens=False)
+        inputs = encode_inference_prompt(self.tokenizer, row, self.max_input_tokens)
         prefix_length = inputs.input_ids.shape[1]
-        if prefix_length > GENERATION_SETTINGS["max_input_tokens"]:
-            raise ValueError("Clinical input exceeds the token budget")
         inputs = inputs.to(self.model.device)
+        if self.device == "cuda":
+            torch.cuda.synchronize()
         start = perf_counter()
         with torch.inference_mode():
             output = self.model.generate(**inputs, max_new_tokens=GENERATION_SETTINGS["max_new_tokens"], do_sample=False,
                                          pad_token_id=self.tokenizer.pad_token_id)
         generated = output[0, prefix_length:]
+        if self.device == "cuda":
+            torch.cuda.synchronize()
         elapsed = perf_counter() - start
         self.metadata.update(last_output_tokens=generated.numel(), last_generation_seconds=elapsed)
         if self.device == "cuda":
@@ -177,7 +204,7 @@ class ClinicalPreview:
     """Share one lazy offline adapter across guarded requests from the browser or CLI."""
 
     def __init__(self, adapter_path):
-        self.engine = ClinicalGenerator("adapter", adapter_path=adapter_path)
+        self.engine = ClinicalGenerator("adapter", adapter_path=adapter_path, max_input_tokens=PREVIEW_INPUT_TOKENS)
         self.lock = Lock()
 
     def __call__(self, task, text, selection):
@@ -204,22 +231,39 @@ class ClinicalPreview:
             try:
                 raw = self.engine(row)
                 candidate = parse_result(raw)
+            except ClinicalInputTooLong as exc:
+                result.update(status="invalid", output_method="input_limit", issues=[str(exc)])
+                return result
             except (ImportError, OSError, RuntimeError, ValueError) as exc:
                 result.update(candidate_status="unavailable", issues=[f"Local AI could not run. {exc}"])
                 return result
 
         result["candidate_status"] = candidate["status"]
         if candidate["status"] == "draft":
-            # Preserve medication spelling, units and instruction boundaries exactly in a rewrite.
-            matches = (candidate["output"] == reference if task == "rewrite"
-                       else normalized(candidate["output"]) == normalized(reference))
+            if task == "abbreviation":
+                matches = normalized(candidate["output"]) == normalized(reference)
+            elif selection == "en" and "\n" in reference:
+                # A space or a line break may separate two complete, punctuated instructions.
+                sentences = [re.escape(line) for line in reference.splitlines()]
+                matches = re.fullmatch(r"[ \t\r\n]+".join(sentences), candidate["output"]) is not None
+            else:
+                matches = candidate["output"] == reference
             if matches:
                 result.update(status="draft", output=candidate["output"], matched_rules=True, output_method="model")
                 return result
-        if (task == "rewrite" and selection == "bn" and isinstance(raw, str)
+            if (task == "rewrite" and selection == "en"
+                    and (candidate["output"] == text.strip()
+                         or rewrite_discharge(candidate["output"], "en")["output"] == reference)):
+                # Both full instructions yield the same supported plain-language rendering.
+                result.update(status="draft", output=reference, output_method="source_template")
+                return result
+        if (task == "rewrite" and isinstance(raw, str)
                 and parse_result(raw, allow_fence=True)["status"] != "needs_review"):
-            result.update(status="draft", output=reference, output_method="source_template")
-            return result
+            if selection == "bn":
+                result.update(status="draft", output=reference, output_method="source_template")
+                return result
+            # The browser can offer the same Quick rules result behind a separate, labeled action.
+            result["alternative_rules_draft"] = reference
         result["issues"] = ["The AI draft could not be verified against the original note. A clinician must review it."]
         return result
 

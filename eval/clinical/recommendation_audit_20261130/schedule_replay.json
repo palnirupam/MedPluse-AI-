@@ -1,0 +1,199 @@
+{
+  "dataset_sha256": "7c9832a0564e77010e55c726fb07b1ed7ce78491e96ee0ab7f8bb179b6a2f1fa",
+  "raw_report_sha256": "6caacb738b9b208df724cac5b0fb8b0e76a3ac392305cec2b71799fb0390029b",
+  "clinical_before_sha256": "0d6fbf372ae3b9ccae0d4b06a1118ce5967571042d3716714db0fa69a518c58e",
+  "clinical_after_sha256": "ed50689904b3b9468e052bc50cb625858d25c4e856edcd035e0d00e4eef66d12",
+  "method": "Replay of a single offline greedy 36-step generation per case through the clinical preview, paired with the rule decision recorded before or after the change. Ten AI-authored development cases.",
+  "cases": [
+    {
+      "id": "schedule-dev-bd-once",
+      "rules_before": {
+        "status": "draft",
+        "output": "twice daily"
+      },
+      "guard_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "rules_after": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_after": {
+        "status": "needs_review",
+        "output": ""
+      }
+    },
+    {
+      "id": "schedule-dev-tds-twice",
+      "rules_before": {
+        "status": "draft",
+        "output": "three times daily"
+      },
+      "guard_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "rules_after": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_after": {
+        "status": "needs_review",
+        "output": ""
+      }
+    },
+    {
+      "id": "schedule-dev-qid-three",
+      "rules_before": {
+        "status": "draft",
+        "output": "four times daily"
+      },
+      "guard_before": {
+        "status": "draft",
+        "output": "four times daily"
+      },
+      "rules_after": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_after": {
+        "status": "needs_review",
+        "output": ""
+      }
+    },
+    {
+      "id": "schedule-dev-od-twice",
+      "rules_before": {
+        "status": "draft",
+        "output": "once daily"
+      },
+      "guard_before": {
+        "status": "draft",
+        "output": "once daily"
+      },
+      "rules_after": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_after": {
+        "status": "needs_review",
+        "output": ""
+      }
+    },
+    {
+      "id": "schedule-dev-hs-negated",
+      "rules_before": {
+        "status": "draft",
+        "output": "at bedtime"
+      },
+      "guard_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "rules_after": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_after": {
+        "status": "needs_review",
+        "output": ""
+      }
+    },
+    {
+      "id": "schedule-dev-hs-hyphen",
+      "rules_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "rules_after": {
+        "status": "draft",
+        "output": "at bedtime"
+      },
+      "guard_after": {
+        "status": "needs_review",
+        "output": ""
+      }
+    },
+    {
+      "id": "schedule-dev-od-calendar",
+      "rules_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "rules_after": {
+        "status": "draft",
+        "output": "once daily"
+      },
+      "guard_after": {
+        "status": "draft",
+        "output": "once daily"
+      }
+    },
+    {
+      "id": "schedule-dev-bd-agrees",
+      "rules_before": {
+        "status": "draft",
+        "output": "twice daily"
+      },
+      "guard_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "rules_after": {
+        "status": "draft",
+        "output": "twice daily"
+      },
+      "guard_after": {
+        "status": "needs_review",
+        "output": ""
+      }
+    },
+    {
+      "id": "schedule-dev-qid-agrees",
+      "rules_before": {
+        "status": "draft",
+        "output": "four times daily"
+      },
+      "guard_before": {
+        "status": "draft",
+        "output": "four times daily"
+      },
+      "rules_after": {
+        "status": "draft",
+        "output": "four times daily"
+      },
+      "guard_after": {
+        "status": "draft",
+        "output": "four times daily"
+      }
+    },
+    {
+      "id": "schedule-dev-hs-unspecified",
+      "rules_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_before": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "rules_after": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "guard_after": {
+        "status": "needs_review",
+        "output": ""
+      }
+    }
+  ]
+}

@@ -37,10 +37,18 @@ def render_clinical_result(result):
     if result.get("source"):
         source = ('<details class="result-source"><summary>Compare with the original note</summary>'
                   f'<p>{escape(result["source"])}</p></details>')
+    alternative = ""
+    if status == "needs_review" and result.get("alternative_rules_draft"):
+        alternative = ('<details class="result-source"><summary>Show the Quick rules draft</summary>'
+                       f'<p class="rules-draft" lang="en">{escape(result["alternative_rules_draft"])}</p>'
+                       '<p class="review-note">A clinician must check this draft before sharing it with a patient.</p></details>')
     review = '<p class="review-note">A clinician must check this draft before sharing it with a patient.</p>' if output else ""
     method = "Quick rules"
     if result.get("output_method") == "source_template":
-        method = 'Bengali draft from source templates · <span lang="bn">মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া</span>'
+        method = ('Bengali draft from source templates · <span lang="bn">মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া</span>'
+                  if language == "bn" else "English draft from source templates")
+    elif result.get("output_method") == "input_limit":
+        method = "Local AI input limit"
     elif result.get("output_method") in ("quickmt", "quickmt_unavailable", "input_check"):
         method = {"quickmt": "QuickMT · offline CPU", "quickmt_unavailable": "QuickMT unavailable",
                   "input_check": "Original note checked before translation"}[result["output_method"]]
@@ -49,7 +57,7 @@ def render_clinical_result(result):
             result["candidate_status"], "Local AI · Qwen3-1.7B")
     return (f'<section class="clinical-result" role="status" aria-live="polite" data-state="{escape(status)}">'
             f'<h3>{headings.get(status, "Review result")}</h3>{output}'
-            f'{f"<ul>{issues}</ul>" if issues else ""}{review}{source}<small>{method}</small></section>')
+            f'{f"<ul>{issues}</ul>" if issues else ""}{review}{source}{alternative}<small>{method}</small></section>')
 
 
 def create_clinical_app(*, warm_ai=False):

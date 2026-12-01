@@ -65,6 +65,8 @@ def main():
     output_tokens = output.shape[1] - prompt_tokens
     assert output_tokens == 16
     report = {"model": model_id, "revision": revision, "adapter_kind": adapter["training_kind"] if adapter else None,
+              "adapter_weights_sha256": adapter["artifact_sha256"]["adapter_model.safetensors"] if adapter else None,
+              "parameter_count": model.get_nb_trainable_parameters()[1] if adapter else model.num_parameters(),
               "device": "cpu", "machine": platform.platform(), "cpu": platform.processor(),
               "torch_version": torch.__version__, "cpu_threads": torch.get_num_threads(),
               "weights": "bitsandbytes NF4 double-quant", "compute_dtype": "float32",

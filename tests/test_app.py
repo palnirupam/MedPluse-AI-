@@ -1,4 +1,5 @@
 import unittest
+from importlib import import_module
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -10,6 +11,8 @@ from demo import model_preview
 
 class DisplayTests(unittest.TestCase):
     def test_clinical_buttons_use_examples_and_withhold_uncertain_drafts(self):
+        # On CPython 3.10, Gradio's event-loop cleanup can re-enter this lazy FastAPI import.
+        import_module("pydantic.v1")
         demo = create_clinical_app()
         clicks = {demo.blocks[component_id].value: index
                   for index, callback in demo.fns.items()

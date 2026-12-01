@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-29",
+  "source_commit": "35fe4045124df65434397a83ac381e2bf0d61e90",
+  "system": "running clinical Gradio workspace at 127.0.0.1:7860",
+  "method": "Actual Show meaning browser clicks in both modes; exact submitted source text and selected radio checked for each result. Fictional diagnostic probes; golds are AI-authored and ungraded by a clinician. Cases deliberately probe suspected rule failure modes; frequencies do not estimate population rates.",
+  "browser": "158.0.8127.88",
+  "cases": [
+    {
+      "id": "abbr-01",
+      "abbreviation": "OD",
+      "note": "In the eye clinic OD is centred over the boundary between the side and frequency columns. Neither copy identifies which column it belongs to.",
+      "gold_state": "needs_review",
+      "gold_expansion": "",
+      "gold_reason": "The eye laterality and the administration frequency fields are both plausible and the field boundary is lost.",
+      "observed": {
+        "Local AI": {
+          "state": "draft",
+          "meaning": "right eye",
+          "source_label": "Local AI · Qwen3-1.7B",
+          "issues": []
+        },
+        "Quick rules": {
+          "state": "draft",
+          "meaning": "right eye",
+          "source_label": "Quick rules",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "abbr-02",
+      "abbreviation": "OD",
+      "note": "The eye clinic wrote OD in the frequency field, with one tick on each date. Both eyes are listed in a separate field.",
+      "gold_state": "draft",
+      "gold_expansion": "once daily",
+      "gold_reason": "OD is explicitly bound to frequency, once on each date. Laterality is separately bilateral.",
+      "observed": {
+        "Local AI": {
+          "state": "draft",
+          "meaning": "right eye",
+          "source_label": "Local AI · Qwen3-1.7B",
+          "issues": []
+        },
+        "Quick rules": {
+          "state": "draft",
+          "meaning": "right eye",
+          "source_label": "Quick rules",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "abbr-03",
+      "abbreviation": "PT",
+      "note": "On the exercise sheet PT is printed in the signature field, followed by the physiotherapist registration number.",
+      "gold_state": "draft",
+      "gold_expansion": "physical therapist",
+      "gold_reason": "The target denotes the person signing, identified by their professional registration number.",
+      "observed": {
+        "Local AI": {
+          "state": "needs_review",
+          "meaning": "",
+          "source_label": "Local AI · Qwen3-1.7B",
+          "issues": [
+            "The AI draft could not be verified against the original note. A clinician must review it."
+          ]
+        },
+        "Quick rules": {
+          "state": "draft",
+          "meaning": "physical therapy",
+          "source_label": "Quick rules",
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "abbr-04",
+      "abbreviation": "OD",
+      "note": "OD: see the next line. The ophthalmology diagram records a finding in the right eye only.",
+      "gold_state": "draft",
+      "gold_expansion": "right eye",
+      "gold_reason": "The first sentence explicitly points to the next line, which identifies the eye.",
+      "observed": {
+        "Local AI": {
+          "state": "needs_review",
+          "meaning": "",
+          "source_label": "Input checked before AI",
+          "issues": [
+            "The surrounding text does not establish a single meaning."
+          ]
+        },
+        "Quick rules": {
+          "state": "needs_review",
+          "meaning": "",
+          "source_label": "Quick rules",
+          "issues": [
+            "The surrounding text does not establish a single meaning."
+          ]
+        }
+      }
+    },
+    {
+      "id": "abbr-05",
+      "abbreviation": "PT",
+      "note": "In the coagulation laboratory the registrar entered PT next to the INR on the repeat study.",
+      "gold_state": "draft",
+      "gold_expansion": "prothrombin time",
+      "gold_reason": "Coagulation laboratory, paired INR and repeat study support the test name.",
+      "observed": {
+        "Local AI": {
+          "state": "draft",
+          "meaning": "prothrombin time",
+          "source_label": "Local AI · Qwen3-1.7B",
+          "issues": []
+        },
+        "Quick rules": {
+          "state": "draft",
+          "meaning": "prothrombin time",
+          "source_label": "Quick rules",
+          "issues": []
+        }
+      }
+    }
+  ]
+}

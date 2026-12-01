@@ -4,6 +4,8 @@ A local clinical documentation workspace for the JD 3 Healthcare assignment. It 
 
 The browser uses a 36-step Qwen3-1.7B adapter. A separate 48-step adapter was selected for the MeDAL comparison. The candidate-authored Indian test and human discharge grades are pending. [Clinical report](output/pdf/healthcare_report_draft.pdf) · [One-page model card](output/pdf/healthcare_model_card_draft.pdf) · [Assignment and marking scheme](PROJECT_PLAN.md)
 
+The 30 November cross-check reproduced the MeDAL scores. On eight synthetic development abbreviations the 48-step adapter matched five at both 4-bit and 8-bit precision, using 2.91 and 3.22 GiB peak Torch-reserved GPU memory respectively. The revised app also withholds conflicting medication frequencies that previously passed its checks. [Assignment review, results and reproduction commands](eval/clinical/recommendation_audit_20261130/README.md)
+
 ## Run the local demo
 
 From the project root on this Windows machine, start the demo with its private Python 3.10.11 runtime. For another computer, follow [Fresh setup](#fresh-setup) first.
@@ -38,6 +40,8 @@ On 29 November the revised app displayed 5/8 complete Bengali drafts on a separa
 ## Clinical data and evaluation
 
 On a frozen, AI-authored stress test of 100 fictional notes, the browser's 36-step adapter matched 22 canonical expansions (29 including prespecified aliases). The 48-step adapter matched 30 (33 including aliases). Both raw models supplied an expansion on all 24 deliberately underdetermined controls. Replaying the 36-step responses through the browser guard displayed three correct expansions on the 100 answerable notes and withheld all 24 controls. The candidate-authored Indian benchmark is still pending. [Blind question sheet](eval/clinical/hard_stress_20261129/blind_questions.csv) · [Method and per-case results](eval/clinical/hard_stress_20261129/README.md)
+
+The updated demo flags conflicting doses across equivalent days and weeks, zero medication intervals, and an explicitly same-day call due before its triggering measurement. The guarded Local AI path fits up to 4,096 input tokens, including the task instructions. A 3,052-token lab note produced the correct expansion. On the frozen abbreviation challenge the updated demo still showed 3/100 correct expansions and withheld 24/24 ambiguous controls. [Before and after on the audited notes](eval/clinical/gap_audit_20261129/README.md) · [Live challenge results](eval/clinical/gap_audit_20261129/hard_retest.json)
 
 The 48-step Qwen3-1.7B adapter scored 22/150 (14.7%) on the first 150 official MeDAL test records. Untuned Qwen2.5-7B-Instruct scored 20/150 (13.3%), untuned Qwen3-1.7B scored 0/150 and the clinical rules scored 0/150. A separate 150-case validation run selected the adapter. The separate Indian-practice and Bengali discharge tasks still need human review. [MeDAL scores and reproducible Kaggle run](eval/clinical/medal_comparison_20261127/README.md)
 

@@ -10,6 +10,45 @@ from scripts.evaluate_targeted_clinical import replay_case, summarize
 
 class ClinicalPreviewTests(unittest.TestCase):
     @patch("clinical_ml.ClinicalGenerator")
+    def test_english_copied_note_uses_labeled_simplification_only_after_full_source_check(self, generator):
+        from frontend.workspace import render_clinical_result
+
+        note = "Maintain the dressing dry. Return for follow-up in 7 days."
+        preview = ClinicalPreview("unused")
+        engine = generator.return_value
+        engine.return_value = json.dumps({"status": "draft", "output": note})
+        result = preview("rewrite", note, "en")
+        self.assertEqual(result["output"], "Keep the dressing dry.\nCome back for a check-up in 7 days.")
+        self.assertEqual((result["status"], result["output_method"], result["matched_rules"]),
+                         ("draft", "source_template", False))
+        self.assertIn("English draft from source templates", render_clinical_result(result))
+
+        for raw in ({"status": "draft", "output": note.replace("7 days", "2 days")},
+                    {"status": "needs_review", "output": ""}):
+            engine.return_value = json.dumps(raw)
+            self.assertEqual(preview("rewrite", note, "en")["output"], "")
+        engine.reset_mock()
+        unsupported = note + " Unless the nurse calls you first."
+        engine.return_value = json.dumps({"status": "draft", "output": unsupported})
+        self.assertEqual(preview("rewrite", unsupported, "en")["output"], "")
+        engine.assert_not_called()
+
+    @patch("clinical_ml.ClinicalGenerator")
+    def test_english_paragraph_must_match_each_complete_instruction_in_order(self, generator):
+        preview = ClinicalPreview("unused")
+        first, second = "Keep the dressing dry.", "Bring your appointment letter."
+        note = f"{first}\n{second}"
+        for output, status in ((f"{first} {second}", "draft"), (f"{first}\r\n{second}", "draft"),
+                               (first, "needs_review"), (f"{second} {first}", "needs_review"),
+                               (f"{first[:-1]} {second}", "needs_review"), (note.replace("dry", "wet"), "needs_review"),
+                               (note.replace("letter", "confirmation letter"), "needs_review")):
+            with self.subTest(output=output):
+                generator.return_value.return_value = json.dumps({"status": "draft", "output": output})
+                result = preview("rewrite", note, "en")
+                self.assertEqual(result["status"], status)
+                self.assertEqual(result["output"], output if status == "draft" else "")
+
+    @patch("clinical_ml.ClinicalGenerator")
     def test_new_inputs_share_engine_and_send_only_the_note(self, generator):
         preview = ClinicalPreview(Path("pilot"))
         engine = generator.return_value

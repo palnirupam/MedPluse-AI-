@@ -1,0 +1,30 @@
+{
+  "mode": "Local AI",
+  "transport": "Two Create draft clicks in the visible Chrome tab on the local MedPulse server. Verified the textbox and opened source echo in both languages.",
+  "note": "Take Azithromycin 500mg tablet once daily for 3 days. Keep the surgical wound clean and dry. Return to the hospital immediately if you experience high fever, severe pain, or swelling.",
+  "previous_result": "Clinician review needed for each of the three source instructions in both languages; Input checked before AI.",
+  "results": [
+    {
+      "language": "English",
+      "exactInput": true,
+      "sourceVerified": true,
+      "status": "draft",
+      "output": [
+        "Take Azithromycin 500mg tablet once daily for 3 days.\nKeep the surgical wound clean and dry.\nGo back to the hospital right away if you have high fever, severe pain, or swelling."
+      ],
+      "method": "English draft from source templates",
+      "issues": []
+    },
+    {
+      "language": "বাংলা",
+      "exactInput": true,
+      "sourceVerified": true,
+      "status": "draft",
+      "output": [
+        "Azithromycin 500mg-এর ট্যাবলেট দিনে একবার 3 দিন ধরে নিন।\nঅস্ত্রোপচারের ক্ষতটি পরিষ্কার ও শুকনো রাখুন।\nউচ্চ জ্বর, তীব্র ব্যথা বা ফোলা হলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।"
+      ],
+      "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+      "issues": []
+    }
+  ]
+}

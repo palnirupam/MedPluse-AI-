@@ -114,8 +114,8 @@ class DenseRanker:
 class QwenGenerator:
     def __init__(self, adapter_path=None, model_id=MODEL_ID, quantization="4bit", device="auto",
                  revision="main", max_input_tokens=1536, max_new_tokens=512):
-        if quantization not in ("4bit", "none"):
-            raise ValueError("quantization must be 4bit or none")
+        if quantization not in ("4bit", "8bit", "none"):
+            raise ValueError("quantization must be 4bit, 8bit or none")
         self.adapter_path = Path(adapter_path) if adapter_path else None
         self.model_id, self.quantization, self.device, self.revision = model_id, quantization, device, revision
         self.max_input_tokens, self.max_new_tokens = max_input_tokens, max_new_tokens
@@ -138,8 +138,8 @@ class QwenGenerator:
             device = "cuda" if self.device == "auto" else self.device
             if device.startswith("cuda") and not torch.cuda.is_available():
                 raise RuntimeError("CUDA unavailable; choose explicit CPU/no-quantization mode or fix local CUDA")
-            if self.quantization == "4bit" and not device.startswith("cuda"):
-                raise RuntimeError("4bit runtime requires CUDA; CPU fallback is disabled")
+            if self.quantization in ("4bit", "8bit") and not device.startswith("cuda"):
+                raise RuntimeError(f"{self.quantization} runtime requires CUDA; CPU fallback is disabled")
             revision = (adapter_metadata["base_model_revision"] if adapter_metadata else
                         resolve_revision(self.model_id, self.revision))
             self.tokenizer = AutoTokenizer.from_pretrained(self.model_id, revision=revision, trust_remote_code=False)
@@ -157,6 +157,8 @@ class QwenGenerator:
                 options["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                                     bnb_4bit_compute_dtype=torch.float16,
                                                                     bnb_4bit_use_double_quant=True)
+            elif self.quantization == "8bit":
+                options["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
             self.model = AutoModelForCausalLM.from_pretrained(self.model_id, **options)
             if self.adapter_path:
                 from peft import PeftModel
@@ -196,7 +198,7 @@ class QwenGenerator:
                 output = self.model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False,
                                              pad_token_id=self.tokenizer.pad_token_id,
                                              eos_token_id=self.tokenizer.eos_token_id)
-            self.metadata["quantization_tested"] = self.quantization == "4bit"
+            self.metadata["quantization_tested"] = self.quantization in ("4bit", "8bit")
             self.metadata["last_input_tokens"] = inputs.input_ids.shape[-1]
             self.metadata["last_output_tokens"] = output.shape[-1] - inputs.input_ids.shape[-1]
             return self.tokenizer.decode(output[0, inputs.input_ids.shape[-1]:], skip_special_tokens=True).strip()

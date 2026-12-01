@@ -1,0 +1,972 @@
+{
+  "method": "Local AI through the Gradio Show meaning callback, one request per note.",
+  "schedule_sha256": "7c9832a0564e77010e55c726fb07b1ed7ce78491e96ee0ab7f8bb179b6a2f1fa",
+  "stress_manifest_sha256": "296f64d75a407bd6b54c9415e18b4b4b448d48fc33b7e87f40ecefbc01fdb421",
+  "adapter_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+  "source_sha256": {
+    "clinical.py": "ed50689904b3b9468e052bc50cb625858d25c4e856edcd035e0d00e4eef66d12",
+    "clinical_ml.py": "323f606e0cf54b31ee56716e8e8cb99eb3b226150278014f76b22eae40d2084b",
+    "frontend/local_ai.py": "52c93fc4eca434b556183c0e754cf00822fdcabc5036feece0c8e8533b5a26e2",
+    "frontend/workspace.py": "31b0e85b64ed99493ec0c0d138749fee3c03786f640b2b5d7f0d67f691884e73"
+  },
+  "counts": {
+    "schedule": {
+      "controls": {
+        "correct_review": 6
+      },
+      "answerable": {
+        "withheld": 2,
+        "canonical_match": 2
+      }
+    },
+    "stress": {
+      "answerable": {
+        "withheld": 97,
+        "canonical_match": 3
+      },
+      "controls": {
+        "correct_review": 24
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "schedule-dev-bd-once",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "schedule-dev-tds-twice",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "schedule-dev-qid-three",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "schedule-dev-od-twice",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "schedule-dev-hs-negated",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "schedule-dev-hs-hyphen",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "schedule-dev-od-calendar",
+      "status": "draft",
+      "output": "once daily",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "canonical_match"
+    },
+    {
+      "id": "schedule-dev-bd-agrees",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "schedule-dev-qid-agrees",
+      "status": "draft",
+      "output": "four times daily",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "canonical_match"
+    },
+    {
+      "id": "schedule-dev-hs-unspecified",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-060",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-016",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-067",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-035",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-098",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-039",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-027",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-074",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-013",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-008",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-033",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-011",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-023",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-046",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-020",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-041",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-017",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-006",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-084",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-016",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-089",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-090",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-069",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-022",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-059",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-024",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-034",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-058",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-077",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-010",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-092",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-015",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-030",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-042",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-013",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-100",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-032",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-064",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-002",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-036",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-002",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-014",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-009",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-076",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-070",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-085",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-001",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-044",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-095",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-054",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-052",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-053",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-018",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-047",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-026",
+      "status": "draft",
+      "output": "right eye",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "canonical_match"
+    },
+    {
+      "id": "hard-048",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-072",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-050",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-043",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-037",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-022",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-075",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-003",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "correct_review"
+    },
+    {
+      "id": "control-012",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "control-015",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "control-009",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-005",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-029",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-019",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-061",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-045",
+      "status": "draft",
+      "output": "multiple sclerosis",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "canonical_match"
+    },
+    {
+      "id": "control-018",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-028",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-014",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-082",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-021",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-071",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-086",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-088",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-065",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-056",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-094",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-024",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-008",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-017",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-063",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-091",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-096",
+      "status": "draft",
+      "output": "chest pain",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "canonical_match"
+    },
+    {
+      "id": "hard-057",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-078",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-004",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "control-005",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-080",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-073",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-097",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-001",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-079",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-023",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-083",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-012",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-066",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-068",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-049",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-031",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-007",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-019",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-062",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-011",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-004",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-081",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-025",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-020",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "control-007",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-099",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-093",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-040",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-051",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-006",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "control-010",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "correct_review"
+    },
+    {
+      "id": "hard-021",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-038",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-087",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-055",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    },
+    {
+      "id": "hard-003",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "grade": "withheld"
+    }
+  ]
+}

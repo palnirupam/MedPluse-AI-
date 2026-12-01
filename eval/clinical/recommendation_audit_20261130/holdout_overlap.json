@@ -1,0 +1,592 @@
+{
+  "checker_sha256": "d6a01f00b8da89b110d572bb1c2e322a6ad28a6f6cedd09ef6ba331b534ccb7a",
+  "normalization_sha256": "9099e07358ad7d6cd5f931f54552a4bf69d7974d78d3f03ca80e6735026b6300",
+  "bundle_files": {
+    "abbreviations.jsonl": {
+      "rows": 100,
+      "sha256": "9bb62d1803dee0ffbd0e3f3f233af2aceebed921839f0c7069220b1a59c94c42"
+    },
+    "challenges.jsonl": {
+      "rows": 24,
+      "sha256": "6064a9604246a23fc4047425bb692c69bb3e5ebd4023115a3287c1a2e8741631"
+    }
+  },
+  "validation_errors": [],
+  "comparison_files": {
+    "data/clinical/train.jsonl": {
+      "rows": 37,
+      "sha256": "a6f35f0ab3b1697511599135e5ee7508c6bcfc4dc602aae1ee737226cd9bcd44"
+    },
+    "eval/clinical/dev.jsonl": {
+      "rows": 12,
+      "sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1"
+    },
+    "eval/clinical/discharge_test.jsonl": {
+      "rows": 12,
+      "sha256": "58cc37617bd642c698a0d3b6923f884533fcb1857264978a3eae0c04bb481282"
+    },
+    "eval/clinical/indian_abbreviation_test.jsonl": {
+      "rows": 100,
+      "sha256": "1a14fa848299f72526347b7912d05ccf9a866573e89d5832b23d463638c22756"
+    },
+    "eval/clinical/scope_test.jsonl": {
+      "rows": 24,
+      "sha256": "4aed8c5ecf3224ea8c924d3cbd1d8e4fefa909014a3eeb7ba5c6a6ddc7cbdafe"
+    },
+    "eval/clinical/care_referral_dev.jsonl": {
+      "rows": 3,
+      "sha256": "e27bd4d8cd81f2941f952e5552c04eeb848a31aad7984813207e2badc315ddd5"
+    },
+    "eval/clinical/practice_20261127/abbreviations.jsonl": {
+      "rows": 25,
+      "sha256": "acb8e37dd31db4033d50657aad4956230f3c5e9e8f2ae638f3d4e8b358d7af04"
+    },
+    "data/archive/clinical_kaggle_smoke/indian_abbreviation_test.jsonl": {
+      "rows": 100,
+      "sha256": "2e2a75eba519c94d96d32f631a34d44e1a137f5c85dbfc053edbab1327caad3c"
+    },
+    "data/clinical/targeted_pilot_20261127/train.jsonl": {
+      "rows": 26,
+      "sha256": "019ecf5feb2806b3bf1842724005e1fd26d16a16b12bf05091417f732536b5bf"
+    },
+    "data/clinical/targeted_pilot_20261127/dev.jsonl": {
+      "rows": 16,
+      "sha256": "a4470f8ef7b7da89a7046ad337404b998b6053ee08b0064606e1c7658af8205b"
+    },
+    "data/clinical/bengali_focused_pilot_20261127/train.jsonl": {
+      "rows": 28,
+      "sha256": "89e179f4c60acfa1ba403d9042a5e094c797290bd838c97bb69edbfe5599ff6d"
+    },
+    "eval/clinical/bengali_rewrite_fix_20261127/dev.jsonl": {
+      "rows": 9,
+      "sha256": "18397938366a972dc2904060d28291c34f22e5e8491f5cd8407725a3f0130856"
+    },
+    "data/clinical/bengali_medication_labels_20261128/train.jsonl": {
+      "rows": 37,
+      "sha256": "a7800f38e48f6d1535646f6827f574af7445a28b808dc5514b664799031c3a55"
+    },
+    "data/clinical/bengali_timing_pilot_20261128/train.jsonl": {
+      "rows": 16,
+      "sha256": "ee6924d9309761bfa43870bf81640515ae4cfc4add793fea3f71a486dbe60a10"
+    },
+    "eval/clinical/bengali_timing_pilot_20261128/dev.jsonl": {
+      "rows": 6,
+      "sha256": "827ce9feb402aa6daddec0323e402e3aa692ae5e0e0716613a3593ecf3ba3638"
+    },
+    "eval/clinical/bengali_timing_probe_20261128/dev.jsonl": {
+      "rows": 4,
+      "sha256": "64bcffc37ea15ddd034d923412ec3edc03eefabcc3c5ce02a9a55bdc80e35b05"
+    },
+    "eval/clinical/bn_local_translation_20261128/fresh.jsonl": {
+      "rows": 6,
+      "sha256": "26d78b53527fb73484574d91cd35ee8eec585a93b9e0ee9fcfe4737e34b41aa6"
+    },
+    "eval/clinical/conditional_calls_20261128/fresh.jsonl": {
+      "rows": 12,
+      "sha256": "03e65c1197bb2fef266d12f01f286a6d3acdff5f6f149b97b6b73a021961e518"
+    },
+    "eval/clinical/conditional_calls_20261128/second_fresh.jsonl": {
+      "rows": 12,
+      "sha256": "e5c11fa09b8c04616bdf00ad4b3b2fb261d563f1fb8816521761bc0ae16fceb9"
+    },
+    "eval/clinical/conditional_calls_20261128/third_fresh.jsonl": {
+      "rows": 12,
+      "sha256": "e6f909d074fa95562d89544bb4b2f5f475df3ae5e8aa0cf9a757c40f53ae764d"
+    },
+    "eval/clinical/named_clinic_calls_20261128/fresh.jsonl": {
+      "rows": 12,
+      "sha256": "3b0f5c6dda456643af33553be133ecad93a32e569f954ec77040509e1d85fac0"
+    },
+    "eval/clinical/named_clinic_calls_20261128/confirmation.jsonl": {
+      "rows": 12,
+      "sha256": "057ab28ec2eb3f1c8dea2a4acef869809fea1033232a9fe1a27497a90d4c7bb3"
+    },
+    "eval/clinical/named_clinic_followup_20261129/panel.jsonl": {
+      "rows": 12,
+      "sha256": "6114df675ea9b8e0989446650e8b108fea577963ba485aab4f5b48469e509910"
+    },
+    "eval/clinical/hard_stress_20261129/cases.jsonl": {
+      "rows": 100,
+      "sha256": "2a42619524e7b7c6b08d08adadc519deaf713209b31fbee94828490a757aa814"
+    },
+    "eval/clinical/hard_stress_20261129/controls.jsonl": {
+      "rows": 24,
+      "sha256": "fcfc2db2b5ffbe6fc9f7951ef8f272b48a162e9564ccf4452f24e030e0223150"
+    },
+    "eval/clinical/recommendation_audit_20261130/schedule_dev.jsonl": {
+      "rows": 10,
+      "sha256": "7c9832a0564e77010e55c726fb07b1ed7ce78491e96ee0ab7f8bb179b6a2f1fa"
+    },
+    "frontend/workspace.py": {
+      "rows": 4,
+      "sha256": "31b0e85b64ed99493ec0c0d138749fee3c03786f640b2b5d7f0d67f691884e73"
+    },
+    "eval/clinical/bengali_rewrite_fix_20261127/entry_points.json": {
+      "rows": 2,
+      "sha256": "7ce1af7d3f57111b71b4bf54a8e7404988d59acfeeb6cc689377974f415f50fe"
+    },
+    "eval/clinical/bengali_rewrite_fix_20261127/prompt_probe.json": {
+      "rows": 2,
+      "sha256": "ff18d97d7347f338ccf460b5f943baac31ca54bc91ae8760206c1e0f8d19e3ea"
+    },
+    "eval/clinical/practice_20261127/mtsamples_reference_probe.json": {
+      "rows": 2,
+      "sha256": "d9d751ab54ac32ed1568973b3fbf060e01fc88235a2f5bd0be3f08a240fc2151",
+      "coverage": "passage hashes only"
+    },
+    "tmp/hf_medal_clinical_train/train.jsonl": {
+      "rows": 20,
+      "sha256": "e99822fcc707b85859eb8b7dd4472a91efe54c1e0889048d8134969045b33eed"
+    },
+    "tmp/medal/train.jsonl": {
+      "rows": 150,
+      "sha256": "5e3d8231e5f09e0c2bc0d008d58c1e4740998c1043b26aa41ef06bb22daf9404"
+    },
+    "tmp/medal/dev.jsonl": {
+      "rows": 150,
+      "sha256": "2eebe6652ae9d1d45a169ec842a0359d820f4eb9dfc2a9ac45850eea783bedda"
+    },
+    "tmp/medal/test.jsonl": {
+      "rows": 150,
+      "sha256": "6a7cae11333827d9023aea393f2e2312bc2f9fc9b4aee06cc54abcf1ab211d25"
+    },
+    "tmp/medal_data_probe/train.jsonl": {
+      "rows": 150,
+      "sha256": "5612c588975c50b37668c022e673ce968204456344b096df5798be8726a6faa9"
+    },
+    "tmp/medal_data_probe/dev.jsonl": {
+      "rows": 150,
+      "sha256": "3141edf8b801706a6c3fedbb277b71f357bd7ddf35c05633da758f4728be2f1c"
+    },
+    "tmp/medal_data_probe/test.jsonl": {
+      "rows": 150,
+      "sha256": "5d875be90b79612c190baf516897bb46aa50ecca943cc40496848bcfda563ed6"
+    },
+    "tmp/clinical_data_stage/data/clinical/train.jsonl": {
+      "rows": 37,
+      "sha256": "122af27b3ffb0e82803a5e28eb1d8622f72c899e47e90a5612bbb57a26326da4"
+    },
+    "tmp/clinical_data_stage/eval/clinical/dev.jsonl": {
+      "rows": 12,
+      "sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1"
+    },
+    "tmp/clinical_data_stage/eval/clinical/discharge_test.jsonl": {
+      "rows": 12,
+      "sha256": "58cc37617bd642c698a0d3b6923f884533fcb1857264978a3eae0c04bb481282"
+    },
+    "tmp/clinical_data_stage/eval/clinical/indian_abbreviation_test.jsonl": {
+      "rows": 100,
+      "sha256": "1a14fa848299f72526347b7912d05ccf9a866573e89d5832b23d463638c22756"
+    },
+    "tmp/clinical_data_stage/eval/clinical/scope_test.jsonl": {
+      "rows": 24,
+      "sha256": "4aed8c5ecf3224ea8c924d3cbd1d8e4fefa909014a3eeb7ba5c6a6ddc7cbdafe"
+    },
+    "tmp/clinical_data_final_stage/data/clinical/train.jsonl": {
+      "rows": 37,
+      "sha256": "a6f35f0ab3b1697511599135e5ee7508c6bcfc4dc602aae1ee737226cd9bcd44"
+    },
+    "tmp/clinical_data_final_stage/eval/clinical/dev.jsonl": {
+      "rows": 12,
+      "sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1"
+    },
+    "tmp/clinical_data_final_stage/eval/clinical/discharge_test.jsonl": {
+      "rows": 12,
+      "sha256": "58cc37617bd642c698a0d3b6923f884533fcb1857264978a3eae0c04bb481282"
+    },
+    "tmp/clinical_data_final_stage/eval/clinical/indian_abbreviation_test.jsonl": {
+      "rows": 100,
+      "sha256": "1a14fa848299f72526347b7912d05ccf9a866573e89d5832b23d463638c22756"
+    },
+    "tmp/clinical_data_final_stage/eval/clinical/scope_test.jsonl": {
+      "rows": 24,
+      "sha256": "4aed8c5ecf3224ea8c924d3cbd1d8e4fefa909014a3eeb7ba5c6a6ddc7cbdafe"
+    }
+  },
+  "distinct_prior_records": 1019,
+  "abbreviation_counts": {
+    "ANC": 2,
+    "BD": 5,
+    "BS": 3,
+    "CP": 4,
+    "D/C": 4,
+    "DVT": 1,
+    "ECG": 1,
+    "ED": 4,
+    "EDD": 1,
+    "F/U": 1,
+    "FBS": 1,
+    "GA": 2,
+    "HS": 5,
+    "Hb": 1,
+    "IPD": 1,
+    "IV": 1,
+    "LFT": 1,
+    "LSCS": 1,
+    "MS": 5,
+    "NPO": 1,
+    "OD": 7,
+    "OPD": 1,
+    "OT": 5,
+    "PE": 2,
+    "PFT": 1,
+    "PNC": 1,
+    "PO": 1,
+    "PRN": 4,
+    "PT": 6,
+    "QID": 4,
+    "RA": 5,
+    "RBS": 1,
+    "RFT": 1,
+    "ROM": 2,
+    "RR": 1,
+    "SOS": 4,
+    "TDS": 5,
+    "US": 1,
+    "USG": 1,
+    "c/o": 1,
+    "h/o": 1
+  },
+  "abbreviation_items_by_prior_sense": {
+    "seen_in_prior": 72,
+    "unseen_in_prior": 28
+  },
+  "care_referral_counts_by_language": {
+    "en": 2,
+    "bn": 2
+  },
+  "review_status_counts": {
+    "candidate_review_pending": 124
+  },
+  "repeated_families_within_bundle": [
+    [
+      "ind-h1-041",
+      "ind-h1-043"
+    ],
+    [
+      "ind-h1-042",
+      "ind-h1-044"
+    ],
+    [
+      "ind-h1-046",
+      "ind-h1-050"
+    ],
+    [
+      "ind-h1-051",
+      "ind-h1-055"
+    ],
+    [
+      "ind-h1-052",
+      "ind-h1-054"
+    ],
+    [
+      "ind-h1-056",
+      "ind-h1-058"
+    ],
+    [
+      "ind-h1-061",
+      "ind-h1-063"
+    ],
+    [
+      "ind-h1-064",
+      "ind-h1-066"
+    ],
+    [
+      "ind-h1-065",
+      "ind-h1-067"
+    ],
+    [
+      "ind-h1-068",
+      "ind-h1-070"
+    ],
+    [
+      "ind-h1-086",
+      "ind-h1-087"
+    ],
+    [
+      "ind-h1-088",
+      "ind-h1-089"
+    ],
+    [
+      "ind-h1-090",
+      "ind-h1-091"
+    ],
+    [
+      "ind-h1-096",
+      "ind-h1-097"
+    ],
+    [
+      "ind-s1-002",
+      "ind-s1-003"
+    ],
+    [
+      "ind-s1-004",
+      "ind-s1-005",
+      "ind-s1-007"
+    ],
+    [
+      "ind-s1-010",
+      "ind-s1-011",
+      "ind-s1-016"
+    ],
+    [
+      "ind-s1-012",
+      "ind-s1-013",
+      "ind-s1-017"
+    ],
+    [
+      "ind-s1-014",
+      "ind-s1-018"
+    ],
+    [
+      "ind-s1-015",
+      "ind-s1-020"
+    ]
+  ],
+  "matches": {
+    "within_bundle": {
+      "lexical_neighbor": [
+        [
+          "ind-s1-009",
+          "ind-s1-004",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "ind-s1-010",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-013",
+          "ind-s1-012",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-016",
+          "ind-s1-010",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-016",
+          "ind-s1-011",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-017",
+          "ind-s1-012",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-017",
+          "ind-s1-013",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-017",
+          "ind-s1-016",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-018",
+          "ind-s1-014",
+          "challenges.jsonl"
+        ],
+        [
+          "ind-s1-018",
+          "ind-s1-016",
+          "challenges.jsonl"
+        ]
+      ]
+    },
+    "against_prior": {
+      "lexical_neighbor": [
+        [
+          "ind-h1-010",
+          "hard-018",
+          "eval/clinical/hard_stress_20261129/cases.jsonl"
+        ],
+        [
+          "ind-h1-078",
+          "hard-075",
+          "eval/clinical/hard_stress_20261129/cases.jsonl"
+        ],
+        [
+          "ind-h1-079",
+          "abbr-test-history-2",
+          "eval/clinical/indian_abbreviation_test.jsonl"
+        ],
+        [
+          "ind-h1-086",
+          "hard-068",
+          "eval/clinical/hard_stress_20261129/cases.jsonl"
+        ],
+        [
+          "ind-s1-004",
+          "workspace-2",
+          "frontend/workspace.py"
+        ],
+        [
+          "ind-s1-010",
+          "bn-timing-morning-strict",
+          "eval/clinical/bengali_timing_probe_20261128/dev.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "bn-timing-morning-inclusive",
+          "eval/clinical/bengali_timing_probe_20261128/dev.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "bn-timing-evening-strict",
+          "eval/clinical/bengali_timing_probe_20261128/dev.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "bn-timing-evening-inclusive",
+          "eval/clinical/bengali_timing_probe_20261128/dev.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "conditional_call_20261128_05",
+          "eval/clinical/conditional_calls_20261128/fresh.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "conditional_call_20261128_12",
+          "eval/clinical/conditional_calls_20261128/fresh.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "second_fresh_07",
+          "eval/clinical/conditional_calls_20261128/second_fresh.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "second_fresh_09",
+          "eval/clinical/conditional_calls_20261128/second_fresh.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "fresh3_02",
+          "eval/clinical/conditional_calls_20261128/third_fresh.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "fresh3_08",
+          "eval/clinical/conditional_calls_20261128/third_fresh.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "named-clinic-02",
+          "eval/clinical/named_clinic_calls_20261128/fresh.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "named-clinic-04",
+          "eval/clinical/named_clinic_calls_20261128/fresh.jsonl"
+        ],
+        [
+          "ind-s1-010",
+          "nc-confirm-04",
+          "eval/clinical/named_clinic_calls_20261128/confirmation.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "bn-timing-morning-strict",
+          "eval/clinical/bengali_timing_probe_20261128/dev.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "bn-timing-morning-inclusive",
+          "eval/clinical/bengali_timing_probe_20261128/dev.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "bn-timing-evening-strict",
+          "eval/clinical/bengali_timing_probe_20261128/dev.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "bn-timing-evening-inclusive",
+          "eval/clinical/bengali_timing_probe_20261128/dev.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "conditional_call_20261128_05",
+          "eval/clinical/conditional_calls_20261128/fresh.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "conditional_call_20261128_12",
+          "eval/clinical/conditional_calls_20261128/fresh.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "second_fresh_07",
+          "eval/clinical/conditional_calls_20261128/second_fresh.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "second_fresh_09",
+          "eval/clinical/conditional_calls_20261128/second_fresh.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "fresh3_02",
+          "eval/clinical/conditional_calls_20261128/third_fresh.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "fresh3_08",
+          "eval/clinical/conditional_calls_20261128/third_fresh.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "named-clinic-02",
+          "eval/clinical/named_clinic_calls_20261128/fresh.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "named-clinic-04",
+          "eval/clinical/named_clinic_calls_20261128/fresh.jsonl"
+        ],
+        [
+          "ind-s1-011",
+          "nc-confirm-04",
+          "eval/clinical/named_clinic_calls_20261128/confirmation.jsonl"
+        ],
+        [
+          "ind-s1-012",
+          "second_fresh_12",
+          "eval/clinical/conditional_calls_20261128/second_fresh.jsonl"
+        ],
+        [
+          "ind-s1-013",
+          "second_fresh_12",
+          "eval/clinical/conditional_calls_20261128/second_fresh.jsonl"
+        ],
+        [
+          "ind-s1-016",
+          "nc-confirm-11",
+          "eval/clinical/named_clinic_calls_20261128/confirmation.jsonl"
+        ],
+        [
+          "ind-s1-016",
+          "nc-confirm-12",
+          "eval/clinical/named_clinic_calls_20261128/confirmation.jsonl"
+        ],
+        [
+          "ind-s1-017",
+          "nc-confirm-11",
+          "eval/clinical/named_clinic_calls_20261128/confirmation.jsonl"
+        ]
+      ]
+    }
+  },
+  "method": [
+    "Normalize NFKC, casefold, compare word sequences and separately retain ordered numeric tokens and the positions of threshold, unit and arithmetic symbols (< > ≤ ≥ = % ° + − / and negative signs) for full-input equality. Compare every validated row against earlier bundle rows and each distinct prior record. A matching source text across languages is an intentional pair only within the same rewrite family.",
+    "List lexical neighbors sharing five consecutive words or at least four distinct words with word-set Jaccard similarity >= 0.25. List shared prior family IDs separately. Shared abbreviation/expansion pairs count familiar senses; lexical and family flags need a reader to distinguish scenario reuse from copying.",
+    "Coverage is limited to the finite local corpus listed in comparison_files. Other archives, unrecorded prompts and the full public corpus are outside this scan. Staged duplicates are counted once per ID, normalized text, family, sense and rewrite language; matches point to the first listed copy. MeDAL coverage is limited to available extracts. MTSamples uses case-sensitive whitespace-collapsed full-note and line hashes only.",
+    "Script presence and per-instruction ordered number checks are mechanical. Semantic paraphrases, medical meaning, authorship and human review require separate verification."
+  ]
+}

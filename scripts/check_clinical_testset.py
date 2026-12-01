@@ -5,7 +5,6 @@ import hashlib
 import json
 import re
 import sys
-import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -15,6 +14,8 @@ sys.path.insert(0, str(ROOT))
 
 from clinical_ml import expected_result, number_tokens
 from frontend.workspace import ABBREVIATION_EXAMPLES, DISCHARGE_EXAMPLE
+from scripts.build_clinical_datasets import clinical_input_key
+from scripts.build_clinical_datasets import clinical_words as tokens
 from scripts.build_datasets import read_jsonl
 from train import file_hash
 
@@ -26,18 +27,19 @@ PRIMARY = (
     "data/archive/clinical_kaggle_smoke/indian_abbreviation_test.jsonl",
     "data/clinical/targeted_pilot_20261127/train.jsonl", "data/clinical/targeted_pilot_20261127/dev.jsonl",
     "data/clinical/bengali_focused_pilot_20261127/train.jsonl", "eval/clinical/bengali_rewrite_fix_20261127/dev.jsonl",
+    "data/clinical/bengali_medication_labels_20261128/train.jsonl", "data/clinical/bengali_timing_pilot_20261128/train.jsonl",
+    "eval/clinical/bengali_timing_pilot_20261128/dev.jsonl", "eval/clinical/bengali_timing_probe_20261128/dev.jsonl",
+    "eval/clinical/bn_local_translation_20261128/fresh.jsonl", "eval/clinical/conditional_calls_20261128/fresh.jsonl",
+    "eval/clinical/conditional_calls_20261128/second_fresh.jsonl", "eval/clinical/conditional_calls_20261128/third_fresh.jsonl",
+    "eval/clinical/named_clinic_calls_20261128/fresh.jsonl", "eval/clinical/named_clinic_calls_20261128/confirmation.jsonl",
+    "eval/clinical/named_clinic_followup_20261129/panel.jsonl", "eval/clinical/hard_stress_20261129/cases.jsonl",
+    "eval/clinical/hard_stress_20261129/controls.jsonl", "eval/clinical/recommendation_audit_20261130/schedule_dev.jsonl",
 )
 PROBES = "eval/clinical/bengali_rewrite_fix_20261127/"
 MTSAMPLES = "eval/clinical/practice_20261127/mtsamples_reference_probe.json"
-CLINICAL_TOKEN = re.compile(r"(\d+(?:[.,:/-]\d+)*|[<>≤≥=%°+−/]|-(?=\d))")
 LOCAL = ("tmp/hf_medal_clinical_train/train.jsonl",) + tuple(
     f"tmp/{folder}/{split}.jsonl" for folder in ("medal", "medal_data_probe") for split in ("train", "dev", "test")
 ) + tuple(f"tmp/{folder}/{path}" for folder in ("clinical_data_stage", "clinical_data_final_stage") for path in PRIMARY[:5])
-
-
-def tokens(value):
-    value = unicodedata.normalize("NFKC", value).casefold()
-    return tuple("".join(c if unicodedata.category(c)[0] in "LMN" else " " for c in value).split())
 
 
 def in_language(value, language):
@@ -119,11 +121,7 @@ def corpus_rows(path):
 
 def features(row):
     words = tokens(row["text"])
-    # Retain the position of medical operators and whole numeric tokens during punctuation normalization.
-    sequence = []
-    for index, part in enumerate(CLINICAL_TOKEN.split(unicodedata.normalize("NFKC", row["text"]))):
-        sequence.extend((part,) if index % 2 else tokens(part))
-    return {"id": row["id"], "family": tokens(row.get("family", "")), "sequence": tuple(sequence),
+    return {"id": row["id"], "family": tokens(row.get("family", "")), "sequence": clinical_input_key(row["text"]),
             "vocabulary": set(words), "phrases": set(zip(words, words[1:], words[2:], words[3:], words[4:])),
             "sense": (tokens(row.get("abbreviation", "")), tokens(row.get("expected_expansion", ""))),
             "language": row.get("language") if row.get("task") == "rewrite" else None, "action": row.get("expected_action")}
@@ -215,7 +213,8 @@ def audit(bundle):
                 errors.append(f"{direction}: {len(result[flag])} {flag} match(es)")
 
     return {
-        "checker_sha256": file_hash(__file__), "bundle_files": files,
+        "checker_sha256": file_hash(__file__), "normalization_sha256": file_hash(ROOT / "scripts/build_clinical_datasets.py"),
+        "bundle_files": files,
         "validation_errors": errors, "comparison_files": inventory,
         "distinct_prior_records": len(previous), "abbreviation_counts": dict(sorted(terms.items())),
         "abbreviation_items_by_prior_sense": dict(known_senses),

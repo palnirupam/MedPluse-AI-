@@ -13,10 +13,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from clinical_ml import CLINICAL_CONTRACT, ClinicalGenerator, encode_training_row, expected_result
 from ml_runtime import GENERATION_SETTINGS, package_versions, validate_adapter
-from scripts.build_datasets import read_jsonl, validate_splits
+from scripts.build_clinical_datasets import validate_splits
+from scripts.build_datasets import read_jsonl
 from train import file_hash
 
-DEFAULT_TEST = ("eval/clinical/indian_abbreviation_test.jsonl", "eval/clinical/discharge_test.jsonl")
+DEFAULT_TRAIN = "data/clinical/bengali_medication_labels_20261128/train.jsonl"
+DEFAULT_TEST = (
+    "eval/clinical/indian_abbreviation_test.jsonl", "eval/clinical/discharge_test.jsonl", "eval/clinical/scope_test.jsonl",
+    "eval/clinical/indian_holdout_draft_20261127/abbreviations.jsonl",
+    "eval/clinical/indian_holdout_draft_20261127/challenges.jsonl",
+)
 PILOT_GROUPS = (("medal", "abbreviation"), ("synthetic", "bn"),
                 ("synthetic", "abbreviation"), ("synthetic", "en"))
 BN_REWRITE = ("synthetic", "bn")
@@ -29,11 +35,8 @@ def load_splits(paths):
     splits = {}
     for split, files in paths.items():
         rows = [row for path in files for row in read_jsonl(path)]
-        if not rows or any(row["split"] != split for row in rows):
-            raise ValueError(f"Expected nonempty files with split={split}")
         splits[split] = rows
-    validate_splits({split: [{"id": row["id"], "query": row["text"], "family_id": row["family"]} for row in rows]
-                     for split, rows in splits.items()})
+    validate_splits(splits)
     return splits
 
 
@@ -60,7 +63,7 @@ def pilot_schedule(examples, steps, sampler, rotation=PILOT_GROUPS):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--train", default=["data/clinical/train.jsonl"], nargs="+")
+    parser.add_argument("--train", default=[DEFAULT_TRAIN], nargs="+")
     parser.add_argument("--dev", default=["eval/clinical/dev.jsonl"], nargs="+")
     parser.add_argument("--test", default=DEFAULT_TEST, nargs="+")
     parser.add_argument("--output", type=Path, required=True)

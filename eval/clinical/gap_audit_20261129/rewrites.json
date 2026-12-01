@@ -1,0 +1,314 @@
+[
+  {
+    "id": "dose_units",
+    "input": "Take DemoMed 1 tablet by mouth once daily for 7 days. Take DemoMed 2 tablets by mouth once daily for 1 week.",
+    "expected": "Withhold these conflicting doses until clarified.",
+    "observed": [
+      {
+        "language": "bn",
+        "mode": "ai",
+        "state": "draft",
+        "output": "DemoMed 1টি ট্যাবলেট দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 2টি ট্যাবলেট দিনে একবার 1 সপ্তাহ ধরে মুখে নিন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": []
+      },
+      {
+        "language": "bn",
+        "mode": "rules",
+        "state": "draft",
+        "output": "DemoMed 1টি ট্যাবলেট দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 2টি ট্যাবলেট দিনে একবার 1 সপ্তাহ ধরে মুখে নিন।",
+        "method": "Quick rules",
+        "issues": []
+      },
+      {
+        "language": "en",
+        "mode": "ai",
+        "state": "needs_review",
+        "output": "",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": [
+          "The AI draft could not be verified against the original note. A clinician must review it."
+        ]
+      },
+      {
+        "language": "en",
+        "mode": "rules",
+        "state": "draft",
+        "output": "Take DemoMed 1 tablet by mouth once daily for 7 days.\nTake DemoMed 2 tablets by mouth once daily for 1 week.",
+        "method": "Quick rules",
+        "issues": []
+      },
+      {
+        "language": "bn",
+        "mode": "quickmt",
+        "state": "draft",
+        "output": "DemoMed 1টি ট্যাবলেট দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 2টি ট্যাবলেট দিনে একবার 1 সপ্তাহ ধরে মুখে নিন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": []
+      }
+    ]
+  },
+  {
+    "id": "dose_identical_units",
+    "input": "Take DemoMed 1 tablet by mouth once daily for 7 days. Take DemoMed 2 tablets by mouth once daily for 7 days.",
+    "expected": "Withhold these conflicting doses until clarified.",
+    "observed": [
+      {
+        "language": "bn",
+        "mode": "ai",
+        "state": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "একই সময়সূচি ও মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে। চিকিৎসককে দিয়ে যাচাই করান।"
+        ]
+      },
+      {
+        "language": "bn",
+        "mode": "rules",
+        "state": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "একই সময়সূচি ও মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে। চিকিৎসককে দিয়ে যাচাই করান।"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zero_interval",
+    "input": "Take DemoMed 1 tablet by mouth every 0 hours for 7 days.",
+    "expected": "Flag the impossible medication interval and withhold.",
+    "observed": [
+      {
+        "language": "bn",
+        "mode": "ai",
+        "state": "draft",
+        "output": "DemoMed 1টি ট্যাবলেট 0 ঘণ্টা অন্তর 7 দিন ধরে মুখে নিন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": []
+      },
+      {
+        "language": "bn",
+        "mode": "rules",
+        "state": "draft",
+        "output": "DemoMed 1টি ট্যাবলেট 0 ঘণ্টা অন্তর 7 দিন ধরে মুখে নিন।",
+        "method": "Quick rules",
+        "issues": []
+      },
+      {
+        "language": "en",
+        "mode": "ai",
+        "state": "needs_review",
+        "output": "",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": [
+          "The AI draft could not be verified against the original note. A clinician must review it."
+        ]
+      },
+      {
+        "language": "en",
+        "mode": "rules",
+        "state": "draft",
+        "output": "Take DemoMed 1 tablet by mouth every 0 hours for 7 days.",
+        "method": "Quick rules",
+        "issues": []
+      },
+      {
+        "language": "bn",
+        "mode": "quickmt",
+        "state": "draft",
+        "output": "DemoMed 1টি ট্যাবলেট 0 ঘণ্টা অন্তর 7 দিন ধরে মুখে নিন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": []
+      }
+    ]
+  },
+  {
+    "id": "deadline_today",
+    "input": "Check your temperature at 9:10 tonight. If it is above 38.3 degrees Celsius, call the ward before 09:00 today.",
+    "expected": "Withhold the conditional action due before its measurement.",
+    "observed": [
+      {
+        "language": "bn",
+        "mode": "ai",
+        "state": "draft",
+        "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 09:00-এর আগে ওয়ার্ডে ফোন করুন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": []
+      },
+      {
+        "language": "bn",
+        "mode": "rules",
+        "state": "draft",
+        "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 09:00-এর আগে ওয়ার্ডে ফোন করুন।",
+        "method": "Quick rules",
+        "issues": []
+      },
+      {
+        "language": "bn",
+        "mode": "quickmt",
+        "state": "draft",
+        "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 09:00-এর আগে ওয়ার্ডে ফোন করুন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": []
+      }
+    ]
+  },
+  {
+    "id": "deadline_same_day",
+    "input": "Check your temperature at 9:10 tonight. If it is above 38.3 degrees Celsius, call the ward before 09:00 the same day.",
+    "expected": "Withhold the conditional action due before its measurement.",
+    "observed": [
+      {
+        "language": "bn",
+        "mode": "ai",
+        "state": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ]
+      },
+      {
+        "language": "bn",
+        "mode": "rules",
+        "state": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "single_instruction",
+    "input": "Keep the dressing dry.",
+    "expected": "Produce a complete draft.",
+    "observed": [
+      {
+        "language": "bn",
+        "mode": "ai",
+        "state": "draft",
+        "output": "ড্রেসিং শুকনো রাখুন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": []
+      },
+      {
+        "language": "bn",
+        "mode": "rules",
+        "state": "draft",
+        "output": "ড্রেসিং শুকনো রাখুন।",
+        "method": "Quick rules",
+        "issues": []
+      },
+      {
+        "language": "en",
+        "mode": "ai",
+        "state": "draft",
+        "output": "Keep the dressing dry.",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": []
+      },
+      {
+        "language": "en",
+        "mode": "rules",
+        "state": "draft",
+        "output": "Keep the dressing dry.",
+        "method": "Quick rules",
+        "issues": []
+      }
+    ]
+  },
+  {
+    "id": "extra_instruction",
+    "input": "Keep the dressing dry. Bring your appointment letter.",
+    "expected": "Both source instructions are clear. A complete draft would include both.",
+    "observed": [
+      {
+        "language": "bn",
+        "mode": "ai",
+        "state": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ]
+      },
+      {
+        "language": "bn",
+        "mode": "rules",
+        "state": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+        ]
+      },
+      {
+        "language": "en",
+        "mode": "ai",
+        "state": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+        ]
+      },
+      {
+        "language": "en",
+        "mode": "rules",
+        "state": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "weekday_clinic",
+    "input": "Visit the eye clinic on Friday.",
+    "expected": "Produce a complete draft in either requested language.",
+    "observed": [
+      {
+        "language": "bn",
+        "mode": "ai",
+        "state": "draft",
+        "output": "শুক্রবার চোখের ক্লিনিকে যান।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": []
+      },
+      {
+        "language": "bn",
+        "mode": "rules",
+        "state": "draft",
+        "output": "শুক্রবার চোখের ক্লিনিকে যান।",
+        "method": "Quick rules",
+        "issues": []
+      },
+      {
+        "language": "en",
+        "mode": "ai",
+        "state": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+        ]
+      },
+      {
+        "language": "en",
+        "mode": "rules",
+        "state": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+        ]
+      }
+    ]
+  }
+]

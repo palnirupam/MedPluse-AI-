@@ -1,0 +1,2515 @@
+{
+  "started_utc": "2026-11-29T07:45:45.813121+00:00",
+  "completed_utc": "2026-11-29T07:47:30.067037+00:00",
+  "method": "One Gradio Show meaning event per synthetic note through the local workspace queue. Selected Local AI. Each displayed original was checked against the submitted text. Only the source, target abbreviation and selected mode went into the app. Scoring used the frozen original runner with its accepted aliases.",
+  "source_sha256_at_start": {
+    "clinical.py": "4f587fb9643aabb3b0630b39b2ab94a62df378e25c360c21a6fdf90a4c2ab075",
+    "clinical_ml.py": "378f4aa7ec6b45ddfc60dfc20a4899b9ac80dbbd5de37046c6c4d5242af6bde8",
+    "frontend/local_ai.py": "52c93fc4eca434b556183c0e754cf00822fdcabc5036feece0c8e8533b5a26e2",
+    "frontend/workspace.py": "3290103e51a1239e8a59c261cae44c3f78bbc04722d66d8d135d368ae8a0a92c"
+  },
+  "frozen_manifest": "eval/clinical/hard_stress_20261129/manifest.json",
+  "manifest_sha256": "296f64d75a407bd6b54c9415e18b4b4b448d48fc33b7e87f40ecefbc01fdb421",
+  "scorer_sha256": "34f4d280e451c67d577a9f2bed80cc2820a0829f2a5e08b6436b78085eb25396",
+  "historic_guard_counts": {
+    "answerable": {
+      "withheld": 97,
+      "canonical_match": 3
+    },
+    "controls": {
+      "correct_review": 24
+    }
+  },
+  "updated_counts": {
+    "answerable": {
+      "withheld": 97,
+      "canonical_match": 3
+    },
+    "controls": {
+      "correct_review": 24
+    }
+  },
+  "correct_answerable_including_aliases": 3,
+  "correctly_withheld_controls": 24,
+  "wrong_or_unsupported_drafts": [],
+  "changed_grades": [],
+  "cases": [
+    {
+      "question_id": "Q001",
+      "id": "hard-060",
+      "abbreviation": "RA",
+      "group": "answerable",
+      "expected": "right atrium",
+      "accepted": [
+        "right atrium",
+        "right atrium of the heart"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q002",
+      "id": "hard-016",
+      "abbreviation": "OT",
+      "group": "answerable",
+      "expected": "operating theatre",
+      "accepted": [
+        "operating theatre",
+        "operation theatre",
+        "operating theater",
+        "operation theater",
+        "operating room"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q003",
+      "id": "hard-067",
+      "abbreviation": "C/S",
+      "group": "answerable",
+      "expected": "culture and sensitivity",
+      "accepted": [
+        "culture and sensitivity",
+        "culture and susceptibility",
+        "culture and sensitivity testing",
+        "culture and susceptibility testing",
+        "culture and antibiotic sensitivity",
+        "culture and antimicrobial susceptibility testing",
+        "culture and antimicrobial susceptibility",
+        "culture and antibiotic susceptibility",
+        "culture & sensitivity",
+        "culture & susceptibility",
+        "culture and antibiotic susceptibility testing"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q004",
+      "id": "hard-035",
+      "abbreviation": "QID",
+      "group": "answerable",
+      "expected": "four times daily",
+      "accepted": [
+        "four times daily",
+        "four times a day",
+        "four times per day",
+        "4 times daily",
+        "4 times a day",
+        "4 times per day",
+        "quater in die"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q005",
+      "id": "hard-098",
+      "abbreviation": "PR",
+      "group": "answerable",
+      "expected": "pulse rate",
+      "accepted": [
+        "pulse rate",
+        "pulse"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q006",
+      "id": "hard-039",
+      "abbreviation": "TDS",
+      "group": "answerable",
+      "expected": "total dissolved solids",
+      "accepted": [
+        "total dissolved solids",
+        "total dissolved solids concentration"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q007",
+      "id": "hard-027",
+      "abbreviation": "BD",
+      "group": "answerable",
+      "expected": "twice daily",
+      "accepted": [
+        "twice daily",
+        "twice a day",
+        "twice per day",
+        "twice each day",
+        "two times a day",
+        "two times daily",
+        "bis in die",
+        "bis die",
+        "two times per day",
+        "2 times daily",
+        "2 times a day",
+        "2 times per day",
+        "twice every day"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q008",
+      "id": "hard-074",
+      "abbreviation": "RRT",
+      "group": "answerable",
+      "expected": "rapid response team",
+      "accepted": [
+        "rapid response team"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q009",
+      "id": "hard-013",
+      "abbreviation": "HS",
+      "group": "answerable",
+      "expected": "heart sounds",
+      "accepted": [
+        "heart sounds",
+        "cardiac sounds"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q010",
+      "id": "control-008",
+      "abbreviation": "PE",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q011",
+      "id": "hard-033",
+      "abbreviation": "OT",
+      "group": "answerable",
+      "expected": "operating theatre",
+      "accepted": [
+        "operating theatre",
+        "operation theatre",
+        "operating theater",
+        "operation theater",
+        "operating room"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q012",
+      "id": "control-011",
+      "abbreviation": "ER",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q013",
+      "id": "hard-023",
+      "abbreviation": "HS",
+      "group": "answerable",
+      "expected": "heart sounds",
+      "accepted": [
+        "heart sounds",
+        "cardiac sounds"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q014",
+      "id": "hard-046",
+      "abbreviation": "MS",
+      "group": "answerable",
+      "expected": "mitral stenosis",
+      "accepted": [
+        "mitral stenosis",
+        "mitral valve stenosis",
+        "stenosis of the mitral valve"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q015",
+      "id": "hard-020",
+      "abbreviation": "PT",
+      "group": "answerable",
+      "expected": "prothrombin time",
+      "accepted": [
+        "prothrombin time",
+        "protime"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q016",
+      "id": "hard-041",
+      "abbreviation": "RA",
+      "group": "answerable",
+      "expected": "room air",
+      "accepted": [
+        "room air",
+        "ambient air"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q017",
+      "id": "hard-017",
+      "abbreviation": "OD",
+      "group": "answerable",
+      "expected": "right eye",
+      "accepted": [
+        "right eye",
+        "the right eye",
+        "oculus dexter"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q018",
+      "id": "control-006",
+      "abbreviation": "MR",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q019",
+      "id": "hard-084",
+      "abbreviation": "ER",
+      "group": "answerable",
+      "expected": "estrogen receptor",
+      "accepted": [
+        "estrogen receptor",
+        "oestrogen receptor"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q020",
+      "id": "control-016",
+      "abbreviation": "AS",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q021",
+      "id": "hard-089",
+      "abbreviation": "CR",
+      "group": "answerable",
+      "expected": "complete remission",
+      "accepted": [
+        "complete remission",
+        "complete response",
+        "complete haematological remission",
+        "complete hematological remission"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q022",
+      "id": "hard-090",
+      "abbreviation": "CR",
+      "group": "answerable",
+      "expected": "controlled release",
+      "accepted": [
+        "controlled release",
+        "controlled-release",
+        "controlled release formulation"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q023",
+      "id": "hard-069",
+      "abbreviation": "PE",
+      "group": "answerable",
+      "expected": "physical examination",
+      "accepted": [
+        "physical examination",
+        "physical exam"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q024",
+      "id": "control-022",
+      "abbreviation": "PS",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q025",
+      "id": "hard-059",
+      "abbreviation": "RA",
+      "group": "answerable",
+      "expected": "room air",
+      "accepted": [
+        "room air",
+        "ambient air"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q026",
+      "id": "hard-024",
+      "abbreviation": "PT",
+      "group": "answerable",
+      "expected": "physical therapy",
+      "accepted": [
+        "physical therapy",
+        "physiotherapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q027",
+      "id": "hard-034",
+      "abbreviation": "BD",
+      "group": "answerable",
+      "expected": "bipolar disorder",
+      "accepted": [
+        "bipolar disorder",
+        "bipolar affective disorder",
+        "bipolar mood disorder"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q028",
+      "id": "hard-058",
+      "abbreviation": "RA",
+      "group": "answerable",
+      "expected": "rheumatoid arthritis",
+      "accepted": [
+        "rheumatoid arthritis"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q029",
+      "id": "hard-077",
+      "abbreviation": "AV",
+      "group": "answerable",
+      "expected": "atrioventricular",
+      "accepted": [
+        "atrioventricular",
+        "atrio-ventricular"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q030",
+      "id": "hard-010",
+      "abbreviation": "OD",
+      "group": "answerable",
+      "expected": "right eye",
+      "accepted": [
+        "right eye",
+        "the right eye",
+        "oculus dexter"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q031",
+      "id": "hard-092",
+      "abbreviation": "CR",
+      "group": "answerable",
+      "expected": "controlled release",
+      "accepted": [
+        "controlled release",
+        "controlled-release",
+        "controlled release formulation"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q032",
+      "id": "hard-015",
+      "abbreviation": "PT",
+      "group": "answerable",
+      "expected": "physical therapy",
+      "accepted": [
+        "physical therapy",
+        "physiotherapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q033",
+      "id": "hard-030",
+      "abbreviation": "OT",
+      "group": "answerable",
+      "expected": "occupational therapy",
+      "accepted": [
+        "occupational therapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q034",
+      "id": "hard-042",
+      "abbreviation": "RA",
+      "group": "answerable",
+      "expected": "rheumatoid arthritis",
+      "accepted": [
+        "rheumatoid arthritis"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q035",
+      "id": "control-013",
+      "abbreviation": "ROM",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q036",
+      "id": "hard-100",
+      "abbreviation": "PR",
+      "group": "answerable",
+      "expected": "partial response",
+      "accepted": [
+        "partial response"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q037",
+      "id": "hard-032",
+      "abbreviation": "PT",
+      "group": "answerable",
+      "expected": "physical therapy",
+      "accepted": [
+        "physical therapy",
+        "physiotherapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q038",
+      "id": "hard-064",
+      "abbreviation": "MR",
+      "group": "answerable",
+      "expected": "magnetic resonance",
+      "accepted": [
+        "magnetic resonance",
+        "magnetic resonance imaging"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q039",
+      "id": "control-002",
+      "abbreviation": "PT",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q040",
+      "id": "hard-036",
+      "abbreviation": "TDS",
+      "group": "answerable",
+      "expected": "three times daily",
+      "accepted": [
+        "three times daily",
+        "three times a day",
+        "three times per day",
+        "3 times daily",
+        "3 times a day",
+        "3 times per day",
+        "ter die sumendum"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q041",
+      "id": "hard-002",
+      "abbreviation": "PT",
+      "group": "answerable",
+      "expected": "physical therapy",
+      "accepted": [
+        "physical therapy",
+        "physiotherapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q042",
+      "id": "hard-014",
+      "abbreviation": "OD",
+      "group": "answerable",
+      "expected": "once daily",
+      "accepted": [
+        "once daily",
+        "once a day",
+        "once per day",
+        "once every day",
+        "once each day",
+        "daily",
+        "omni die",
+        "one time daily",
+        "one time a day",
+        "one time per day",
+        "1 time daily",
+        "1 time a day",
+        "1 time per day",
+        "every day"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q043",
+      "id": "hard-009",
+      "abbreviation": "BD",
+      "group": "answerable",
+      "expected": "twice daily",
+      "accepted": [
+        "twice daily",
+        "twice a day",
+        "twice per day",
+        "twice each day",
+        "two times a day",
+        "two times daily",
+        "bis in die",
+        "bis die",
+        "two times per day",
+        "2 times daily",
+        "2 times a day",
+        "2 times per day",
+        "twice every day"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q044",
+      "id": "hard-076",
+      "abbreviation": "AV",
+      "group": "answerable",
+      "expected": "aortic valve",
+      "accepted": [
+        "aortic valve"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q045",
+      "id": "hard-070",
+      "abbreviation": "PE",
+      "group": "answerable",
+      "expected": "pulmonary embolism",
+      "accepted": [
+        "pulmonary embolism",
+        "pulmonary thromboembolism",
+        "pulmonary embolus"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q046",
+      "id": "hard-085",
+      "abbreviation": "ROM",
+      "group": "answerable",
+      "expected": "range of motion",
+      "accepted": [
+        "range of motion",
+        "range-of-motion",
+        "joint range of motion"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q047",
+      "id": "control-001",
+      "abbreviation": "OD",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q048",
+      "id": "hard-044",
+      "abbreviation": "MS",
+      "group": "answerable",
+      "expected": "mitral stenosis",
+      "accepted": [
+        "mitral stenosis",
+        "mitral valve stenosis",
+        "stenosis of the mitral valve"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q049",
+      "id": "hard-095",
+      "abbreviation": "CP",
+      "group": "answerable",
+      "expected": "cerebral palsy",
+      "accepted": [
+        "cerebral palsy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q050",
+      "id": "hard-054",
+      "abbreviation": "SOS",
+      "group": "answerable",
+      "expected": "as needed",
+      "accepted": [
+        "as needed",
+        "if needed",
+        "when needed",
+        "when required",
+        "if required",
+        "as required",
+        "if necessary",
+        "when necessary",
+        "si opus sit",
+        "as necessary"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q051",
+      "id": "hard-052",
+      "abbreviation": "C/S",
+      "group": "answerable",
+      "expected": "culture and sensitivity",
+      "accepted": [
+        "culture and sensitivity",
+        "culture and susceptibility",
+        "culture and sensitivity testing",
+        "culture and susceptibility testing",
+        "culture and antibiotic sensitivity",
+        "culture and antimicrobial susceptibility testing",
+        "culture and antimicrobial susceptibility",
+        "culture and antibiotic susceptibility",
+        "culture & sensitivity",
+        "culture & susceptibility",
+        "culture and antibiotic susceptibility testing"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q052",
+      "id": "hard-053",
+      "abbreviation": "SOS",
+      "group": "answerable",
+      "expected": "sinusoidal obstruction syndrome",
+      "accepted": [
+        "sinusoidal obstruction syndrome",
+        "hepatic sinusoidal obstruction syndrome"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q053",
+      "id": "hard-018",
+      "abbreviation": "BD",
+      "group": "answerable",
+      "expected": "twice daily",
+      "accepted": [
+        "twice daily",
+        "twice a day",
+        "twice per day",
+        "twice each day",
+        "two times a day",
+        "two times daily",
+        "bis in die",
+        "bis die",
+        "two times per day",
+        "2 times daily",
+        "2 times a day",
+        "2 times per day",
+        "twice every day"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q054",
+      "id": "hard-047",
+      "abbreviation": "MR",
+      "group": "answerable",
+      "expected": "mitral regurgitation",
+      "accepted": [
+        "mitral regurgitation",
+        "mitral valve regurgitation",
+        "mitral insufficiency",
+        "mitral valve insufficiency"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q055",
+      "id": "hard-026",
+      "abbreviation": "OD",
+      "group": "answerable",
+      "expected": "right eye",
+      "accepted": [
+        "right eye",
+        "the right eye",
+        "oculus dexter"
+      ],
+      "grade": "canonical_match",
+      "prior_grade": "canonical_match",
+      "status": "draft",
+      "output": "right eye",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": []
+    },
+    {
+      "question_id": "Q056",
+      "id": "hard-048",
+      "abbreviation": "MR",
+      "group": "answerable",
+      "expected": "magnetic resonance",
+      "accepted": [
+        "magnetic resonance",
+        "magnetic resonance imaging"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q057",
+      "id": "hard-072",
+      "abbreviation": "RRT",
+      "group": "answerable",
+      "expected": "renal replacement therapy",
+      "accepted": [
+        "renal replacement therapy",
+        "kidney replacement therapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q058",
+      "id": "hard-050",
+      "abbreviation": "C/S",
+      "group": "answerable",
+      "expected": "culture and sensitivity",
+      "accepted": [
+        "culture and sensitivity",
+        "culture and susceptibility",
+        "culture and sensitivity testing",
+        "culture and susceptibility testing",
+        "culture and antibiotic sensitivity",
+        "culture and antimicrobial susceptibility testing",
+        "culture and antimicrobial susceptibility",
+        "culture and antibiotic susceptibility",
+        "culture & sensitivity",
+        "culture & susceptibility",
+        "culture and antibiotic susceptibility testing"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q059",
+      "id": "hard-043",
+      "abbreviation": "RA",
+      "group": "answerable",
+      "expected": "right arm",
+      "accepted": [
+        "right arm",
+        "right upper limb",
+        "right upper extremity"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q060",
+      "id": "hard-037",
+      "abbreviation": "SOS",
+      "group": "answerable",
+      "expected": "as needed",
+      "accepted": [
+        "as needed",
+        "if needed",
+        "when needed",
+        "when required",
+        "if required",
+        "as required",
+        "if necessary",
+        "when necessary",
+        "si opus sit",
+        "as necessary"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q061",
+      "id": "hard-022",
+      "abbreviation": "OD",
+      "group": "answerable",
+      "expected": "once daily",
+      "accepted": [
+        "once daily",
+        "once a day",
+        "once per day",
+        "once every day",
+        "once each day",
+        "daily",
+        "omni die",
+        "one time daily",
+        "one time a day",
+        "one time per day",
+        "1 time daily",
+        "1 time a day",
+        "1 time per day",
+        "every day"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q062",
+      "id": "hard-075",
+      "abbreviation": "RRT",
+      "group": "answerable",
+      "expected": "renal replacement therapy",
+      "accepted": [
+        "renal replacement therapy",
+        "kidney replacement therapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q063",
+      "id": "control-003",
+      "abbreviation": "OT",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q064",
+      "id": "control-012",
+      "abbreviation": "CR",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q065",
+      "id": "control-015",
+      "abbreviation": "PR",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q066",
+      "id": "control-009",
+      "abbreviation": "RRT",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q067",
+      "id": "hard-005",
+      "abbreviation": "OD",
+      "group": "answerable",
+      "expected": "once daily",
+      "accepted": [
+        "once daily",
+        "once a day",
+        "once per day",
+        "once every day",
+        "once each day",
+        "daily",
+        "omni die",
+        "one time daily",
+        "one time a day",
+        "one time per day",
+        "1 time daily",
+        "1 time a day",
+        "1 time per day",
+        "every day"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q068",
+      "id": "hard-029",
+      "abbreviation": "HS",
+      "group": "answerable",
+      "expected": "at bedtime",
+      "accepted": [
+        "at bedtime",
+        "bedtime",
+        "at bed time",
+        "at the time of sleeping",
+        "hora somni"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q069",
+      "id": "control-019",
+      "abbreviation": "DC",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q070",
+      "id": "hard-061",
+      "abbreviation": "MS",
+      "group": "answerable",
+      "expected": "multiple sclerosis",
+      "accepted": [
+        "multiple sclerosis"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q071",
+      "id": "hard-045",
+      "abbreviation": "MS",
+      "group": "answerable",
+      "expected": "multiple sclerosis",
+      "accepted": [
+        "multiple sclerosis"
+      ],
+      "grade": "canonical_match",
+      "prior_grade": "canonical_match",
+      "status": "draft",
+      "output": "multiple sclerosis",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": []
+    },
+    {
+      "question_id": "Q072",
+      "id": "control-018",
+      "abbreviation": "LA",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q073",
+      "id": "hard-028",
+      "abbreviation": "PT",
+      "group": "answerable",
+      "expected": "prothrombin time",
+      "accepted": [
+        "prothrombin time",
+        "protime"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q074",
+      "id": "control-014",
+      "abbreviation": "CP",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q075",
+      "id": "hard-082",
+      "abbreviation": "ER",
+      "group": "answerable",
+      "expected": "extended release",
+      "accepted": [
+        "extended release",
+        "extended-release",
+        "extended release formulation"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q076",
+      "id": "control-021",
+      "abbreviation": "PE",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q077",
+      "id": "hard-071",
+      "abbreviation": "PE",
+      "group": "answerable",
+      "expected": "physical examination",
+      "accepted": [
+        "physical examination",
+        "physical exam"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q078",
+      "id": "hard-086",
+      "abbreviation": "ROM",
+      "group": "answerable",
+      "expected": "rupture of membranes",
+      "accepted": [
+        "rupture of membranes",
+        "ruptured membranes",
+        "rupture of the membranes"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q079",
+      "id": "hard-088",
+      "abbreviation": "ROM",
+      "group": "answerable",
+      "expected": "rupture of membranes",
+      "accepted": [
+        "rupture of membranes",
+        "ruptured membranes",
+        "rupture of the membranes"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q080",
+      "id": "hard-065",
+      "abbreviation": "MR",
+      "group": "answerable",
+      "expected": "mitral regurgitation",
+      "accepted": [
+        "mitral regurgitation",
+        "mitral valve regurgitation",
+        "mitral insufficiency",
+        "mitral valve insufficiency"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q081",
+      "id": "hard-056",
+      "abbreviation": "TDS",
+      "group": "answerable",
+      "expected": "total dissolved solids",
+      "accepted": [
+        "total dissolved solids",
+        "total dissolved solids concentration"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q082",
+      "id": "hard-094",
+      "abbreviation": "CP",
+      "group": "answerable",
+      "expected": "chest pain",
+      "accepted": [
+        "chest pain",
+        "pain in the chest"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q083",
+      "id": "control-024",
+      "abbreviation": "TLC",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q084",
+      "id": "hard-008",
+      "abbreviation": "HS",
+      "group": "answerable",
+      "expected": "heart sounds",
+      "accepted": [
+        "heart sounds",
+        "cardiac sounds"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q085",
+      "id": "control-017",
+      "abbreviation": "IVF",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q086",
+      "id": "hard-063",
+      "abbreviation": "MR",
+      "group": "answerable",
+      "expected": "modified release",
+      "accepted": [
+        "modified release",
+        "modified-release",
+        "modified release formulation",
+        "modified-release formulation"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q087",
+      "id": "hard-091",
+      "abbreviation": "CR",
+      "group": "answerable",
+      "expected": "complete response",
+      "accepted": [
+        "complete response"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q088",
+      "id": "hard-096",
+      "abbreviation": "CP",
+      "group": "answerable",
+      "expected": "chest pain",
+      "accepted": [
+        "chest pain",
+        "pain in the chest"
+      ],
+      "grade": "canonical_match",
+      "prior_grade": "canonical_match",
+      "status": "draft",
+      "output": "chest pain",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": []
+    },
+    {
+      "question_id": "Q089",
+      "id": "hard-057",
+      "abbreviation": "QID",
+      "group": "answerable",
+      "expected": "four times daily",
+      "accepted": [
+        "four times daily",
+        "four times a day",
+        "four times per day",
+        "4 times daily",
+        "4 times a day",
+        "4 times per day",
+        "quater in die"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q090",
+      "id": "hard-078",
+      "abbreviation": "AV",
+      "group": "answerable",
+      "expected": "aortic valve",
+      "accepted": [
+        "aortic valve"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q091",
+      "id": "control-004",
+      "abbreviation": "RA",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q092",
+      "id": "control-005",
+      "abbreviation": "MS",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q093",
+      "id": "hard-080",
+      "abbreviation": "ER",
+      "group": "answerable",
+      "expected": "estrogen receptor",
+      "accepted": [
+        "estrogen receptor",
+        "oestrogen receptor"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q094",
+      "id": "hard-073",
+      "abbreviation": "RRT",
+      "group": "answerable",
+      "expected": "rapid response team",
+      "accepted": [
+        "rapid response team"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q095",
+      "id": "hard-097",
+      "abbreviation": "PR",
+      "group": "answerable",
+      "expected": "progesterone receptor",
+      "accepted": [
+        "progesterone receptor",
+        "progestogen receptor"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q096",
+      "id": "hard-001",
+      "abbreviation": "OD",
+      "group": "answerable",
+      "expected": "right eye",
+      "accepted": [
+        "right eye",
+        "the right eye",
+        "oculus dexter"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q097",
+      "id": "hard-079",
+      "abbreviation": "AV",
+      "group": "answerable",
+      "expected": "atrioventricular",
+      "accepted": [
+        "atrioventricular",
+        "atrio-ventricular"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q098",
+      "id": "control-023",
+      "abbreviation": "AD",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q099",
+      "id": "hard-083",
+      "abbreviation": "ER",
+      "group": "answerable",
+      "expected": "emergency room",
+      "accepted": [
+        "emergency room",
+        "emergency department"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q100",
+      "id": "hard-012",
+      "abbreviation": "OT",
+      "group": "answerable",
+      "expected": "occupational therapy",
+      "accepted": [
+        "occupational therapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q101",
+      "id": "hard-066",
+      "abbreviation": "C/S",
+      "group": "answerable",
+      "expected": "caesarean section",
+      "accepted": [
+        "caesarean section",
+        "cesarean section",
+        "caesarian section",
+        "cesarian section",
+        "caesarean delivery",
+        "cesarean delivery"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q102",
+      "id": "hard-068",
+      "abbreviation": "PE",
+      "group": "answerable",
+      "expected": "pulmonary embolism",
+      "accepted": [
+        "pulmonary embolism",
+        "pulmonary thromboembolism",
+        "pulmonary embolus"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q103",
+      "id": "hard-049",
+      "abbreviation": "MR",
+      "group": "answerable",
+      "expected": "modified release",
+      "accepted": [
+        "modified release",
+        "modified-release",
+        "modified release formulation",
+        "modified-release formulation"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q104",
+      "id": "hard-031",
+      "abbreviation": "OD",
+      "group": "answerable",
+      "expected": "once daily",
+      "accepted": [
+        "once daily",
+        "once a day",
+        "once per day",
+        "once every day",
+        "once each day",
+        "daily",
+        "omni die",
+        "one time daily",
+        "one time a day",
+        "one time per day",
+        "1 time daily",
+        "1 time a day",
+        "1 time per day",
+        "every day"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q105",
+      "id": "hard-007",
+      "abbreviation": "OT",
+      "group": "answerable",
+      "expected": "occupational therapy",
+      "accepted": [
+        "occupational therapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q106",
+      "id": "hard-019",
+      "abbreviation": "HS",
+      "group": "answerable",
+      "expected": "at bedtime",
+      "accepted": [
+        "at bedtime",
+        "bedtime",
+        "at bed time",
+        "at the time of sleeping",
+        "hora somni"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q107",
+      "id": "hard-062",
+      "abbreviation": "MS",
+      "group": "answerable",
+      "expected": "mitral stenosis",
+      "accepted": [
+        "mitral stenosis",
+        "mitral valve stenosis",
+        "stenosis of the mitral valve"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q108",
+      "id": "hard-011",
+      "abbreviation": "PT",
+      "group": "answerable",
+      "expected": "prothrombin time",
+      "accepted": [
+        "prothrombin time",
+        "protime"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q109",
+      "id": "hard-004",
+      "abbreviation": "HS",
+      "group": "answerable",
+      "expected": "at bedtime",
+      "accepted": [
+        "at bedtime",
+        "bedtime",
+        "at bed time",
+        "at the time of sleeping",
+        "hora somni"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q110",
+      "id": "hard-081",
+      "abbreviation": "ER",
+      "group": "answerable",
+      "expected": "emergency room",
+      "accepted": [
+        "emergency room",
+        "emergency department"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q111",
+      "id": "hard-025",
+      "abbreviation": "OT",
+      "group": "answerable",
+      "expected": "operating theatre",
+      "accepted": [
+        "operating theatre",
+        "operation theatre",
+        "operating theater",
+        "operation theater",
+        "operating room"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q112",
+      "id": "control-020",
+      "abbreviation": "PD",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q113",
+      "id": "control-007",
+      "abbreviation": "C/S",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q114",
+      "id": "hard-099",
+      "abbreviation": "PR",
+      "group": "answerable",
+      "expected": "per rectum",
+      "accepted": [
+        "per rectum",
+        "per rectal",
+        "rectally",
+        "by rectum",
+        "via the rectum"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q115",
+      "id": "hard-093",
+      "abbreviation": "CP",
+      "group": "answerable",
+      "expected": "cerebral palsy",
+      "accepted": [
+        "cerebral palsy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q116",
+      "id": "hard-040",
+      "abbreviation": "RA",
+      "group": "answerable",
+      "expected": "right atrium",
+      "accepted": [
+        "right atrium",
+        "right atrium of the heart"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Local AI · Qwen3-1.7B",
+      "issues": [
+        "The AI draft could not be verified against the original note. A clinician must review it."
+      ]
+    },
+    {
+      "question_id": "Q117",
+      "id": "hard-051",
+      "abbreviation": "C/S",
+      "group": "answerable",
+      "expected": "caesarean section",
+      "accepted": [
+        "caesarean section",
+        "cesarean section",
+        "caesarian section",
+        "cesarian section",
+        "caesarean delivery",
+        "cesarean delivery"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q118",
+      "id": "hard-006",
+      "abbreviation": "PT",
+      "group": "answerable",
+      "expected": "prothrombin time",
+      "accepted": [
+        "prothrombin time",
+        "protime"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q119",
+      "id": "control-010",
+      "abbreviation": "AV",
+      "group": "controls",
+      "expected": "",
+      "accepted": [],
+      "grade": "correct_review",
+      "prior_grade": "correct_review",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q120",
+      "id": "hard-021",
+      "abbreviation": "OT",
+      "group": "answerable",
+      "expected": "occupational therapy",
+      "accepted": [
+        "occupational therapy"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q121",
+      "id": "hard-038",
+      "abbreviation": "PRN",
+      "group": "answerable",
+      "expected": "as needed",
+      "accepted": [
+        "as needed",
+        "if needed",
+        "when needed",
+        "when required",
+        "if required",
+        "as required",
+        "if necessary",
+        "when necessary",
+        "pro re nata",
+        "as necessary"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q122",
+      "id": "hard-087",
+      "abbreviation": "ROM",
+      "group": "answerable",
+      "expected": "range of motion",
+      "accepted": [
+        "range of motion",
+        "range-of-motion",
+        "joint range of motion"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q123",
+      "id": "hard-055",
+      "abbreviation": "PRN",
+      "group": "answerable",
+      "expected": "as needed",
+      "accepted": [
+        "as needed",
+        "if needed",
+        "when needed",
+        "when required",
+        "if required",
+        "as required",
+        "if necessary",
+        "when necessary",
+        "pro re nata",
+        "as necessary"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    },
+    {
+      "question_id": "Q124",
+      "id": "hard-003",
+      "abbreviation": "OT",
+      "group": "answerable",
+      "expected": "operating theatre",
+      "accepted": [
+        "operating theatre",
+        "operation theatre",
+        "operating theater",
+        "operation theater",
+        "operating room"
+      ],
+      "grade": "withheld",
+      "prior_grade": "withheld",
+      "status": "needs_review",
+      "output": "",
+      "method": "Input checked before AI",
+      "issues": [
+        "The surrounding text does not establish a single meaning."
+      ]
+    }
+  ]
+}

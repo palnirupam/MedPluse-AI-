@@ -94,6 +94,8 @@ def main():
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--system", choices=("rules", "base", "larger", "adapter"), default="rules")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument("--quantization", choices=("4bit", "8bit", "none"),
+                        help="Live model evaluation. Defaults to 4bit on CUDA and none on CPU.")
     parser.add_argument("--adapter", type=Path)
     parser.add_argument("--online", action="store_true", help="Allow downloads of the pinned model snapshot")
     parser.add_argument("--output", type=Path)
@@ -103,6 +105,10 @@ def main():
     args = parser.parse_args()
     if (args.system == "adapter") != bool(args.adapter):
         parser.error("--adapter is required for --system adapter and only accepted with that system")
+    if args.quantization is not None and (args.replay or args.system == "rules"):
+        parser.error("--quantization only applies to a live model")
+    if args.device == "cpu" and args.quantization in ("4bit", "8bit"):
+        parser.error("Quantized clinical evaluation requires CUDA")
     outputs = [path.resolve() for path in (args.output, args.review_output) if path is not None]
     if len(set(outputs)) != len(outputs) or any(path.exists() for path in outputs):
         parser.error("Choose fresh, distinct output paths to preserve earlier runs")
@@ -123,7 +129,8 @@ def main():
                 raise ValueError("Replay case IDs differ from the current dataset")
         except (KeyError, ValueError, OSError, TypeError) as exc:
             parser.error(str(exc))
-    runtime = None if saved or args.system == "rules" else ClinicalGenerator(args.system, args.adapter, args.device, args.online)
+    runtime = None if saved or args.system == "rules" else ClinicalGenerator(
+        args.system, args.adapter, args.device, args.online, quantization=args.quantization)
     results, by_group = [], defaultdict(list)
     tokens, duration = 0, 0.0
     try:

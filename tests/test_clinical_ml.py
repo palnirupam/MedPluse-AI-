@@ -2,11 +2,33 @@ import json
 import random
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import Mock
 
-from clinical_ml import clinical_messages, encode_training_row, number_tokens, parse_result
+from clinical_ml import (
+    PREVIEW_INPUT_TOKENS,
+    ClinicalGenerator,
+    ClinicalInputTooLong,
+    ClinicalPreview,
+    clinical_messages,
+    encode_inference_prompt,
+    encode_training_row,
+    number_tokens,
+    parse_result,
+)
+from frontend.workspace import render_clinical_result
+from ml_runtime import GENERATION_SETTINGS
 from scripts.build_datasets import read_jsonl
 from scripts.evaluate_clinical import human_scores, score_answer
-from scripts.train_clinical import BENGALI_CYCLE, pilot_eligible, pilot_schedule
+from scripts.train_clinical import (
+    BENGALI_CYCLE,
+    DEFAULT_TEST,
+    DEFAULT_TRAIN,
+    load_splits,
+    pilot_eligible,
+    pilot_schedule,
+)
 
 
 class FakeTokenizer:
@@ -20,10 +42,53 @@ class FakeTokenizer:
 
 
 class ClinicalMlTests(unittest.TestCase):
+    def test_evaluation_precision_requires_a_compatible_device(self):
+        self.assertEqual(ClinicalGenerator().quantization, "4bit")
+        self.assertEqual(ClinicalGenerator(quantization="8bit").quantization, "8bit")
+        self.assertEqual(ClinicalGenerator(device="cpu").quantization, "none")
+        with self.assertRaises(ValueError):
+            ClinicalGenerator(device="cpu", quantization="8bit")
+
+    def test_trainer_rejects_different_excerpts_from_one_medal_abstract_across_splits(self):
+        with TemporaryDirectory() as directory:
+            paths = {}
+            for split, note in [("train", "First window around [PT]."), ("dev", "A different [PT] window.")]:
+                row = {"id": split, "family": split, "text": note, "abstract_sha256": "same-abstract",
+                       "split": split, "source": "medal", "task": "abbreviation", "abbreviation": "PT"}
+                path = Path(directory) / f"{split}.jsonl"
+                path.write_text(json.dumps(row) + "\n", encoding="utf-8")
+                paths[split] = [path]
+            with self.assertRaisesRegex(ValueError, "abstract text leaked"):
+                load_splits(paths)
+
+    def test_preview_checks_the_whole_prompt_and_distinguishes_an_input_limit_from_an_outage(self):
+        preview = ClinicalPreview("unused")
+        self.assertEqual(ClinicalGenerator().max_input_tokens, GENERATION_SETTINGS["max_input_tokens"])
+        self.assertEqual(preview.engine.max_input_tokens, PREVIEW_INPUT_TOKENS)
+        row = {"task": "abbreviation", "text": "The coagulation lab measured PT alongside INR.", "abbreviation": "PT"}
+        tokenizer = Mock()
+        for length in (3052, PREVIEW_INPUT_TOKENS, PREVIEW_INPUT_TOKENS + 1):
+            tokenizer.return_value = SimpleNamespace(input_ids=SimpleNamespace(shape=(1, length)))
+            if length <= PREVIEW_INPUT_TOKENS:
+                self.assertIs(encode_inference_prompt(tokenizer, row, PREVIEW_INPUT_TOKENS), tokenizer.return_value)
+            else:
+                with self.assertRaises(ClinicalInputTooLong) as caught:
+                    encode_inference_prompt(tokenizer, row, PREVIEW_INPUT_TOKENS)
+                preview.engine = Mock(side_effect=caught.exception)
+                result = preview("abbreviation", row["text"], "PT")
+                self.assertEqual((result["source"], result["status"], result["output"]), (row["text"], "invalid", ""))
+                self.assertIn("Local AI input limit", render_clinical_result(result))
+                self.assertIn(str(length), result["issues"][0])
+
     def test_versioned_bengali_medication_training_labels(self):
         directory = Path(__file__).resolve().parents[1] / "data/clinical"
         expected = read_jsonl(directory / "train.jsonl")
         corrected = read_jsonl(directory / "bengali_medication_labels_20261128/train.jsonl")
+        root = directory.parents[1]
+        splits = load_splits({"train": [root / DEFAULT_TRAIN], "dev": [root / "eval/clinical/dev.jsonl"],
+                              "test": [root / name for name in DEFAULT_TEST]})
+        self.assertEqual(splits["train"], corrected)
+        self.assertEqual(len(splits["test"]), 100 + 12 + 24 + 100 + 24)
         self.assertEqual(len(expected), 37)
         replacements = {
             "rewrite-train-demo-a-medication-bn": "DemoMedA-এর 1টি ট্যাবলেট দিনে দুবার মুখে খান, 5 দিন ধরে।",

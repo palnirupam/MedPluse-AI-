@@ -3,7 +3,7 @@ import json
 from time import perf_counter
 
 from clinical import expand_abbreviation
-from clinical_ml import MODELS, render_prompt
+from clinical_ml import MODELS, encode_inference_prompt
 from ml_runtime import GENERATION_SETTINGS
 
 # The stock generator sets do_sample=False. These checkpoint values do not
@@ -73,9 +73,7 @@ class BrowserClinicalGenerator:
 
         import torch
 
-        inputs = tokenizer(render_prompt(tokenizer, row), return_tensors="pt", add_special_tokens=False)
-        if inputs.input_ids.shape[1] > GENERATION_SETTINGS["max_input_tokens"]:
-            raise ValueError("Clinical input exceeds the token budget")
+        inputs = encode_inference_prompt(tokenizer, row, engine.max_input_tokens)
         inputs = inputs.to(model.device)
         ids, mask = inputs.input_ids, inputs.attention_mask
         start = perf_counter()

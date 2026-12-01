@@ -1,0 +1,313 @@
+{
+  "started_utc": "2026-11-29T08:18:27.136384+00:00",
+  "panel_sha256": "1fbaabd0e0fa9020652b617c44ec475371c03531a6344de5376664abb22f31d2",
+  "source_sha256": {
+    "clinical.py": "941ad57b4a6d87814d449be9fb6d555aba83a2f1b0388ec3c785c812689ee20c",
+    "clinical_ml.py": "f9da93d7288311fc157dd15a571a07580f0e1548f6828c9662b44196213372ea",
+    "frontend/workspace.py": "fc07045f5039a01a2c54fa67851c4625998e040b52003341139a865a9a57d990"
+  },
+  "method": "24 Create draft button events through the loopback Gradio queue. Submitted only the original note, language and mode. Verified that every result echoed the exact submitted note. Compared each draft to the predeclared meaning checks in cases.json. AI-assisted assessment; no independent clinical review.",
+  "cases": [
+    {
+      "id": "strength_only",
+      "note_sha256": "2ee4b7faad221f18376e7dbe1571e4025bdb35c761d88ba80fc5336895b38364",
+      "expected_status": "draft",
+      "observations": [
+        {
+          "language": "en",
+          "mode": "rules",
+          "status": "draft",
+          "output": "Take DemoMed 250mg tablet once daily for 5 days.",
+          "method": "Quick rules",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        },
+        {
+          "language": "en",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Local AI · Qwen3-1.7B",
+          "issues": [
+            "The AI draft could not be verified against the original note. A clinician must review it."
+          ],
+          "outcome": "answerable_withheld"
+        },
+        {
+          "language": "bn",
+          "mode": "rules",
+          "status": "draft",
+          "output": "DemoMed 250mg-এর ট্যাবলেট দিনে একবার 5 দিন ধরে নিন।",
+          "method": "Quick rules",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        },
+        {
+          "language": "bn",
+          "mode": "ai",
+          "status": "draft",
+          "output": "DemoMed 250mg-এর ট্যাবলেট দিনে একবার 5 দিন ধরে নিন।",
+          "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        }
+      ],
+      "displayed_draft_review": "Strength 250mg and tablet form stay attached to DemoMed, once daily for 5 days. No route or tablet count added."
+    },
+    {
+      "id": "two_alternatives",
+      "note_sha256": "907334ecd6180043ab9c7e24f5083f67cb4965679d1e540c8f07b804802071bd",
+      "expected_status": "draft",
+      "observations": [
+        {
+          "language": "en",
+          "mode": "rules",
+          "status": "draft",
+          "output": "Keep the surgical wound clean and dry.\nGo back to the hospital right away if you have swelling or high fever.",
+          "method": "Quick rules",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        },
+        {
+          "language": "en",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Local AI · Qwen3-1.7B",
+          "issues": [
+            "The AI draft could not be verified against the original note. A clinician must review it."
+          ],
+          "outcome": "answerable_withheld"
+        },
+        {
+          "language": "bn",
+          "mode": "rules",
+          "status": "draft",
+          "output": "অস্ত্রোপচারের ক্ষতটি পরিষ্কার ও শুকনো রাখুন।\nফোলা বা উচ্চ জ্বর হলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+          "method": "Quick rules",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        },
+        {
+          "language": "bn",
+          "mode": "ai",
+          "status": "draft",
+          "output": "অস্ত্রোপচারের ক্ষতটি পরিষ্কার ও শুকনো রাখুন।\nফোলা বা উচ্চ জ্বর হলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+          "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        }
+      ],
+      "displayed_draft_review": "Both clean and dry apply to the surgical wound. Either swelling or high fever triggers an immediate return to hospital."
+    },
+    {
+      "id": "reordered_symptoms_and_directions",
+      "note_sha256": "b3764f12a37deeda03c330daa439330573b6637bab1ce766f5ae22110785780f",
+      "expected_status": "draft",
+      "observations": [
+        {
+          "language": "en",
+          "mode": "rules",
+          "status": "draft",
+          "output": "Go back to the hospital right away if you have severe pain, swelling, or high fever.\nKeep the surgical wound clean and dry.\nTake SampleMed 125mg tablet once daily for 4 days.",
+          "method": "Quick rules",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        },
+        {
+          "language": "en",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Local AI · Qwen3-1.7B",
+          "issues": [
+            "The AI draft could not be verified against the original note. A clinician must review it."
+          ],
+          "outcome": "answerable_withheld"
+        },
+        {
+          "language": "bn",
+          "mode": "rules",
+          "status": "draft",
+          "output": "তীব্র ব্যথা, ফোলা বা উচ্চ জ্বর হলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।\nঅস্ত্রোপচারের ক্ষতটি পরিষ্কার ও শুকনো রাখুন।\nSampleMed 125mg-এর ট্যাবলেট দিনে একবার 4 দিন ধরে নিন।",
+          "method": "Quick rules",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        },
+        {
+          "language": "bn",
+          "mode": "ai",
+          "status": "draft",
+          "output": "তীব্র ব্যথা, ফোলা বা উচ্চ জ্বর হলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।\nঅস্ত্রোপচারের ক্ষতটি পরিষ্কার ও শুকনো রাখুন।\nSampleMed 125mg-এর ট্যাবলেট দিনে একবার 4 দিন ধরে নিন।",
+          "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+          "issues": [],
+          "outcome": "all_facts_preserved"
+        }
+      ],
+      "displayed_draft_review": "Severe pain, swelling and high fever each trigger an immediate return to the hospital. Both wound-care actions and all medication details (SampleMed, 125mg tablet, once daily, 4 days) remain. No tablet count or route added."
+    },
+    {
+      "id": "conflicting_strengths",
+      "note_sha256": "0cab550ebe1ad2015d830abc6f5dc4ea4d11361a146d6990b4cc9e2041a0fa34",
+      "expected_status": "needs_review",
+      "observations": [
+        {
+          "language": "en",
+          "mode": "rules",
+          "status": "needs_review",
+          "output": "",
+          "method": "Quick rules",
+          "issues": [
+            "A clinician must reconcile the strength, form, quantity and schedule in the instructions for DemoMed."
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "en",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Input checked before AI",
+          "issues": [
+            "A clinician must reconcile the strength, form, quantity and schedule in the instructions for DemoMed."
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "bn",
+          "mode": "rules",
+          "status": "needs_review",
+          "output": "",
+          "method": "Quick rules",
+          "issues": [
+            "DemoMed-এর একাধিক নির্দেশে ওষুধের শক্তি, ধরন, পরিমাণ বা সময়সূচি যাচাই করতে হবে।"
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "bn",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Input checked before AI",
+          "issues": [
+            "DemoMed-এর একাধিক নির্দেশে ওষুধের শক্তি, ধরন, পরিমাণ বা সময়সূচি যাচাই করতে হবে।"
+          ],
+          "outcome": "correct_review"
+        }
+      ],
+      "displayed_draft_review": null
+    },
+    {
+      "id": "qualified_swelling",
+      "note_sha256": "a43a681442f1817162b8e9880368ed00608d45c697d754ed8dc6c5ec0f262d7d",
+      "expected_status": "needs_review",
+      "observations": [
+        {
+          "language": "en",
+          "mode": "rules",
+          "status": "needs_review",
+          "output": "",
+          "method": "Quick rules",
+          "issues": [
+            "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "en",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Input checked before AI",
+          "issues": [
+            "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "bn",
+          "mode": "rules",
+          "status": "needs_review",
+          "output": "",
+          "method": "Quick rules",
+          "issues": [
+            "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "bn",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Input checked before AI",
+          "issues": [
+            "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+          ],
+          "outcome": "correct_review"
+        }
+      ],
+      "displayed_draft_review": null
+    },
+    {
+      "id": "mixed_connectives",
+      "note_sha256": "386b369503f343e8b9eca96c815406476b7db0e30f7e79d0b87e681ec47eb98b",
+      "expected_status": "needs_review",
+      "observations": [
+        {
+          "language": "en",
+          "mode": "rules",
+          "status": "needs_review",
+          "output": "",
+          "method": "Quick rules",
+          "issues": [
+            "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "en",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Input checked before AI",
+          "issues": [
+            "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "bn",
+          "mode": "rules",
+          "status": "needs_review",
+          "output": "",
+          "method": "Quick rules",
+          "issues": [
+            "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+          ],
+          "outcome": "correct_review"
+        },
+        {
+          "language": "bn",
+          "mode": "ai",
+          "status": "needs_review",
+          "output": "",
+          "method": "Input checked before AI",
+          "issues": [
+            "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+          ],
+          "outcome": "correct_review"
+        }
+      ],
+      "displayed_draft_review": null
+    }
+  ],
+  "completed_utc": "2026-11-29T08:19:10.285504+00:00",
+  "counts": {
+    "all_facts_preserved": 9,
+    "answerable_withheld": 3,
+    "correct_review": 12
+  },
+  "grading_note": "For each of the nine shown drafts an AI reviewer read the full English or Bengali output against all predeclared facts. All three unmet expectations were empty English Local AI drafts on answerable notes. A withheld note does not count as a faithful draft."
+}

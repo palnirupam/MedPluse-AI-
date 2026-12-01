@@ -47,6 +47,22 @@ class AbbreviationTests(unittest.TestCase):
         self.assertEqual(expand_abbreviation("The patient had CO exposure.", "c/o")["status"], "invalid")
         self.assertEqual(expand_abbreviation("Use BD form at the reception desk.", "BD")["status"], "needs_review")
 
+    def test_written_schedules_and_conflicting_shorthand(self):
+        panel = Path(__file__).resolve().parents[1] / "eval/clinical/recommendation_audit_20261130/schedule_dev.jsonl"
+        for case in read_jsonl(panel):
+            with self.subTest(case=case["id"]):
+                result = expand_abbreviation(case["text"], case["abbreviation"])
+                self.assertEqual(result["output"], case["expected_expansion"])
+                self.assertEqual(result["status"], "draft" if case["expected_expansion"] else "needs_review")
+        cases = [
+            ("The oral tablet BD is recorded as twice daily with no nausea.", "BD", "twice daily"),
+            ("The oral tablet chart lists BD as 3 doses each day.", "BD", ""),
+            ("The inventory lists OD while the tablets are counted once per date.", "OD", ""),
+        ]
+        for text, term, expected in cases:
+            with self.subTest(text=text):
+                self.assertEqual(expand_abbreviation(text, term)["output"], expected)
+
 
 class DischargeRewriteTests(unittest.TestCase):
     def test_advice_needs_a_referral_even_when_the_form_is_incomplete(self):
@@ -234,6 +250,19 @@ class DischargeRewriteTests(unittest.TestCase):
                     self.assertEqual(result["source"], source)
                     self.assertTrue(result["issues"])
                     self.assertTrue(result["clinician_review_required"])
+
+    def test_appointment_directions_keep_every_instruction_in_both_languages(self):
+        note = "Keep the dressing dry. Bring your appointment letter. Visit the eye clinic on Friday."
+        for language, lines in (("en", ["Keep the dressing dry.", "Bring your appointment letter.",
+                                        "Visit the eye clinic on Friday."]),
+                                ("bn", ["ড্রেসিং শুকনো রাখুন।", "আপনার অ্যাপয়েন্টমেন্টের চিঠিটি সঙ্গে আনুন।",
+                                        "শুক্রবার চোখের ক্লিনিকে যান।"])):
+            with self.subTest(language=language):
+                result = rewrite_discharge(note, language)
+                self.assertEqual(result["status"], "draft")
+                self.assertEqual(result["output"].splitlines(), lines)
+                result = rewrite_discharge(note + " Bring it only if the clinic calls.", language)
+                self.assertEqual((result["status"], result["output"]), ("needs_review", ""))
 
     def test_bengali_calls_preserve_boundary_recipient_and_only_the_stated_urgency(self):
         for source, expected in (

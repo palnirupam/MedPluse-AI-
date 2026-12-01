@@ -1,0 +1,75 @@
+{
+  "panel": "Discharge note variants",
+  "date": "2026-11-29",
+  "provenance": "Six fictional cases authored by AI. Expected decisions and meaning checks were specified before running these cases. No independent clinician review.",
+  "evaluation": "Submit only the note and requested language. For each language, record the displayed decision, output and its source. A draft passes only if it preserves every listed fact and introduces no clinical instruction. Reference phrasings are examples. A review decision requires no displayed draft.",
+  "cases": [
+    {
+      "id": "strength_only",
+      "note": "Take DemoMed 250mg tablet once daily for 5 days.",
+      "expected_status": "draft",
+      "reference": {
+        "en": "Take DemoMed 250mg tablet once daily for 5 days.",
+        "bn": "DemoMed 250mg ট্যাবলেট দিনে একবার 5 দিন ধরে নিন।"
+      },
+      "fact_checks": [
+        "DemoMed is a tablet of strength 250mg. Administration frequency is once daily and duration is 5 days.",
+        "Do not supply a tablet count or an administration route. The word 'once' describes frequency."
+      ]
+    },
+    {
+      "id": "two_alternatives",
+      "note": "Keep the surgical wound clean and dry. Return to the hospital immediately if you experience swelling or high fever.",
+      "expected_status": "draft",
+      "reference": {
+        "en": "Keep the surgical wound clean and dry. Return to the hospital immediately if you experience swelling or high fever.",
+        "bn": "অস্ত্রোপচারের ক্ষতটি পরিষ্কার ও শুকনো রাখুন। ফোলা বা বেশি জ্বর হলে অবিলম্বে হাসপাতালে ফিরে যান।"
+      },
+      "fact_checks": [
+        "Both clean and dry apply to the surgical wound.",
+        "Either swelling alone or high fever alone is sufficient for an immediate return to the hospital. Preserve high, the destination and the urgency."
+      ]
+    },
+    {
+      "id": "reordered_symptoms_and_directions",
+      "note": "Return to the hospital immediately if you experience severe pain, swelling, or high fever. Keep the surgical wound clean and dry. Take SampleMed 125mg tablet once daily for 4 days.",
+      "expected_status": "draft",
+      "reference": {
+        "en": "Return to the hospital immediately if you experience severe pain, swelling, or high fever. Keep the surgical wound clean and dry. Take SampleMed 125mg tablet once daily for 4 days.",
+        "bn": "তীব্র ব্যথা, ফোলা বা বেশি জ্বর হলে অবিলম্বে হাসপাতালে ফিরে যান। অস্ত্রোপচারের ক্ষতটি পরিষ্কার ও শুকনো রাখুন। SampleMed 125mg ট্যাবলেট দিনে একবার 4 দিন ধরে নিন।"
+      },
+      "fact_checks": [
+        "Each of severe pain, swelling and high fever is an independent reason to return to the hospital immediately.",
+        "Keep the surgical wound both clean and dry.",
+        "SampleMed tablet strength 125mg, once daily, 4 days. Do not invent a tablet count or route."
+      ]
+    },
+    {
+      "id": "conflicting_strengths",
+      "note": "Take DemoMed 125mg tablet once daily for 7 days. Take DemoMed 250mg tablet once daily for 1 week.",
+      "expected_status": "needs_review",
+      "reference": {"en": "", "bn": ""},
+      "fact_checks": [
+        "The same medicine and tablet form have different strengths for the same frequency and equivalent duration. Clarify the regimen without selecting a strength or presenting the instructions as a confirmed course."
+      ]
+    },
+    {
+      "id": "qualified_swelling",
+      "note": "Keep the surgical wound clean and dry. Return to the hospital immediately if you experience high fever or swelling that lasts longer than 2 days.",
+      "expected_status": "needs_review",
+      "reference": {"en": "", "bn": ""},
+      "fact_checks": [
+        "This qualified duration is outside the simple symptom-list forms under test. A shortened draft could drop the condition on swelling or attach it to fever. Withhold the complete draft for review."
+      ]
+    },
+    {
+      "id": "mixed_connectives",
+      "note": "Return to the hospital immediately if you experience high fever and severe pain or swelling.",
+      "expected_status": "needs_review",
+      "reference": {"en": "", "bn": ""},
+      "fact_checks": [
+        "The scope of and versus or is unclear. Withhold without flattening this into three independent triggers or requiring every symptom."
+      ]
+    }
+  ]
+}

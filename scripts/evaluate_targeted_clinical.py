@@ -91,7 +91,7 @@ def compare(dataset, before, after):
     return {"dataset": str(dataset), "dataset_sha256": digest, "before": older_info, "after": newer_info,
             "summary": {side: summarize(cases, side) for side in ("before", "after")}, "cases": cases,
             "interpretation": "The evaluator accepts a single JSON fence. The current demo guard checks the original "
-                              "raw response and identifies Bengali drafts supplied by source templates. "
+                              "raw response and identifies drafts supplied by source templates. "
                               "Rewrite numbers and instruction/marker strings are literal checks only. "
                               "Every emitted rewrite still needs human review for additions and omissions."}
 

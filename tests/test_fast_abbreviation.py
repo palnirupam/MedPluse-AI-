@@ -29,12 +29,13 @@ class VerifiedAbbreviationTests(unittest.TestCase):
         self.model.config.model_type = "qwen3"
         self.model.generation_config.eos_token_id = [0, 1]
         self.model.generation_config.to_diff_dict.return_value = {"do_sample": True, "top_p": 0.95}
-        self.engine = Mock(model=self.model, tokenizer=self.tokenizer, device="cuda", metadata={})
+        self.engine = Mock(model=self.model, tokenizer=self.tokenizer, device="cuda", metadata={},
+                           max_input_tokens=GENERATION_SETTINGS["max_input_tokens"])
         self.engine.model_id, self.engine.revision = MODELS["base"]
         self.wrapper = BrowserClinicalGenerator(self.engine)
         for name in ("max_memory_allocated", "max_memory_reserved"):
             self.start_patch(patch.object(torch.cuda, name, return_value=0))
-        self.start_patch(patch("frontend.local_ai.render_prompt", return_value="prompt"))
+        self.start_patch(patch("clinical_ml.render_prompt", return_value="prompt"))
 
     def start_patch(self, patcher):
         patcher.start()

@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import re
+import unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -341,6 +342,22 @@ def signature(text):
     return " ".join(re.findall(r"\w+", text.casefold()))
 
 
+def clinical_words(text):
+    text = unicodedata.normalize("NFKC", text).casefold()
+    return tuple("".join(c if unicodedata.category(c)[0] in "LMN" else " " for c in text).split())
+
+
+_CLINICAL_TOKEN = re.compile(r"(\d+(?:[.,:/-]\d+)*|[<>≤≥=%°+−/]|-(?=\d))")
+
+
+def clinical_input_key(text):
+    # Keep the position of numeric values and medical operators in punctuation-normalized notes.
+    sequence = []
+    for index, part in enumerate(_CLINICAL_TOKEN.split(unicodedata.normalize("NFKC", text))):
+        sequence.extend((part,) if index % 2 else clinical_words(part))
+    return tuple(sequence)
+
+
 def validate_splits(splits):
     families, inputs, abstracts, ids = {}, {}, {}, set()
     unique = set()
@@ -349,7 +366,7 @@ def validate_splits(splits):
             raise ValueError(f"Empty {split} split")
         for row in rows:
             row_id, family = row["id"], row["family"]
-            fingerprint = signature(row["text"])
+            fingerprint = clinical_input_key(row["text"])
             case_key = (split, fingerprint, row.get("abbreviation"), row.get("language"), row.get("location"))
             if (not fingerprint or row_id in ids or case_key in unique or row["split"] != split
                     or families.setdefault(family, split) != split or inputs.setdefault(fingerprint, split) != split):
@@ -360,7 +377,8 @@ def validate_splits(splits):
             if abstract and abstracts.setdefault(abstract, split) != split:
                 raise ValueError(f"MeDAL abstract text leaked across splits in {row_id}")
             if (row["task"] == "abbreviation" and row["source"] == "synthetic" and row.get("ambiguous") is not None
-                    and f" {signature(row['expected_expansion'])} " in f" {fingerprint} "):
+                      and row.get("expected_expansion")
+                      and f" {signature(row['expected_expansion'])} " in f" {signature(row['text'])} "):
                 raise ValueError(f"Expansion disclosed in held-out question {row_id}")
             if row["task"] == "rewrite" and row.get("expected_action") != "review":
                 facts = row["required_facts"]

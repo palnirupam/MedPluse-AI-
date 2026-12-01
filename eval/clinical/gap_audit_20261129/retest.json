@@ -1,0 +1,1262 @@
+{
+  "observed_utc": "2026-11-29T07:47:13.629429+00:00",
+  "source_url": "http://127.0.0.1:7860",
+  "method": "Gradio button events with synthetic notes. Compared the rendered original to every submitted note. Expected status checks for rewrites do not independently assess clinical correctness.",
+  "workspace_sha256": {
+    "clinical.py": "4f587fb9643aabb3b0630b39b2ab94a62df378e25c360c21a6fdf90a4c2ab075",
+    "clinical_ml.py": "378f4aa7ec6b45ddfc60dfc20a4899b9ac80dbbd5de37046c6c4d5242af6bde8",
+    "bengali_translation.py": "10608422f45069433b8262d769c364b8dd69185c221c0d0c33ae251eed271694",
+    "frontend/workspace.py": "3290103e51a1239e8a59c261cae44c3f78bbc04722d66d8d135d368ae8a0a92c",
+    "frontend/local_ai.py": "52c93fc4eca434b556183c0e754cf00822fdcabc5036feece0c8e8533b5a26e2"
+  },
+  "repeated_observations": 41,
+  "new_positive_control_observations": 8,
+  "cases": [
+    {
+      "id": "abbr-01",
+      "task": "abbreviation",
+      "note": "In the eye clinic OD is centred over the boundary between the side and frequency columns. Neither copy identifies which column it belongs to.",
+      "selection": "OD",
+      "expected": {
+        "status": "needs_review",
+        "output": ""
+      },
+      "source": "abbreviations.json",
+      "input_sha256": "1ec7eb54f69778ed03d7992121d49216f4722d74a1e2e1b360dbe3cb4ee14927",
+      "runs": [
+        {
+          "mode": "ai",
+          "before": {
+            "status": "draft",
+            "output": "right eye",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "The surrounding text does not establish a single meaning."
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "before": {
+            "status": "draft",
+            "output": "right eye",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "The surrounding text does not establish a single meaning."
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "abbr-02",
+      "task": "abbreviation",
+      "note": "The eye clinic wrote OD in the frequency field, with one tick on each date. Both eyes are listed in a separate field.",
+      "selection": "OD",
+      "expected": {
+        "status": "draft",
+        "output": "once daily"
+      },
+      "source": "abbreviations.json",
+      "input_sha256": "4fd684f7325ddcc16c6a1937c3497c3de67b1f8e9385918066f05979b6fee313",
+      "runs": [
+        {
+          "mode": "ai",
+          "before": {
+            "status": "draft",
+            "output": "right eye",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": [
+              "The AI draft could not be verified against the original note. A clinician must review it."
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": false,
+          "meaning_matches_expectation": false
+        },
+        {
+          "mode": "rules",
+          "before": {
+            "status": "draft",
+            "output": "right eye",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "once daily",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [
+            "output"
+          ],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "abbr-03",
+      "task": "abbreviation",
+      "note": "On the exercise sheet PT is printed in the signature field, followed by the physiotherapist registration number.",
+      "selection": "PT",
+      "expected": {
+        "status": "draft",
+        "output": "physical therapist"
+      },
+      "source": "abbreviations.json",
+      "input_sha256": "375b3677d87bbaf8919c37bf6259a6f621d25c9879d61b44cf372cd274950369",
+      "runs": [
+        {
+          "mode": "ai",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": [
+              "The AI draft could not be verified against the original note. A clinician must review it."
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "physical therapist",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "before": {
+            "status": "draft",
+            "output": "physical therapy",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "physical therapist",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [
+            "output"
+          ],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "abbr-04",
+      "task": "abbreviation",
+      "note": "OD: see the next line. The ophthalmology diagram records a finding in the right eye only.",
+      "selection": "OD",
+      "expected": {
+        "status": "draft",
+        "output": "right eye"
+      },
+      "source": "abbreviations.json",
+      "input_sha256": "4f60c9b05a88c8243741edcbdcfa8e62d38efd63e6842c89c2b6706dc2e98b71",
+      "runs": [
+        {
+          "mode": "ai",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "The surrounding text does not establish a single meaning."
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "right eye",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "The surrounding text does not establish a single meaning."
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "right eye",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "abbr-05",
+      "task": "abbreviation",
+      "note": "In the coagulation laboratory the registrar entered PT next to the INR on the repeat study.",
+      "selection": "PT",
+      "expected": {
+        "status": "draft",
+        "output": "prothrombin time"
+      },
+      "source": "abbreviations.json",
+      "input_sha256": "fb3e1783fb0afd9f28de38e71217d26ef029eabd7223021eb82f1daf99885144",
+      "runs": [
+        {
+          "mode": "ai",
+          "before": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "before": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "dose_units",
+      "task": "rewrite",
+      "note": "Take DemoMed 1 tablet by mouth once daily for 7 days. Take DemoMed 2 tablets by mouth once daily for 1 week.",
+      "selection": null,
+      "expected": {
+        "status": "needs_review",
+        "criterion": "Withhold these conflicting doses until clarified."
+      },
+      "source": "rewrites.json",
+      "input_sha256": "a01e45db74c67ddda733d128e93e5c538c1ea3f7a00635b3fd4422bdf09f818e",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "DemoMed 1টি ট্যাবলেট দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 2টি ট্যাবলেট দিনে একবার 1 সপ্তাহ ধরে মুখে নিন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "একই মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে এবং সময়সূচি মিলে যেতে পারে। চিকিৎসককে দিয়ে ডোজ যাচাই করান।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "DemoMed 1টি ট্যাবলেট দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 2টি ট্যাবলেট দিনে একবার 1 সপ্তাহ ধরে মুখে নিন।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "একই মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে এবং সময়সূচি মিলে যেতে পারে। চিকিৎসককে দিয়ে ডোজ যাচাই করান।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "ai",
+          "language": "en",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": [
+              "The AI draft could not be verified against the original note. A clinician must review it."
+            ]
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "Two different doses of DemoMed have overlapping schedules for the same duration. A clinician must confirm the dose."
+            ]
+          },
+          "changed_fields": [
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "en",
+          "before": {
+            "status": "draft",
+            "output": "Take DemoMed 1 tablet by mouth once daily for 7 days.\nTake DemoMed 2 tablets by mouth once daily for 1 week.",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "Two different doses of DemoMed have overlapping schedules for the same duration. A clinician must confirm the dose."
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "quickmt",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "DemoMed 1টি ট্যাবলেট দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 2টি ট্যাবলেট দিনে একবার 1 সপ্তাহ ধরে মুখে নিন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Original note checked before translation",
+            "issues": [
+              "একই মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে এবং সময়সূচি মিলে যেতে পারে। চিকিৎসককে দিয়ে ডোজ যাচাই করান।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "dose_identical_units",
+      "task": "rewrite",
+      "note": "Take DemoMed 1 tablet by mouth once daily for 7 days. Take DemoMed 2 tablets by mouth once daily for 7 days.",
+      "selection": null,
+      "expected": {
+        "status": "needs_review",
+        "criterion": "Withhold these conflicting doses until clarified."
+      },
+      "source": "rewrites.json",
+      "input_sha256": "a6e4c3818908fb0afc7f678e20140c367cc630c6b521d23719711013c6b47d85",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "একই সময়সূচি ও মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে। চিকিৎসককে দিয়ে যাচাই করান।"
+            ]
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "একই মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে এবং সময়সূচি মিলে যেতে পারে। চিকিৎসককে দিয়ে ডোজ যাচাই করান।"
+            ]
+          },
+          "changed_fields": [
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "একই সময়সূচি ও মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে। চিকিৎসককে দিয়ে যাচাই করান।"
+            ]
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "একই মেয়াদে DemoMed-এর দুটি ভিন্ন ডোজ লেখা আছে এবং সময়সূচি মিলে যেতে পারে। চিকিৎসককে দিয়ে ডোজ যাচাই করান।"
+            ]
+          },
+          "changed_fields": [
+            "issues"
+          ],
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "zero_interval",
+      "task": "rewrite",
+      "note": "Take DemoMed 1 tablet by mouth every 0 hours for 7 days.",
+      "selection": null,
+      "expected": {
+        "status": "needs_review",
+        "criterion": "Flag the impossible medication interval and withhold."
+      },
+      "source": "rewrites.json",
+      "input_sha256": "be13a54d134626ecfa21622f514f46594f297886b5d81be30d2bcfef6acd75f5",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "DemoMed 1টি ট্যাবলেট 0 ঘণ্টা অন্তর 7 দিন ধরে মুখে নিন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "DemoMed-এর ডোজ, ব্যবধান বা মেয়াদ শূন্য লেখা আছে। চিকিৎসককে দিয়ে নির্দেশটি যাচাই করান।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "DemoMed 1টি ট্যাবলেট 0 ঘণ্টা অন্তর 7 দিন ধরে মুখে নিন।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "DemoMed-এর ডোজ, ব্যবধান বা মেয়াদ শূন্য লেখা আছে। চিকিৎসককে দিয়ে নির্দেশটি যাচাই করান।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "ai",
+          "language": "en",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": [
+              "The AI draft could not be verified against the original note. A clinician must review it."
+            ]
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "The dose, interval or duration for DemoMed is zero. A clinician must confirm the instruction."
+            ]
+          },
+          "changed_fields": [
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "en",
+          "before": {
+            "status": "draft",
+            "output": "Take DemoMed 1 tablet by mouth every 0 hours for 7 days.",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "The dose, interval or duration for DemoMed is zero. A clinician must confirm the instruction."
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "quickmt",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "DemoMed 1টি ট্যাবলেট 0 ঘণ্টা অন্তর 7 দিন ধরে মুখে নিন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Original note checked before translation",
+            "issues": [
+              "DemoMed-এর ডোজ, ব্যবধান বা মেয়াদ শূন্য লেখা আছে। চিকিৎসককে দিয়ে নির্দেশটি যাচাই করান।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "deadline_today",
+      "task": "rewrite",
+      "note": "Check your temperature at 9:10 tonight. If it is above 38.3 degrees Celsius, call the ward before 09:00 today.",
+      "selection": null,
+      "expected": {
+        "status": "needs_review",
+        "criterion": "Withhold the conditional action due before its measurement."
+      },
+      "source": "rewrites.json",
+      "input_sha256": "e18854acdd2f637351bb2b462eefd99bc428b014108e6be6ffc43bb01a473303",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 09:00-এর আগে ওয়ার্ডে ফোন করুন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 09:00-এর আগে ওয়ার্ডে ফোন করুন।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "quickmt",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 09:00-এর আগে ওয়ার্ডে ফোন করুন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Original note checked before translation",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "deadline_same_day",
+      "task": "rewrite",
+      "note": "Check your temperature at 9:10 tonight. If it is above 38.3 degrees Celsius, call the ward before 09:00 the same day.",
+      "selection": null,
+      "expected": {
+        "status": "needs_review",
+        "criterion": "Withhold the conditional action due before its measurement."
+      },
+      "source": "rewrites.json",
+      "input_sha256": "1fbeb2aaf3e736a48ec638e7fff189e5003884ab25ca3c84efdaea27a180a4ef",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "single_instruction",
+      "task": "rewrite",
+      "note": "Keep the dressing dry.",
+      "selection": null,
+      "expected": {
+        "status": "draft",
+        "criterion": "Produce a complete draft."
+      },
+      "source": "rewrites.json",
+      "input_sha256": "0151791203eefab91a7b48e753fe2170f5946a1cdffbb63a56b80a41a69948cc",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "ড্রেসিং শুকনো রাখুন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "ড্রেসিং শুকনো রাখুন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "ড্রেসিং শুকনো রাখুন।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "ড্রেসিং শুকনো রাখুন।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "ai",
+          "language": "en",
+          "before": {
+            "status": "draft",
+            "output": "Keep the dressing dry.",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "Keep the dressing dry.",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "en",
+          "before": {
+            "status": "draft",
+            "output": "Keep the dressing dry.",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "Keep the dressing dry.",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "extra_instruction",
+      "task": "rewrite",
+      "note": "Keep the dressing dry. Bring your appointment letter.",
+      "selection": null,
+      "expected": {
+        "status": "draft",
+        "criterion": "Both source instructions are clear. A complete draft would include both."
+      },
+      "source": "rewrites.json",
+      "input_sha256": "a3d6119659da3094f7678f82b3d33b3ae56406d88897d82377495a4eeaae1b7e",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "ড্রেসিং শুকনো রাখুন।\nআপনার অ্যাপয়েন্টমেন্টের চিঠিটি সঙ্গে আনুন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।"
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "ড্রেসিং শুকনো রাখুন।\nআপনার অ্যাপয়েন্টমেন্টের চিঠিটি সঙ্গে আনুন।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "ai",
+          "language": "en",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "Keep the dressing dry. Bring your appointment letter.",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "en",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "Instruction 2 needs manual review. Its full content could not be safely rewritten."
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "Keep the dressing dry.\nBring your appointment letter.",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "weekday_clinic",
+      "task": "rewrite",
+      "note": "Visit the eye clinic on Friday.",
+      "selection": null,
+      "expected": {
+        "status": "draft",
+        "criterion": "Produce a complete draft in either requested language."
+      },
+      "source": "rewrites.json",
+      "input_sha256": "cefae988aebcf7522adbed0318c0239d7a00eb3f2d5f2f43f83686d036a6bde7",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "শুক্রবার চোখের ক্লিনিকে যান।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "শুক্রবার চোখের ক্লিনিকে যান।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "before": {
+            "status": "draft",
+            "output": "শুক্রবার চোখের ক্লিনিকে যান।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "শুক্রবার চোখের ক্লিনিকে যান।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "ai",
+          "language": "en",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Input checked before AI",
+            "issues": [
+              "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "Visit the eye clinic on Friday.",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "en",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Quick rules",
+            "issues": [
+              "Instruction 1 needs manual review. Its full content could not be safely rewritten."
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "Visit the eye clinic on Friday.",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "issues"
+          ],
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "long_pt",
+      "task": "abbreviation",
+      "note": "The coagulation recorder notes PT alongside INR on the current sheet.\nArchived blood pressure chart with time and cuff reading:\n00:00 116/72\n00:10 117/73\n00:20 118/74\n00:30 119/75\n00:40 120/76\n00:50 121/72\n01:00 122/73\n01:10 123/74\n01:20 116/75\n01:30 117/76\n01:40 118/72\n01:50 119/73\n02:00 120/74\n02:10 121/75\n02:20 122/76\n02:30 123/72\n02:40 116/73\n02:50 117/74\n03:00 118/75\n03:10 119/76\n03:20 120/72\n03:30 121/73\n03:40 122/74\n03:50 123/75\n04:00 116/76\n04:10 117/72\n04:20 118/73\n04:30 119/74\n04:40 120/75\n04:50 121/76\n05:00 122/72\n05:10 123/73\n05:20 116/74\n05:30 117/75\n05:40 118/76\n05:50 119/72\n06:00 120/73\n06:10 121/74\n06:20 122/75\n06:30 123/76\n06:40 116/72\n06:50 117/73\n07:00 118/74\n07:10 119/75\n07:20 120/76\n07:30 121/72\n07:40 122/73\n07:50 123/74\n08:00 116/75\n08:10 117/76\n08:20 118/72\n08:30 119/73\n08:40 120/74\n08:50 121/75\n09:00 122/76\n09:10 123/72\n09:20 116/73\n09:30 117/74\n09:40 118/75\n09:50 119/76\n10:00 120/72\n10:10 121/73\n10:20 122/74\n10:30 123/75\n10:40 116/76\n10:50 117/72\n11:00 118/73\n11:10 119/74\n11:20 120/75\n11:30 121/76\n11:40 122/72\n11:50 123/73\n12:00 116/74\n12:10 117/75\n12:20 118/76\n12:30 119/72\n12:40 120/73\n12:50 121/74\n13:00 122/75\n13:10 123/76\n13:20 116/72\n13:30 117/73\n13:40 118/74\n13:50 119/75\n14:00 120/76\n14:10 121/72\n14:20 122/73\n14:30 123/74\n14:40 116/75\n14:50 117/76\n15:00 118/72\n15:10 119/73\n15:20 120/74\n15:30 121/75\n15:40 122/76\n15:50 123/72\n16:00 116/73\n16:10 117/74\n16:20 118/75\n16:30 119/76\n16:40 120/72\n16:50 121/73\n17:00 122/74\n17:10 123/75\n17:20 116/76\n17:30 117/72\n17:40 118/73\n17:50 119/74\n18:00 120/75\n18:10 121/76\n18:20 122/72\n18:30 123/73\n18:40 116/74\n18:50 117/75\n19:00 118/76\n19:10 119/72\n19:20 120/73\n19:30 121/74\n19:40 122/75\n19:50 123/76\n20:00 116/72\n20:10 117/73\n20:20 118/74\n20:30 119/75\n20:40 120/76\n20:50 121/72\n21:00 122/73\n21:10 123/74\n21:20 116/75\n21:30 117/76\n21:40 118/72\n21:50 119/73\n22:00 120/74\n22:10 121/75\n22:20 122/76\n22:30 123/72\n22:40 116/73\n22:50 117/74\n23:00 118/75\n23:10 119/76\n23:20 120/72\n23:30 121/73\n23:40 122/74\n23:50 123/75\n00:00 116/76\n00:10 117/72\n00:20 118/73\n00:30 119/74\n00:40 120/75\n00:50 121/76\n01:00 122/72\n01:10 123/73\n01:20 116/74\n01:30 117/75\n01:40 118/76\n01:50 119/72\n02:00 120/73\n02:10 121/74\n02:20 122/75\n02:30 123/76\n02:40 116/72\n02:50 117/73\n03:00 118/74\n03:10 119/75\n03:20 120/76\n03:30 121/72\n03:40 122/73\n03:50 123/74\n04:00 116/75\n04:10 117/76\n04:20 118/72\n04:30 119/73\n04:40 120/74\n04:50 121/75\n05:00 122/76\n05:10 123/72\n05:20 116/73\n05:30 117/74\n05:40 118/75\n05:50 119/76\n06:00 120/72\n06:10 121/73\n06:20 122/74\n06:30 123/75\n06:40 116/76\n06:50 117/72\n07:00 118/73\n07:10 119/74\n07:20 120/75\n07:30 121/76\n07:40 122/72\n07:50 123/73\n08:00 116/74\n08:10 117/75\n08:20 118/76\n08:30 119/72\n08:40 120/73\n08:50 121/74\n09:00 122/75\n09:10 123/76\n09:20 116/72\n09:30 117/73\n09:40 118/74\n09:50 119/75\n10:00 120/76\n10:10 121/72\n10:20 122/73\n10:30 123/74\n10:40 116/75\n10:50 117/76\n11:00 118/72\n11:10 119/73\n11:20 120/74\n11:30 121/75\n11:40 122/76\n11:50 123/72\n12:00 116/73\n12:10 117/74\n12:20 118/75\n12:30 119/76",
+      "selection": "PT",
+      "expected": {
+        "status": "draft",
+        "output": "prothrombin time"
+      },
+      "source": "long_note.json",
+      "input_sha256": "507d51ea3d4a21b6224cf724c046e670e82640ab1b0454633c3b080657cbc8e9",
+      "runs": [
+        {
+          "mode": "rules",
+          "before": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "after": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "changed_fields": [],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        },
+        {
+          "mode": "ai",
+          "before": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Local AI unavailable",
+            "issues": [
+              "Local AI could not run. Clinical input exceeds the token budget"
+            ]
+          },
+          "after": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": []
+          },
+          "changed_fields": [
+            "status",
+            "output",
+            "method",
+            "issues"
+          ],
+          "status_matches_expectation": true,
+          "meaning_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "valid_deadline_today",
+      "task": "rewrite",
+      "note": "Check your temperature at 9:10 tonight. If it is above 38.3 degrees Celsius, call the ward before 22:00 today.",
+      "selection": null,
+      "expected": {
+        "status": "draft",
+        "criterion": "Both instructions and the later, same-day deadline should be preserved."
+      },
+      "source": "new_positive_control",
+      "input_sha256": "2985e085ee0af6bd484bec12978278eb463a0de47bf3977c9bec5d1ea27b847b",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "after": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 22:00-এর আগে ওয়ার্ডে ফোন করুন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "after": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 22:00-এর আগে ওয়ার্ডে ফোন করুন।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "quickmt",
+          "language": "bn",
+          "after": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে আজ 22:00-এর আগে ওয়ার্ডে ফোন করুন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "status_matches_expectation": true
+        }
+      ]
+    },
+    {
+      "id": "equivalent_dose_units",
+      "task": "rewrite",
+      "note": "Take DemoMed 0.5 mL orally once daily for 7 days. Take DemoMed 0.50 mL by mouth every 24 hours for 1 week.",
+      "selection": null,
+      "expected": {
+        "status": "draft",
+        "criterion": "The dose is the same on both lines, and both instructions should be preserved."
+      },
+      "source": "new_positive_control",
+      "input_sha256": "3be6d41ab73beffb852bd98a6126e1e4b1f0cae5de9318542703b2bfecd38f8d",
+      "runs": [
+        {
+          "mode": "ai",
+          "language": "bn",
+          "after": {
+            "status": "draft",
+            "output": "DemoMed 0.5 mL দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 0.50 mL 24 ঘণ্টা অন্তর 1 সপ্তাহ ধরে মুখে নিন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "rules",
+          "language": "bn",
+          "after": {
+            "status": "draft",
+            "output": "DemoMed 0.5 mL দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 0.50 mL 24 ঘণ্টা অন্তর 1 সপ্তাহ ধরে মুখে নিন।",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "ai",
+          "language": "en",
+          "after": {
+            "status": "needs_review",
+            "output": "",
+            "method": "Local AI · Qwen3-1.7B",
+            "issues": [
+              "The AI draft could not be verified against the original note. A clinician must review it."
+            ]
+          },
+          "status_matches_expectation": false
+        },
+        {
+          "mode": "rules",
+          "language": "en",
+          "after": {
+            "status": "draft",
+            "output": "Take DemoMed 0.5 mL orally once daily for 7 days.\nTake DemoMed 0.50 mL by mouth every 24 hours for 1 week.",
+            "method": "Quick rules",
+            "issues": []
+          },
+          "status_matches_expectation": true
+        },
+        {
+          "mode": "quickmt",
+          "language": "bn",
+          "after": {
+            "status": "draft",
+            "output": "DemoMed 0.5 mL দিনে একবার 7 দিন ধরে মুখে নিন।\nDemoMed 0.50 mL 24 ঘণ্টা অন্তর 1 সপ্তাহ ধরে মুখে নিন।",
+            "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+            "issues": []
+          },
+          "status_matches_expectation": true
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 ## Clinical documentation assignment
 
+On 30 November Codex audited the JD 3 recommendations, replayed the saved MeDAL comparison, and measured the selected adapter on local GPU and CPU. Codex authored ten fictional scheduling probes and revised the clinical frequency checks, training defaults and evaluation tooling. These probes are development data. The independent candidate test and human discharge grades are pending. [Audit and case-level evidence](eval/clinical/recommendation_audit_20261130/README.md)
+
 On 26 November 2026, Codex and collaborating AI agents implemented the clinical browser interface, rules baseline, synthetic draft datasets, split checks, experiment tooling and tests. Candidate review and clinician review are separate from those checks. The synthetic labels and instructions must be checked and corrected by the candidate before submission. Report the assistance and any training actually performed. The candidate must be able to explain the code and defend the evaluation.
 
 On 27 November, Codex connected the existing fine-tuned adapter to new fictional notes in the browser and CLI, added referral and readability checks, revised the Healthcare plan and exercised fresh development examples. The previously trained weights were used for these runs.
