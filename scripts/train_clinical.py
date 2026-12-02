@@ -70,13 +70,16 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--smoke", action="store_true", help="Up to three optimizer steps on synthetic training drafts")
     mode.add_argument("--pilot", action="store_true", help="Development-only QLoRA on synthetic drafts and published MeDAL labels")
+    mode.add_argument("--pilot-from", type=Path, help="Continue balanced development QLoRA from verified adapter weights")
     mode.add_argument("--bengali-pilot-from", type=Path, help="60-step Bengali-focused pilot from verified adapter weights")
     parser.add_argument("--steps", type=int)
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--online", action="store_true", help="Allow downloads of the pinned base snapshot")
     args = parser.parse_args()
-    if args.bengali_pilot_from:
+    initializer = args.pilot_from or args.bengali_pilot_from
+    if initializer:
         args.pilot = True
+    if args.bengali_pilot_from:
         if args.steps not in (None, 60):
             parser.error("The Bengali pilot uses 60 steps (40 Bengali plus 20 rehearsal)")
         args.steps = 60
@@ -112,13 +115,13 @@ def main():
     sampler = random.Random(args.seed)
     runtime = ClinicalGenerator(online=args.online).load()
     model = prepare_model_for_kbit_training(runtime.model, gradient_checkpointing_kwargs={"use_reentrant": False})
-    if args.bengali_pilot_from:
-        parent = validate_adapter(args.bengali_pilot_from, runtime.model_id)
+    if initializer:
+        parent = validate_adapter(initializer, runtime.model_id)
         if (parent.get("clinical_contract") != CLINICAL_CONTRACT or parent.get("reload_verified") is not True
                 or parent["base_model_revision"] != runtime.revision
                 or parent.get("chat_template_sha256") != runtime.metadata["chat_template_sha256"]):
             raise ValueError("Initializer must match the clinical base revision and tokenizer template and pass reload")
-        model = PeftModel.from_pretrained(model, str(args.bengali_pilot_from), is_trainable=True, use_safetensors=True)
+        model = PeftModel.from_pretrained(model, str(initializer), is_trainable=True, use_safetensors=True)
     else:
         model = get_peft_model(model, LoraConfig(r=8, lora_alpha=16, bias="none", task_type="CAUSAL_LM",
                                                 target_modules=["q_proj", "v_proj"]))
@@ -182,9 +185,10 @@ def main():
         metadata.update(optimizer_example_ids=used_ids, pilot_schedule="Round robin by source, task, and rewrite language",
                         optimizer_example_groups=[(row["source"], row["task"], row.get("language")) for row, _ in examples])
     if args.bengali_pilot_from:
-        metadata.update(training_kind="clinical_bengali_focused_pilot", pilot_schedule="Two Bengali steps then one rehearsal",
-                        optimizer_initialization="fresh AdamW", parent_optimizer_steps=parent["optimizer_steps"],
-                        parent_training_metadata_sha256=file_hash(args.bengali_pilot_from / "training_metadata.json"),
+        metadata.update(training_kind="clinical_bengali_focused_pilot", pilot_schedule="Two Bengali steps then one rehearsal")
+    if initializer:
+        metadata.update(optimizer_initialization="fresh AdamW", parent_optimizer_steps=parent["optimizer_steps"],
+                        parent_training_metadata_sha256=file_hash(initializer / "training_metadata.json"),
                         parent_adapter_weights_sha256=parent["artifact_sha256"]["adapter_model.safetensors"])
     model.eval()
     model.config.use_cache = True

@@ -1,0 +1,126 @@
+{
+  "panel": "medal",
+  "rows": 150,
+  "protocol": {
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "batch_size": 8,
+    "generation_settings": {
+      "enable_thinking": false,
+      "add_special_tokens": false,
+      "do_sample": false,
+      "max_input_tokens": 1536,
+      "max_new_tokens": 512,
+      "padding_side": "left",
+      "num_beams": 1
+    },
+    "datasets": {
+      "tmp/medal/test.jsonl": "6a7cae11333827d9023aea393f2e2312bc2f9fc9b4aee06cc54abcf1ab211d25"
+    }
+  },
+  "models": {
+    "rules": {
+      "counts": {
+        "rules/abbreviation/draft": {
+          "withheld_answerable": 149,
+          "invalid": 1
+        }
+      }
+    },
+    "clinical_continuation_20261201": {
+      "counts": {
+        "guarded/abbreviation/draft": {
+          "withheld_answerable": 149,
+          "invalid": 1
+        },
+        "raw/abbreviation/draft": {
+          "wrong_expansion": 120,
+          "exact": 29,
+          "invalid": 1
+        }
+      },
+      "weights_sha256": "214e984c0bc0669df94fea8a2dc9156be8661337204c49a5c6f0fc913be4dc4a",
+      "runtime": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "device": "cuda",
+        "offline_requested": true,
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.21.3",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "sentence-transformers": "5.7.0"
+        },
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "quantization": "4bit",
+        "dtype": "torch.float16",
+        "memory_bytes": 1333643520,
+        "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "adapter_kind": "clinical_development_pilot",
+        "adapter_weights_sha256": "214e984c0bc0669df94fea8a2dc9156be8661337204c49a5c6f0fc913be4dc4a",
+        "model_weights_sha256": {
+          "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        }
+      },
+      "batch_sizes": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6
+      ]
+    }
+  },
+  "historical_kaggle_results": {
+    "rules": {
+      "report": "eval/clinical/medal_comparison_20261127/kaggle/test_rules.json",
+      "expansion_exact": {
+        "numerator": 0,
+        "denominator": 150,
+        "value": 0.0
+      }
+    },
+    "base": {
+      "report": "eval/clinical/medal_comparison_20261127/kaggle/test_base.json",
+      "expansion_exact": {
+        "numerator": 0,
+        "denominator": 150,
+        "value": 0.0
+      }
+    },
+    "larger": {
+      "report": "eval/clinical/medal_comparison_20261127/kaggle/test_larger.json",
+      "expansion_exact": {
+        "numerator": 20,
+        "denominator": 150,
+        "value": 0.13333333333333333
+      }
+    },
+    "adapter": {
+      "report": "eval/clinical/medal_comparison_20261127/kaggle/test_adapter.json",
+      "expansion_exact": {
+        "numerator": 22,
+        "denominator": 150,
+        "value": 0.14666666666666667
+      }
+    }
+  }
+}

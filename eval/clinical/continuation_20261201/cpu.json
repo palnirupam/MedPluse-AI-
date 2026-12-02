@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "adapter_kind": "clinical_development_pilot",
+  "adapter_weights_sha256": "214e984c0bc0669df94fea8a2dc9156be8661337204c49a5c6f0fc913be4dc4a",
+  "parameter_count": 1722180608,
+  "device": "cpu",
+  "machine": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "torch_version": "2.9.1+cu128",
+  "cpu_threads": 2,
+  "weights": "bitsandbytes NF4 double-quant",
+  "compute_dtype": "float32",
+  "model_footprint_bytes": 1956221184,
+  "case_id": "abbr-dev-frequency-calendar-1",
+  "load_seconds": 33.15509970000039,
+  "prompt_tokens": 176,
+  "output_tokens": 16,
+  "timed_generate_seconds": 29.29476530000011,
+  "output_tokens_per_second": 0.5461726638240021,
+  "scope": "One synthetic prompt. Load excluded. Timed generation includes prefill and 16 output tokens."
+}

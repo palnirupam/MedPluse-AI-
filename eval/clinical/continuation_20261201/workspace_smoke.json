@@ -1,0 +1,50 @@
+{
+  "default": {
+    "adapter": "clinical_kaggle_targeted_pilot",
+    "weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+    "checks": [
+      {
+        "id": "abbr-dev-clotting-log-1",
+        "status": "draft",
+        "method": "Local AI · Qwen3-1.7B",
+        "text": "prothrombin time"
+      },
+      {
+        "id": "schedule-dev-qid-three",
+        "status": "needs_review",
+        "method": "Input checked before AI",
+        "text": ""
+      },
+      {
+        "id": "rewrite-dev-check-after-rest-bn",
+        "status": "draft",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "text": "4 দিন বিশ্রাম নিন।\n8 দিন পরে আবার দেখাতে আসুন।"
+      }
+    ]
+  },
+  "continuation": {
+    "adapter": "clinical_continuation_20261201",
+    "weights_sha256": "214e984c0bc0669df94fea8a2dc9156be8661337204c49a5c6f0fc913be4dc4a",
+    "checks": [
+      {
+        "id": "abbr-dev-clotting-log-1",
+        "status": "draft",
+        "method": "Local AI · Qwen3-1.7B",
+        "text": "prothrombin time"
+      },
+      {
+        "id": "schedule-dev-qid-three",
+        "status": "needs_review",
+        "method": "Input checked before AI",
+        "text": ""
+      },
+      {
+        "id": "rewrite-dev-check-after-rest-bn",
+        "status": "draft",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "text": "4 দিন বিশ্রাম নিন।\n8 দিন পরে আবার দেখাতে আসুন।"
+      }
+    ]
+  }
+}

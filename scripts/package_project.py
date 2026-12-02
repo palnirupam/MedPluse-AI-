@@ -47,10 +47,16 @@ def clinical_adapter_files(directory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--clinical", action="store_true", help="Include the two clinical adapters, reviews and reports.")
+    parser.add_argument("--clinical", action="store_true", help="Include the 36-step and 48-step adapters, reviews and reports.")
+    parser.add_argument("--clinical-adapter", type=Path, help="Include an additional clinical adapter from models/.")
     args = parser.parse_args()
+    if args.clinical_adapter is not None:
+        extra_adapter = args.clinical_adapter.resolve()
+        if not args.clinical or extra_adapter.parent != ROOT / "models":
+            parser.error("--clinical-adapter requires --clinical and a directory directly under models/")
     OUTPUT.mkdir(exist_ok=True)
     names = ["demo.py", "app.py", "bengali_translation.py", "clinical.py", "clinical_app.py", "clinical_ml.py", "medpulse.py", "ml_runtime.py", "train.py", "train.ipynb", "README.md", "NOTICE.md", "AI_USE.md", "PROJECT_PLAN.md", "pyproject.toml", "requirements.txt", "requirements-ml.txt", "requirements-docs.txt", "requirements-lock.txt"]
+    names += ["clinical_medication.py", "clinical_narrative.py"]
     frontend_files = ["frontend/__init__.py", "frontend/workspace.py", "frontend/workspace.css", "frontend/local_ai.py"]
     files = [(ROOT / name, name) for name in names + frontend_files]
     for folder in ("scripts", "tests", "data", "eval", "docs"):
@@ -59,11 +65,18 @@ def main():
                   and (file.suffix in {".py", ".json", ".jsonl", ".md", ".csv", ".patch"} or file.name.endswith(".jsonl.template"))]
     files += [(file, file.relative_to(ROOT).as_posix()) for file in (ROOT / "output/pdf").glob("*.pdf")]
     if args.clinical:
-        for name in (".gitignore", ".gitattributes", "docs/Qwen3-LICENSE.txt", "artifacts/medpulse_medal_comparison.ipynb"):
+        for name in (".gitignore", ".gitattributes", "docs/Qwen3-LICENSE.txt", "artifacts/medpulse_medal_comparison.ipynb",
+                     "eval/clinical/candidate_review_20261202/MedPulse_Manual_Review_Public.xlsx"):
             files.append((ROOT / name, name))
-        for name in ("clinical_kaggle_pilot", "clinical_kaggle_targeted_pilot"):
+        names = ["clinical_kaggle_pilot", "clinical_kaggle_targeted_pilot"]
+        filename = "medpulse_healthcare_project.zip"
+        if args.clinical_adapter is not None:
+            if extra_adapter.name not in names:
+                names.append(extra_adapter.name)
+            filename = f"medpulse_healthcare_project_{extra_adapter.name}.zip"
+        for name in names:
             files.extend(clinical_adapter_files(ROOT / "models" / name))
-        archive(OUTPUT / "medpulse_healthcare_project.zip", files)
+        archive(OUTPUT / filename, files)
         return
     archive(OUTPUT / "medpulse_colab_project.zip", files)
     with ZipFile(OUTPUT / "medpulse_colab_project.zip") as check:

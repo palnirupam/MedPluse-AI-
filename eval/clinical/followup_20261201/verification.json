@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01",
+  "unittest": {
+    "status": "pass",
+    "tests": 201
+  },
+  "scoped_ruff": "pass",
+  "pip_check": "pass",
+  "actual_callback_cases": 24,
+  "actual_rewrite_counts": {
+    "local_ai": 3,
+    "quick_rules": 6,
+    "quickmt": 3
+  },
+  "actual_controls_withheld": 14,
+  "code_sha256": {
+    "clinical.py": "1d839415eb8d5ec6f3d80617e65f370831697eabcf00b266ae66db8848a44f8f",
+    "clinical_ml.py": "323f606e0cf54b31ee56716e8e8cb99eb3b226150278014f76b22eae40d2084b",
+    "bengali_translation.py": "10608422f45069433b8262d769c364b8dd69185c221c0d0c33ae251eed271694",
+    "frontend/workspace.py": "598d7c4f5ed262d93dbdaaaf63cb5c52f964817def43e48b016577124b9bd16b",
+    "eval/clinical/gap_closure_20261201/replay.py": "ac540bad4d478b1fdfb30211a305574b47f25b6e1120f49eb8bf70ca3dd5d277"
+  },
+  "summary_sha256": "684a1ae0d367a15e6f54b88d059ba6076c4b53f224f9a58fd58b1f365347b649",
+  "workspace_sha256": "6060703d9b7a7637f9356a9a41913e4be6b0e1c3c6dd50fc2e8ca9669d89762d",
+  "quickmt_results_sha256": "2925d4c57e22aadee86b30c75e3d52fd5b8c52b5e166b965c2990a5a0ffdeba6",
+  "reference_review_sha256": "00fabd04ec72b173817d537867d6db22f5380eec07bce7f8892398706a2f06f8",
+  "model_weights_changed": false,
+  "human_review": "pending",
+  "larger_model": "blocked before download: WinError10013"
+}

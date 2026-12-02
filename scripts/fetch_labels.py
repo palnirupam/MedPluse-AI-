@@ -162,35 +162,46 @@ def main():
     sources, chunks, failures = [], [], []
     for ingredient, aliases in INGREDIENTS.items():
         selected = False
-        for offset in range(5):
-            query = f'openfda.product_type.exact:"HUMAN OTC DRUG" AND openfda.substance_name.exact:"{aliases[0].upper()}"'
-            url = "https://api.fda.gov/drug/label.json?" + urlencode({"search": query, "limit": 1, "skip": offset})
-            try:
-                payload, raw = fetch_json(url)
-                labels = payload.get("results", [])
-                if not isinstance(labels, list) or len(labels) != 1:
-                    raise ValueError("Expected exactly one source label")
-                label = labels[0]
-                validate_label(label, ingredient)
-                retrieved_at = datetime.now(timezone.utc).isoformat()
-                digest = hashlib.sha256(raw).hexdigest()
-                relative = Path("raw") / ingredient / f"{label['set_id']}_v{label['version']}_{digest[:16]}.json"
-                save_raw_snapshot(directory / relative, raw)
-                source_url = "https://api.fda.gov/drug/label.json?" + urlencode({"search": f'set_id:"{label["set_id"]}"', "limit": 1})
-                label_chunks = make_chunks(label, ingredient, source_url)
-                sources.append({
-                    "ingredient": ingredient, "set_id": label["set_id"], "version": str(label["version"]),
-                    "label_version": str(label["version"]), "effective_time": label["effective_time"],
-                    "retrieved_at_utc": retrieved_at, "raw_path": relative.as_posix(), "sha256": digest,
-                    "api_request_url": url, "source_url": source_url,
-                    "chunk_ids": [chunk["id"] for chunk in label_chunks],
-                })
-                chunks.extend(label_chunks)
-                print(f"Fetched {ingredient}: {label['set_id']} version {label['version']}; {len(label_chunks)} complete sections")
-                selected = True
+        for alias in aliases:
+            for offset in range(5):
+                query = f'openfda.product_type.exact:"HUMAN OTC DRUG" AND openfda.substance_name.exact:"{alias.upper()}"'
+                url = "https://api.fda.gov/drug/label.json?" + urlencode({"search": query, "limit": 1, "skip": offset})
+                try:
+                    payload, raw = fetch_json(url)
+                    labels = payload.get("results", [])
+                    if not isinstance(labels, list):
+                        raise ValueError("Expected a source label list")
+                    if not labels:
+                        break
+                    if len(labels) != 1:
+                        raise ValueError("Expected exactly one source label")
+                    label = labels[0]
+                    validate_label(label, ingredient)
+                    retrieved_at = datetime.now(timezone.utc).isoformat()
+                    digest = hashlib.sha256(raw).hexdigest()
+                    relative = Path("raw") / ingredient / f"{label['set_id']}_v{label['version']}_{digest[:16]}.json"
+                    save_raw_snapshot(directory / relative, raw)
+                    source_url = "https://api.fda.gov/drug/label.json?" + urlencode({"search": f'set_id:"{label["set_id"]}"', "limit": 1})
+                    label_chunks = make_chunks(label, ingredient, source_url)
+                    sources.append({
+                        "ingredient": ingredient, "set_id": label["set_id"], "version": str(label["version"]),
+                        "label_version": str(label["version"]), "effective_time": label["effective_time"],
+                        "retrieved_at_utc": retrieved_at, "raw_path": relative.as_posix(), "sha256": digest,
+                        "api_request_url": url, "source_url": source_url,
+                        "chunk_ids": [chunk["id"] for chunk in label_chunks],
+                    })
+                    chunks.extend(label_chunks)
+                    print(f"Fetched {ingredient}: {label['set_id']} version {label['version']}; {len(label_chunks)} complete sections")
+                    selected = True
+                    break
+                except HTTPError as error:
+                    failures.append({"ingredient": ingredient, "candidate_alias": alias, "candidate_offset": offset, "error": str(error)})
+                    if error.code == 404:
+                        break
+                except (URLError, TimeoutError, ValueError) as error:
+                    failures.append({"ingredient": ingredient, "candidate_alias": alias, "candidate_offset": offset, "error": str(error)})
+            if selected:
                 break
-            except (HTTPError, URLError, TimeoutError, ValueError) as error:
-                failures.append({"ingredient": ingredient, "candidate_offset": offset, "error": str(error)})
         if not selected:
             print(f"No validated label fetched for {ingredient}")
     if not sources:

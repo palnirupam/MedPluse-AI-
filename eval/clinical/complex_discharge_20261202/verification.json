@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-02",
+  "full_suite": {
+    "command": ".venv/Scripts/python.exe -X utf8 -W ignore::DeprecationWarning -W ignore::ResourceWarning -m unittest discover -s tests -q",
+    "tests": 246,
+    "passed": true,
+    "exit_code": 0
+  },
+  "focused_after_package_assert": {
+    "tests": 2,
+    "passed": true
+  },
+  "pip_check": "No broken requirements found.",
+  "ruff": "All scoped changed Python files passed.",
+  "independent_engineering_review": {
+    "regression_methods": 3,
+    "post_fix_integration_probes": 26,
+    "passed": true,
+    "is_clinical_review": false
+  },
+  "source_sha256": {
+    "clinical.py": "a78887dde0101c523835ba58ff549b02572eb8a0baa08fc42b8489bb8577ecc4",
+    "clinical_medication.py": "4552b6193daa40f9a56f29bd5278b99c7a33a6402e8678589279053877fd93a8",
+    "clinical_narrative.py": "3732a8ff786e7a77e64cd5e2f9fc4d2e41ae4ce155aefa621a743e91fa64b1bf",
+    "tests/test_complex_discharge.py": "27928fadb7c4dfd2e396aa69d6580109cd5bb42353332151114d3d21180638d4",
+    "tests/test_complex_discharge_adversarial.py": "fbd26aacaa9d9178bd11ecf84751646e2b569c8ca14fce339f713918aa82c372",
+    "tests/test_clinical_medication.py": "a085c04346ff001e4f3d3e63cbc79650094021e71031938bfa702c0f5a5046fb",
+    "tests/test_clinical_narrative.py": "d2a2ff3f5e01490e00215924aab628b5f908d30d03bdd20aae4b36799f1186b2",
+    "tests/test_package_project.py": "3336fdddd5d390408d79272190115492c9575b24fbaec040d3b36e973c37e34f",
+    "scripts/package_project.py": "c5fe6b02895cc97a67ec2a2f898bba461eceee5f56ae2aa544057d2e9e725106"
+  },
+  "clinical_review": "Unavailable; not substituted by automated or engineering review.",
+  "workspace_rules": {
+    "file": "workspace_rules.json",
+    "public_callbacks": 57,
+    "fictional_callbacks": 148,
+    "public_matches_direct_rules": 57,
+    "fictional_expected_status_pass": 148,
+    "models_loaded": 0
+  },
+  "fresh_larger_baseline": {
+    "summary": "../final_larger_20261202/summary.json",
+    "summary_sha256": "bf4e23f28c19c6db3fd7a88678085401797ab0e17cbaede877b59cdb0a8b0f48",
+    "completed_requests": 57,
+    "candidate_124_rerun": false
+  },
+  "final_documents_sha256": {
+    "README.md": "e4663236089e773f048f88e8f47b4b08752fae0827a235b9985593ab3b53ab49",
+    "AI_USE.md": "cc204436a330d589a050883b83f7b67ec3f4aa6d8f8234bcaaccb0683d3c9980",
+    "PROJECT_PLAN.md": "99ffbc09aaffaabebc468ed839e94b8e0576ba852315b801ca821c5befb08153",
+    "docs/BUILD_STATUS.md": "5cc416b23bd0ed190b476507aee772820c34c956d7e29c85a53a12dbd366ead5",
+    "scripts/make_clinical_documents.py": "c1352dccc6e2fb639f3655bf6971e5649472eaedcfa026a1320df37e759c3bc7"
+  },
+  "pdfs": {
+    "healthcare_report_draft.pdf": {
+      "pages": 4,
+      "sha256": "030a19565ab9e4a0b86fd3b5318f9b1824128763447db8f40bce2bfb532f6951",
+      "visual_review": "Rendered pages inspected; final changed first page and model card rechecked."
+    },
+    "healthcare_model_card_draft.pdf": {
+      "pages": 1,
+      "sha256": "2d9633e69ed7cb1730070ebb32a94c934004d836604ce09a11e15d1f5a30148c",
+      "visual_review": "Rendered pages inspected; final changed first page and model card rechecked."
+    }
+  }
+}

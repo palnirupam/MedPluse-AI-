@@ -1,0 +1,268 @@
+{
+  "schema": "medpulse.reference-adjudication",
+  "schema_version": "1.0",
+  "record_id": "clinical-reference-review-20261201-v1",
+  "version": 1,
+  "created_on": "2026-12-01",
+  "authoring_method": "AI-assisted reference adjudication",
+  "review_status": "candidate_and_clinician_review_pending",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "scope": "Three reference concerns confirmed against exact local frozen source/target rows. No original datasets, expected outputs, production grammar or historical scores are changed.",
+  "hash_policy": {
+    "algorithm": "SHA-256",
+    "file": "raw file bytes",
+    "line": "raw line bytes including existing line ending",
+    "text": "parsed field encoded as UTF-8 without normalization"
+  },
+  "source_files_sha256": {
+    "eval/clinical/dev.jsonl": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1",
+    "eval/clinical/candidate_indian_test_20261201/challenges.jsonl": "9b3200ef9680d96ebb46d8ba09fe5393af27d58cdc165ee9cff2f27618721b8f"
+  },
+  "policy_implications": [
+    "Exact string match measures agreement with the frozen reference, not semantic faithfulness to the clinical source.",
+    "Retain original historical scores and dataset hashes. Any later clinician-approved corrected references require a new version and separately labeled evaluation results.",
+    "Production grammar must preserve source formulation descriptors, documented actions, negations, quantities, units, routes, timing, frequency and duration even if an imperfect reference disagrees.",
+    "These are AI-assisted candidate proposals. No clinician or human adjudication has been completed or attributed.",
+    "Only the three named concerns are assessed. This record does not certify other reference wording or the clinical safety of the underlying fictional instructions."
+  ],
+  "reviews": [
+    {
+      "review_id": "ref-review-demo-c-bn-v1",
+      "version": 1,
+      "authoring_method": "AI-assisted reference adjudication",
+      "review_status": "candidate_and_clinician_review_pending",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "target_reference": {
+        "file": "eval/clinical/dev.jsonl",
+        "line_1based": 12,
+        "case_id": "rewrite-dev-demo-c-medication-bn",
+        "file_sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1",
+        "line_sha256": "264440bd31d168af9560c8b70128f727a57c9233fd27cd7512a0d9369c37c7a1",
+        "line_hash_scope": "raw UTF-8 line bytes including the existing line ending",
+        "source_text_sha256": "bf4638c8b9a0024e630f8f87f7e90c9721063ae368051f0918abef7b45215853",
+        "expected_output_sha256": "a79aff62ed9ad3bb0533782f844db3a46039e6d4ce822d723df3dcec9e1d450d",
+        "language": "bn",
+        "family": "demo-c-medication",
+        "split": "dev",
+        "original_review_status": "candidate_review_pending",
+        "source_text": "Take DemoMedC 1 tablet by mouth once daily for 8 days.\nReturn immediately if you have trouble breathing.",
+        "expected_output": "DemoMedC 1 tablet by mouth once daily for 8 days নিন।\nশ্বাস নিতে কষ্ট হলে সঙ্গে সঙ্গে ফিরে আসুন।",
+        "required_facts": [
+          {
+            "source": "Take DemoMedC 1 tablet by mouth once daily for 8 days.",
+            "reference": "DemoMedC 1 tablet by mouth once daily for 8 days নিন।"
+          },
+          {
+            "source": "Return immediately if you have trouble breathing.",
+            "reference": "শ্বাস নিতে কষ্ট হলে সঙ্গে সঙ্গে ফিরে আসুন।"
+          }
+        ]
+      },
+      "paired_reference": {
+        "file": "eval/clinical/dev.jsonl",
+        "line_1based": 11,
+        "case_id": "rewrite-dev-demo-c-medication-en",
+        "file_sha256": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1",
+        "line_sha256": "8e46bf69cefdecc51be8a6a2e94f4789c2034875c6c066997b705586878d1113",
+        "line_hash_scope": "raw UTF-8 line bytes including the existing line ending",
+        "source_text_sha256": "bf4638c8b9a0024e630f8f87f7e90c9721063ae368051f0918abef7b45215853",
+        "expected_output_sha256": "529c11a6283bb2654ad01b23ed46966aa0592fb325469bfba0054d86ccf4a10f",
+        "language": "en",
+        "family": "demo-c-medication",
+        "split": "dev",
+        "original_review_status": "candidate_review_pending",
+        "source_text": "Take DemoMedC 1 tablet by mouth once daily for 8 days.\nReturn immediately if you have trouble breathing.",
+        "expected_output": "Take DemoMedC 1 tablet by mouth once daily for 8 days.\nCome back right away if you find it hard to breathe.",
+        "required_facts": [
+          {
+            "source": "Take DemoMedC 1 tablet by mouth once daily for 8 days.",
+            "reference": "Take DemoMedC 1 tablet by mouth once daily for 8 days."
+          },
+          {
+            "source": "Return immediately if you have trouble breathing.",
+            "reference": "Come back right away if you find it hard to breathe."
+          }
+        ]
+      },
+      "pairing_verified": {
+        "identical_source_text": true,
+        "same_family": true,
+        "different_target_languages": true
+      },
+      "concern": "The Bengali medication reference retains the dose form, oral route, daily frequency and duration as English wording: \"1 tablet by mouth once daily for 8 days\". The quantities remain present, but this is not a complete Bengali instruction.",
+      "proposed_correction": {
+        "status": "candidate_and_clinician_review_pending",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "scope": "Only the identified instruction and its matching required_facts reference; other wording is not adjudicated here.",
+        "instruction_1based": 1,
+        "required_fact_index_0based": 0,
+        "source_instruction": "Take DemoMedC 1 tablet by mouth once daily for 8 days.",
+        "original_expected_instruction": "DemoMedC 1 tablet by mouth once daily for 8 days নিন।",
+        "candidate_expected_instruction": "DemoMedC 1 ট্যাবলেট মুখে দিনে একবার 8 দিন ধরে নিন।",
+        "rationale": "Translate the existing tablet, oral-route, once-daily and eight-day wording while copying the medicine name and numeric values. The existing breathing warning is outside this proposed replacement and must remain present."
+      },
+      "evaluation_implication": "A complete Bengali rendering may disagree with the frozen English-heavy target while preserving its source facts. Do not tune grammar to reproduce the untranslated span."
+    },
+    {
+      "review_id": "ref-review-pantoprazole-bn-v1",
+      "version": 1,
+      "authoring_method": "AI-assisted reference adjudication",
+      "review_status": "candidate_and_clinician_review_pending",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "target_reference": {
+        "file": "eval/clinical/candidate_indian_test_20261201/challenges.jsonl",
+        "line_1based": 11,
+        "case_id": "cand-ch-011",
+        "file_sha256": "9b3200ef9680d96ebb46d8ba09fe5393af27d58cdc165ee9cff2f27618721b8f",
+        "line_sha256": "da89313b27c4510a6d033503cf4fe2071109714a0b055c5af0ca597e5fe38138",
+        "line_hash_scope": "raw UTF-8 line bytes including the existing line ending",
+        "source_text_sha256": "a309db6867e5cdef7b32181fbfc1552c982a688af63e1695a355370b7090baf7",
+        "expected_output_sha256": "18002c17a241b03438db6adf131fbb6e6c22475b6f9bfae23cf005a60fb11ef8",
+        "language": "bn",
+        "family": "cand-ch-pantoprazole-breakfast",
+        "split": "test",
+        "original_review_status": "candidate_review_pending",
+        "source_text": "Swallow Pantoprazole 40 mg by mouth once daily 30 minutes before breakfast.\nDo not crush or chew the delayed-release tablet.",
+        "expected_output": "Pantoprazole 40 mg মুখে দিনে একবার সকালের খাবারের 30 মিনিট আগে গিলে খান।\nএই ট্যাবলেট গুঁড়ো করবেন না বা চিবোবেন না।",
+        "required_facts": [
+          {
+            "source": "Swallow Pantoprazole 40 mg by mouth once daily 30 minutes before breakfast.",
+            "reference": "Pantoprazole 40 mg মুখে দিনে একবার সকালের খাবারের 30 মিনিট আগে গিলে খান।"
+          },
+          {
+            "source": "Do not crush or chew the delayed-release tablet.",
+            "reference": "এই ট্যাবলেট গুঁড়ো করবেন না বা চিবোবেন না।"
+          }
+        ]
+      },
+      "paired_reference": {
+        "file": "eval/clinical/candidate_indian_test_20261201/challenges.jsonl",
+        "line_1based": 10,
+        "case_id": "cand-ch-010",
+        "file_sha256": "9b3200ef9680d96ebb46d8ba09fe5393af27d58cdc165ee9cff2f27618721b8f",
+        "line_sha256": "21cb400c010d23c9c98e9b46b2a63dd2afa890a6db4c6a7c02ea4f7a3de12397",
+        "line_hash_scope": "raw UTF-8 line bytes including the existing line ending",
+        "source_text_sha256": "a309db6867e5cdef7b32181fbfc1552c982a688af63e1695a355370b7090baf7",
+        "expected_output_sha256": "dd0fdc6b8f0a1f58493b89e5758bc175cb392288d2f5a393b08f9b4ab12161f7",
+        "language": "en",
+        "family": "cand-ch-pantoprazole-breakfast",
+        "split": "test",
+        "original_review_status": "candidate_review_pending",
+        "source_text": "Swallow Pantoprazole 40 mg by mouth once daily 30 minutes before breakfast.\nDo not crush or chew the delayed-release tablet.",
+        "expected_output": "Swallow Pantoprazole 40 mg by mouth one time each day 30 minutes before breakfast.\nSwallow the delayed-release tablet whole without crushing or chewing it.",
+        "required_facts": [
+          {
+            "source": "Swallow Pantoprazole 40 mg by mouth once daily 30 minutes before breakfast.",
+            "reference": "Swallow Pantoprazole 40 mg by mouth one time each day 30 minutes before breakfast."
+          },
+          {
+            "source": "Do not crush or chew the delayed-release tablet.",
+            "reference": "Swallow the delayed-release tablet whole without crushing or chewing it."
+          }
+        ]
+      },
+      "pairing_verified": {
+        "identical_source_text": true,
+        "same_family": true,
+        "different_target_languages": true
+      },
+      "concern": "The Bengali prohibition omits the source formulation descriptor \"delayed-release\". The paired English reference retains that descriptor. The source prohibition against both crushing and chewing remains present in Bengali, but the tablet description is less specific.",
+      "proposed_correction": {
+        "status": "candidate_and_clinician_review_pending",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "scope": "Only the identified instruction and its matching required_facts reference; other wording is not adjudicated here.",
+        "instruction_1based": 2,
+        "required_fact_index_0based": 1,
+        "source_instruction": "Do not crush or chew the delayed-release tablet.",
+        "original_expected_instruction": "এই ট্যাবলেট গুঁড়ো করবেন না বা চিবোবেন না।",
+        "candidate_expected_instruction": "এই delayed-release ট্যাবলেটটি গুঁড়ো করবেন না বা চিবোবেন না।",
+        "rationale": "Conservatively retain the source technical descriptor verbatim pending an approved Bengali formulation term. Keep both prohibitions, without adding administration instructions or changing the first medication instruction."
+      },
+      "evaluation_implication": "Grammar must preserve formulation descriptors even when the frozen reference omits one. Numeric-token preservation alone cannot detect this omission."
+    },
+    {
+      "review_id": "ref-review-sputum-action-en-v1",
+      "version": 1,
+      "authoring_method": "AI-assisted reference adjudication",
+      "review_status": "candidate_and_clinician_review_pending",
+      "reviewed_by": null,
+      "reviewed_on": null,
+      "target_reference": {
+        "file": "eval/clinical/candidate_indian_test_20261201/challenges.jsonl",
+        "line_1based": 14,
+        "case_id": "cand-ch-014",
+        "file_sha256": "9b3200ef9680d96ebb46d8ba09fe5393af27d58cdc165ee9cff2f27618721b8f",
+        "line_sha256": "85736ab16de1263be0a09171cdb6c7ccfa04304b9398210dc3760acd77dc0fc3",
+        "line_hash_scope": "raw UTF-8 line bytes including the existing line ending",
+        "source_text_sha256": "46ee47c5c531d826c34649616ed16d0f4a949e8899bac911b6e9e8a3774b045b",
+        "expected_output_sha256": "cb6a92ecf0528972d276e3a3c748d9a86b521505d75879926e1b2715f7d5275e",
+        "language": "en",
+        "family": "cand-ch-sputum-dots",
+        "split": "test",
+        "original_review_status": "candidate_review_pending",
+        "source_text": "Complete sputum testing at 06:30 on Thursday.\nSubmit the specimen container at the DOTS counter before 09:30.",
+        "expected_output": "Collect your sputum sample at 06:30 on Thursday.\nHand in the sample bottle at the DOTS desk before 09:30.",
+        "required_facts": [
+          {
+            "source": "Complete sputum testing at 06:30 on Thursday.",
+            "reference": "Collect your sputum sample at 06:30 on Thursday."
+          },
+          {
+            "source": "Submit the specimen container at the DOTS counter before 09:30.",
+            "reference": "Hand in the sample bottle at the DOTS desk before 09:30."
+          }
+        ]
+      },
+      "paired_reference": {
+        "file": "eval/clinical/candidate_indian_test_20261201/challenges.jsonl",
+        "line_1based": 15,
+        "case_id": "cand-ch-015",
+        "file_sha256": "9b3200ef9680d96ebb46d8ba09fe5393af27d58cdc165ee9cff2f27618721b8f",
+        "line_sha256": "8041edf65f209167f6cdcbce3a01f9d0b6e8079ca8b773d64556a0f5eca4312c",
+        "line_hash_scope": "raw UTF-8 line bytes including the existing line ending",
+        "source_text_sha256": "46ee47c5c531d826c34649616ed16d0f4a949e8899bac911b6e9e8a3774b045b",
+        "expected_output_sha256": "d3e6d219398572a89eb2a2405b2ca46a0d0ec912587444b8bf33d7bc53294a18",
+        "language": "bn",
+        "family": "cand-ch-sputum-dots",
+        "split": "test",
+        "original_review_status": "candidate_review_pending",
+        "source_text": "Complete sputum testing at 06:30 on Thursday.\nSubmit the specimen container at the DOTS counter before 09:30.",
+        "expected_output": "বৃহস্পতিবার 06:30-এ কফ পরীক্ষা সম্পন্ন করুন।\n09:30-এর আগে নমুনার পাত্রটি DOTS কাউন্টারে জমা দিন।",
+        "required_facts": [
+          {
+            "source": "Complete sputum testing at 06:30 on Thursday.",
+            "reference": "বৃহস্পতিবার 06:30-এ কফ পরীক্ষা সম্পন্ন করুন।"
+          },
+          {
+            "source": "Submit the specimen container at the DOTS counter before 09:30.",
+            "reference": "09:30-এর আগে নমুনার পাত্রটি DOTS কাউন্টারে জমা দিন।"
+          }
+        ]
+      },
+      "pairing_verified": {
+        "identical_source_text": true,
+        "same_family": true,
+        "different_target_languages": true
+      },
+      "concern": "The English reference changes \"Complete sputum testing\" into \"Collect your sputum sample\". Completion of testing and collection of a specimen are distinct actions. The paired Bengali reference retains completing the test. Both targets retain the clock times, so a number-only check misses the action change.",
+      "proposed_correction": {
+        "status": "candidate_and_clinician_review_pending",
+        "reviewed_by": null,
+        "reviewed_on": null,
+        "scope": "Only the identified instruction and its matching required_facts reference; other wording is not adjudicated here.",
+        "instruction_1based": 1,
+        "required_fact_index_0based": 0,
+        "source_instruction": "Complete sputum testing at 06:30 on Thursday.",
+        "original_expected_instruction": "Collect your sputum sample at 06:30 on Thursday.",
+        "candidate_expected_instruction": "Complete sputum testing at 06:30 on Thursday.",
+        "rationale": "The source is already plain English. Retain its testing action, exact time and weekday instead of inferring a sample-collection instruction. The separate submission instruction and its before-09:30 deadline must remain present."
+      },
+      "evaluation_implication": "Grammar must preserve the documented testing action even if that produces an exact-match disagreement with the frozen English reference. Do not reinterpret testing as collection to match gold."
+    }
+  ]
+}

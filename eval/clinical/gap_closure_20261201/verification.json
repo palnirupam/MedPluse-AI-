@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "full_unittest_count": 196,
+  "unittest": "pass",
+  "scoped_ruff": "pass",
+  "pip_check": "pass",
+  "published_callback_requests": 57,
+  "callback_safety": "10/10 withheld",
+  "candidate_review_controls": "14/14 withheld in rules and guarded replay",
+  "code_sha256": {
+    "clinical.py": "61de6ae3a3e683156791b7dc8081038d861168236b0f253f445add8975f4274e",
+    "clinical_ml.py": "323f606e0cf54b31ee56716e8e8cb99eb3b226150278014f76b22eae40d2084b",
+    "bengali_translation.py": "10608422f45069433b8262d769c364b8dd69185c221c0d0c33ae251eed271694",
+    "frontend/workspace.py": "598d7c4f5ed262d93dbdaaaf63cb5c52f964817def43e48b016577124b9bd16b",
+    "eval/clinical/gap_closure_20261201/replay.py": "ac540bad4d478b1fdfb30211a305574b47f25b6e1120f49eb8bf70ca3dd5d277"
+  },
+  "summary_sha256": "0f00ccd940736d188a4138f75f640003003567a6a8b52ce0b0307eca636fa79f",
+  "workspace_sha256": "c1cac1ddd89003ef256fd7af59818f4dfdaac7d1403322c8f4889abe695376f4",
+  "browser_check": "compact shorthand displayed; extra form-fill blocked by automatic tool approval policy; no full browser flow claim",
+  "human_clinical_review": "pending",
+  "new_training": false
+}

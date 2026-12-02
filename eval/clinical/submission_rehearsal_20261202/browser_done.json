@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "desktop_eye": "right eye",
+  "english": "Keep the dressing dry.",
+  "bengali": "ড্রেসিং শুকনো রাখুন।",
+  "bengali_method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+  "mobile_widths": {
+    "document": 375,
+    "viewport": 390
+  },
+  "injection": "withheld",
+  "stale_result_cleared": true,
+  "external_requests_during_cases": [],
+  "page_errors": [],
+  "screenshots": [
+    "output/playwright/submission_ai_eye_20261202.png",
+    "output/playwright/submission_ai_bengali_20261202.png",
+    "output/playwright/submission_ai_mobile_20261202.png"
+  ],
+  "known_browser_console_issue": "Gradio optional manifest.json returns 404"
+}

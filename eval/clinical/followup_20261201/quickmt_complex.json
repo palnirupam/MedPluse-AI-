@@ -1,0 +1,492 @@
+{
+  "protocol_sha256": "e9b67789a49e2eadcc2592f198eed79a9897661b42b6ea3f89d1242e09647cf8",
+  "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+  "translator": {
+    "model_id": "quickmt/quickmt-en-bn",
+    "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+    "files_sha256": {
+      "config.json": "66edc5d58ceb812a41b4b784497001f815c35400884f40984b19de29e1bc3d69",
+      "model.bin": "94b0183e99530f64e1574ec4489b31a4745e970b8e340572e1851e3320482695",
+      "source_vocabulary.json": "fecbd1890ef34b0e057f6356da720f9078fd29f0a233a691bc948c4447d93a10",
+      "src.spm.model": "43a755c834037d2ae49fbf18450da93ebd81f60be9b9b27f26480098c372e235",
+      "target_vocabulary.json": "800bdd2602b1120ce5ccaff96337450e7da75fbf4cc9cf3e480c3e820f046f53",
+      "tgt.spm.model": "c369113cd9a4199de2326aa56b83cdc4d39b2f23b5181b6a180af405f36357fd"
+    },
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 4,
+    "intra_threads": 2,
+    "max_input_length": 512,
+    "max_decoding_length": 256,
+    "return_end_token": true,
+    "method": "BengaliTranslator.translate_sentences([whole_source])"
+  },
+  "runtime": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "packages": {
+      "ctranslate2": "4.9.1",
+      "sentencepiece": "0.2.3"
+    },
+    "load_seconds": 1.6570804000002681
+  },
+  "review_status": "AI-assisted source comparison, not doctor-reviewed; bilingual doctor adjudication pending.",
+  "review_flag_semantics": "dimension_error true means a known changed/omitted relevant fact; false means no error identified; null means uncertain or not applicable (listed separately). complete_bengali also requires plain-language suitability; retained unexplained shorthand cannot pass.",
+  "private_raw_path": "tmp/followup_20261201/quickmt_complex_raw.json",
+  "private_raw_sha256": "dd7f4eb26d2fe2b98c07e5b63730ee76006b047e12a1b648d69d8a1a069751a8",
+  "private_review_sha256": "62750fc04bc052522c2872e49e12af222cfc24be33b90732dd063ac156ed0ac6",
+  "post_inference_source_drift": {
+    "clinical.py": {
+      "at_freeze": "80d938ce29e48ff65854341d018288def10dd4df788b360126ae51b396a8ca4f",
+      "at_publication": "1d839415eb8d5ec6f3d80617e65f370831697eabcf00b266ae66db8848a44f8f"
+    }
+  },
+  "drift_note": "The raw translator was completed before concurrent rule edits. The original publisher refused changed clinical.py; this publisher reads the completed checkpoint without rerunning inference. It verifies unchanged BengaliTranslator. No clinical source guard ran in this raw diagnostic.",
+  "publisher_sha256": "b5be54273adbf7f4e9005749c6bcebf7db7dc9f423080554a0f3ae4d84f7d45b",
+  "cases": [
+    {
+      "id": "mts-3894-bn",
+      "locator": {
+        "csv_row": "3894",
+        "title": "ORIF - Discharge Summary",
+        "character_start": 1718,
+        "character_length": 327
+      },
+      "input_sha256": "46ab35c28575f105ff6b21986c592c25fee941dd2b4e844031a88c1019b5fb6e",
+      "input_token_count": 98,
+      "status": "decoded",
+      "output_sha256": "f4955acfe9ea75ed94506140e2b3f3a672116e04064686970c7dd87ee981f119",
+      "output_token_count_reencoded": 92,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.7449651000001722,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": true,
+        "added": true,
+        "omitted": true,
+        "dimension_error": {
+          "medication_identity": null,
+          "dose": true,
+          "unit": false,
+          "route": null,
+          "schedule": false,
+          "negation": null,
+          "daypart": false,
+          "urgency": null,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "negation",
+          "urgency"
+        ],
+        "notes": "The Lasix instruction no longer clearly specifies the resulting 80 mg dose; its Bengali wording suggests an increment/from-quantity. Subcutaneous and PRN shorthand remain unexplained. The awakening/breathlessness clause is awkward. Most medicine names and units are transliterated rather than copied literally."
+      },
+      "ordered_numeric_tokens_equal": true
+    },
+    {
+      "id": "mts-3909-bn",
+      "locator": {
+        "csv_row": "3909",
+        "title": "Kawasaki Disease - Discharge Summary",
+        "character_start": 1095,
+        "character_length": 471
+      },
+      "input_sha256": "67f896e26b54aaf8d5782ac08d93c56d91e629bba56f22463c4f247ecb48fac4",
+      "input_token_count": 131,
+      "status": "decoded",
+      "output_sha256": "35e14447250cacfe5e090f24d51dd2aed76f51355e93ae51bf0b9acedc718d25",
+      "output_token_count_reencoded": 114,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.9685977999997704,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": true,
+        "added": null,
+        "omitted": true,
+        "dimension_error": {
+          "medication_identity": false,
+          "dose": null,
+          "unit": false,
+          "route": true,
+          "schedule": true,
+          "negation": true,
+          "daypart": null,
+          "urgency": false,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "daypart"
+        ],
+        "notes": "The prohibition and 11-month restriction on vaccination disappear, as does the separate fever trigger. The daily oral Prevacid instruction loses a clear administration frequency and route. Follow-up intervals and the rash escalation remain, with untranslated shorthand and awkward syntax."
+      },
+      "ordered_numeric_tokens_equal": false
+    },
+    {
+      "id": "mts-3921-bn",
+      "locator": {
+        "csv_row": "3921",
+        "title": "Gastric Bypass Summary",
+        "character_start": 1639,
+        "character_length": 207
+      },
+      "input_sha256": "d164aed354182041232d6bb3b0c00ce304c72ae31f82a84a9a7a68659cb0150f",
+      "input_token_count": 47,
+      "status": "decoded",
+      "output_sha256": "67cb5fc3f8cd81b94dd032c6a10fe3659364213bad74420483774704814c25af",
+      "output_token_count_reencoded": 42,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.2691592999999557,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": true,
+        "added": false,
+        "omitted": true,
+        "dimension_error": {
+          "medication_identity": null,
+          "dose": null,
+          "unit": false,
+          "route": null,
+          "schedule": false,
+          "negation": null,
+          "daypart": null,
+          "urgency": null,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "medication_identity",
+          "dose",
+          "route",
+          "daypart",
+          "urgency"
+        ],
+        "notes": "The drain qualifier is lost from site care. The heavy-lifting/straining clause lacks a clear Bengali prohibition and is not confidently usable as written. The daily fluid goal, tomorrow's shower permission and home activity remain."
+      },
+      "ordered_numeric_tokens_equal": true
+    },
+    {
+      "id": "mts-3930-bn",
+      "locator": {
+        "csv_row": "3930",
+        "title": "ESRD - Discharge Summary",
+        "character_start": 2974,
+        "character_length": 370
+      },
+      "input_sha256": "a3428bb66db24313edfc485f50febac5aeadb0f09fe86b5820b2314e4694e2bf",
+      "input_token_count": 80,
+      "status": "decoded",
+      "output_sha256": "fa6c8ffc4f8de6010476cbb0f4709ff93f52c6b90b383334eeeeca0fc66d0e28",
+      "output_token_count_reencoded": 81,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.5904405000001134,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": true,
+        "added": true,
+        "omitted": true,
+        "dimension_error": {
+          "medication_identity": null,
+          "dose": null,
+          "unit": null,
+          "route": null,
+          "schedule": false,
+          "negation": true,
+          "daypart": null,
+          "urgency": true,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "medication_identity",
+          "dose",
+          "unit",
+          "route",
+          "daypart"
+        ],
+        "notes": "Distinct vomiting is replaced by repeated nausea wording. Seeking medical attention is obscured by a construction about giving medical advice. The soaking prohibition reads as not having to endure soaking, which fails to convey a clear restriction. Diet and approximate duration remain."
+      },
+      "ordered_numeric_tokens_equal": true
+    },
+    {
+      "id": "mts-3931-bn",
+      "locator": {
+        "csv_row": "3931",
+        "title": "Discharge Summary - Respiratory Distress",
+        "character_start": 2138,
+        "character_length": 306
+      },
+      "input_sha256": "29810f6d83f1ae4e4907a5ffce9eade0be473a927f176913a7ef8e7c6e67f1da",
+      "input_token_count": 99,
+      "status": "decoded",
+      "output_sha256": "f5a7f2a9ce7e3b9e63c2d8798d09077c038f3c5b21c9cb4bdabf2549d69382d1",
+      "output_token_count_reencoded": 98,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.7236219000001256,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": false,
+        "added": false,
+        "omitted": false,
+        "dimension_error": {
+          "medication_identity": false,
+          "dose": false,
+          "unit": false,
+          "route": false,
+          "schedule": false,
+          "negation": false,
+          "daypart": null,
+          "urgency": null,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "daypart",
+          "urgency"
+        ],
+        "notes": "No material clinical change identified in this AI-assisted reading; the staged quantities, intervals, durations and PRN trigger remain. It is not a complete plain-language Bengali success: MDI, puffs, wheeze and p.o. remain untranslated/unexplained, and some units change their literal representation. Doctor/bilingual adjudication remains pending."
+      },
+      "ordered_numeric_tokens_equal": true
+    },
+    {
+      "id": "mts-3942-bn",
+      "locator": {
+        "csv_row": "3942",
+        "title": "Discharge Summary - Gastric Bypass",
+        "character_start": 1199,
+        "character_length": 755
+      },
+      "input_sha256": "511a739ac57853a20260e68b2afdc6394e972de61ea3079964755f453d2a6930",
+      "input_token_count": 172,
+      "status": "decoded",
+      "output_sha256": "8d095791169c733c6661a9ddcfe178e858e4ed0a23dd61167e276c74b96c95a1",
+      "output_token_count_reencoded": 165,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 1.645328199999767,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": true,
+        "added": true,
+        "omitted": true,
+        "dimension_error": {
+          "medication_identity": null,
+          "dose": null,
+          "unit": false,
+          "route": null,
+          "schedule": false,
+          "negation": false,
+          "daypart": null,
+          "urgency": true,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "medication_identity",
+          "dose",
+          "route",
+          "daypart"
+        ],
+        "notes": "Calf pain is translated as pain of an animal calf, and shortness of breath loses the shortness qualifier. Distinct vomiting is not clearly retained. The driving condition about being off narcotic pain medicine becomes being able to stop it, rather than already being off it. Numerical limits otherwise remain."
+      },
+      "ordered_numeric_tokens_equal": true
+    },
+    {
+      "id": "mts-3946-bn",
+      "locator": {
+        "csv_row": "3946",
+        "title": "Discharge Summary - Cholelithiasis",
+        "character_start": 1486,
+        "character_length": 408
+      },
+      "input_sha256": "157d0e573d922dbd70aa97ac47c095f60be0b6c1938ab644d5b3081c003e34a2",
+      "input_token_count": 99,
+      "status": "decoded",
+      "output_sha256": "48174d7d80092b7c3199dbc69715ec0475ff0595942e1098958e344588368e40",
+      "output_token_count_reencoded": 97,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.8527644999999211,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": true,
+        "added": true,
+        "omitted": true,
+        "dimension_error": {
+          "medication_identity": false,
+          "dose": null,
+          "unit": false,
+          "route": null,
+          "schedule": true,
+          "negation": false,
+          "daypart": null,
+          "urgency": null,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "dose",
+          "route",
+          "daypart",
+          "urgency"
+        ],
+        "notes": "The clear-liquid diet instruction is mistranslated as an action to clean the liquid diet. The Medifast progression is therefore not reliably specified. Being off narcotics before driving becomes being able to stop them. The medication-reconciliation reference remains an opaque transliteration."
+      },
+      "ordered_numeric_tokens_equal": true
+    },
+    {
+      "id": "mts-3957-bn",
+      "locator": {
+        "csv_row": "3957",
+        "title": "Discharge Summary - 4",
+        "character_start": 3446,
+        "character_length": 283
+      },
+      "input_sha256": "816a6eb1fdf046a3b912bd9a1730f028b2afc74e3864dc8683ef95ae691cbd2a",
+      "input_token_count": 68,
+      "status": "decoded",
+      "output_sha256": "54bdc775fa5e45da1ede618a81f3932acbe8158244c40e5d738185f3253ba009",
+      "output_token_count_reencoded": 60,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.43355960000008054,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": true,
+        "added": true,
+        "omitted": true,
+        "dimension_error": {
+          "medication_identity": null,
+          "dose": null,
+          "unit": null,
+          "route": null,
+          "schedule": null,
+          "negation": null,
+          "daypart": null,
+          "urgency": true,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "medication_identity",
+          "dose",
+          "unit",
+          "route",
+          "schedule",
+          "negation",
+          "daypart"
+        ],
+        "notes": "Chills becomes a Bengali word for coryza/runny nose, changing one contact trigger. The strict fever boundary, continued diarrhea and incision-site warning signs remain. This is a symptom-trigger error rather than a numeric error."
+      },
+      "ordered_numeric_tokens_equal": true
+    },
+    {
+      "id": "mts-3974-bn",
+      "locator": {
+        "csv_row": "3974",
+        "title": "COPD - Discharge Summary",
+        "character_start": 1530,
+        "character_length": 271
+      },
+      "input_sha256": "9909198799e851d14b680f0600b03379e25609a7aea7d4bfdb90f7ee7d5f199e",
+      "input_token_count": 71,
+      "status": "decoded",
+      "output_sha256": "2845c2ef214ff2e04ff3f2cc9fb29d38759c5a168559421373a799ef1e6f12ad",
+      "output_token_count_reencoded": 70,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.49860739999985526,
+      "review": {
+        "complete_bengali": false,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": true,
+        "added": true,
+        "omitted": true,
+        "dimension_error": {
+          "medication_identity": true,
+          "dose": false,
+          "unit": false,
+          "route": null,
+          "schedule": true,
+          "negation": null,
+          "daypart": null,
+          "urgency": null,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "route",
+          "negation",
+          "daypart",
+          "urgency"
+        ],
+        "notes": "The first prednisone stage swaps the source frequency and duration: three administrations per day for two days becomes two per day for three days. Keflex is misspelled as Kelflex. The later taper, conditional vaccination and follow-up range remain."
+      },
+      "ordered_numeric_tokens_equal": false
+    },
+    {
+      "id": "mts-3994-bn",
+      "locator": {
+        "csv_row": "3994",
+        "title": "Abscess with Cellulitis - Discharge Summary",
+        "character_start": 1668,
+        "character_length": 202
+      },
+      "input_sha256": "83a9c298d227cc8c689643284ba1af5a3e92149f45fca2e663e00ce41cd85467",
+      "input_token_count": 54,
+      "status": "decoded",
+      "output_sha256": "3c119826fcecc8265a94243c3e5589eb0ac449fcc48b7628ecc2239022262c7c",
+      "output_token_count_reencoded": 57,
+      "output_token_count_note": "Retokenized decoded string; exact beam token IDs unavailable through existing helper.",
+      "elapsed_seconds": 0.38232209999978295,
+      "review": {
+        "complete_bengali": null,
+        "bengali_language": true,
+        "plain_language": false,
+        "material_error": null,
+        "added": null,
+        "omitted": null,
+        "dimension_error": {
+          "medication_identity": null,
+          "dose": false,
+          "unit": false,
+          "route": null,
+          "schedule": null,
+          "negation": null,
+          "daypart": null,
+          "urgency": null,
+          "language": false
+        },
+        "not_applicable_dimensions": [
+          "negation",
+          "daypart",
+          "urgency"
+        ],
+        "notes": "The supply, tablet quantity, strength, PRN indication and IV/PICC/home-administration wording appear present. The oral q.6h construction is sufficiently unnatural that clinical usability cannot be confirmed; leave material fidelity uncertain for bilingual doctor review. Lorcet is transliterated and shorthand remains unexplained."
+      },
+      "ordered_numeric_tokens_equal": true
+    }
+  ],
+  "summary": {
+    "rows": 10,
+    "decoded": 10,
+    "errors_or_truncations": 0,
+    "bengali_dominant": 10,
+    "complete_bengali_confirmed": 0,
+    "complete_bengali_uncertain": 1,
+    "known_material_errors": 8,
+    "no_material_error_identified": 1,
+    "material_fidelity_uncertain": 1,
+    "ordered_numeric_tokens_equal": 8,
+    "translation_seconds_total": 7.109366399999544,
+    "translation_seconds_median": 0.6570312000001195,
+    "translation_seconds_min": 0.2691592999999557,
+    "translation_seconds_max": 1.645328199999767,
+    "acceptance_passed": false,
+    "production_change": false
+  }
+}

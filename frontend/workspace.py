@@ -60,7 +60,7 @@ def render_clinical_result(result):
             f'{f"<ul>{issues}</ul>" if issues else ""}{review}{source}{alternative}<small>{method}</small></section>')
 
 
-def create_clinical_app(*, warm_ai=False):
+def create_clinical_app(*, warm_ai=False, adapter_path=None):
     import gradio as gr
 
     css = Path(__file__).with_suffix(".css").read_text(encoding="utf-8")
@@ -68,7 +68,8 @@ def create_clinical_app(*, warm_ai=False):
                            font_mono=("Consolas", "monospace"))
     empty_meaning = _empty_result("Show meaning")
     empty_draft = _empty_result("Create draft")
-    preview = ClinicalPreview(Path(__file__).resolve().parents[1] / "models/clinical_kaggle_pilot")
+    default_adapter = Path(__file__).resolve().parents[1] / "models/clinical_kaggle_targeted_pilot"
+    preview = ClinicalPreview(adapter_path if adapter_path is not None else default_adapter)
     preview.engine = BrowserClinicalGenerator(preview.engine)
     translator = BengaliTranslator()
     # Preserve event order when an input changes while a slow model answer is running.
@@ -104,7 +105,8 @@ def create_clinical_app(*, warm_ai=False):
                         gr.HTML('<h2>Your note</h2>', padding=False)
                         sentence = gr.Textbox(value=ABBREVIATION_EXAMPLES[0][1], label="Sentence from the note",
                                               placeholder="Enter the full sentence that contains the abbreviation.",
-                                              lines=3, max_lines=8, max_length=MAX_INPUT_CHARS)
+                                              info=f"Maximum {MAX_INPUT_CHARS} characters. Longer notes are rejected, not shortened.",
+                                              lines=3, max_lines=8)
                         term = gr.Textbox(value=ABBREVIATION_EXAMPLES[0][2], label="Abbreviation", placeholder="e.g. OD",
                                           lines=1, max_lines=1, max_length=20)
                         gr.HTML('<p class="example-label">Try an example</p>', padding=False)
@@ -128,7 +130,7 @@ def create_clinical_app(*, warm_ai=False):
                         gr.HTML('<h2>Your instructions</h2>', padding=False)
                         instructions = gr.Textbox(value=DISCHARGE_EXAMPLE, label="Original instructions",
                                                   placeholder="Enter one instruction per line.", lines=4, max_lines=12,
-                                                  max_length=MAX_INPUT_CHARS)
+                                                  info=f"Maximum {MAX_INPUT_CHARS} characters. Longer notes are rejected, not shortened.")
                         example = gr.Button("Try an example", size="sm", elem_classes="example-single")
                         language = gr.Radio([("English", "en"), ("বাংলা", "bn")], value="en", label="Draft language")
                         rewrite = gr.Button("Create draft", variant="primary", elem_classes="submit-note")

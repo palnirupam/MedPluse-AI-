@@ -1,0 +1,15 @@
+{
+  "created_at_utc": "2026-12-02T06:58:24.228299+00:00",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "cache_dir": "D:\\MedPulse-AI\\tmp\\hf_larger_cache",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "huggingface_hub_version": "0.36.2",
+  "free_disk_bytes": 28604542976,
+  "network_destination": "huggingface.co and its model download CDN",
+  "inference_started": false,
+  "status": "acquisition_failed",
+  "error_type": "ConnectionError",
+  "error": "(MaxRetryError('HTTPSConnectionPool(host=\\'huggingface.co\\', port=443): Max retries exceeded with url: /api/models/Qwen/Qwen2.5-7B-Instruct/revision/a09a35458c702b33eeacc393d103063234e8bc28?blobs=True (Caused by NewConnectionError(\"HTTPSConnection(host=\\'huggingface.co\\', port=443): Failed to establish a new connection: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions\"))'), '(Request ID: 3c6b9f62-ef4c-4b94-a09c-8c086ae90a0f)')",
+  "elapsed_seconds": 0.047
+}

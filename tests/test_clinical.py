@@ -141,6 +141,19 @@ class DischargeRewriteTests(unittest.TestCase):
                     self.assertEqual(result["status"], "draft")
                     self.assertEqual(len(result["output"].splitlines()), 2)
 
+    def test_conflicting_hourly_intervals_need_review(self):
+        for source in (
+            "Take DemoMed 1 tablet by mouth every 6 hours for 5 days. "
+            "Take DemoMed 2 tablets by mouth every 8 hours for 5 days.",
+            "Take DemoMed 1 tablet by mouth every 5 hours for 5 days. "
+            "Take DemoMed 1 tablet by mouth every 7 hours for 5 days.",
+        ):
+            for language in ("en", "bn"):
+                with self.subTest(language=language, source=source):
+                    result = rewrite_discharge(source, language)
+                    self.assertEqual(result["status"], "needs_review")
+                    self.assertEqual(result["output"], "")
+
     def test_bengali_weekday_visits_deadlines_and_dressing_restrictions(self):
         for source, required in (
             ("Return to the clinic for a review on Tuesday morning.", ("মঙ্গলবার সকালে", "ক্লিনিকে")),

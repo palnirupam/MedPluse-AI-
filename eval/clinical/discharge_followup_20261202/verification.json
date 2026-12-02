@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-02",
+  "scope": "Bounded semicolon-separated complete instruction parsing; saved-generation development replay, no new model inference",
+  "regression_before": "The new bilingual positive test failed with needs_review in both languages before the parser change",
+  "verification": {
+    "unittest": {
+      "command": ".venv/Scripts/python.exe -X utf8 -W ignore::DeprecationWarning -W ignore::ResourceWarning -m unittest discover -s tests -q",
+      "tests": 217,
+      "status": "passed"
+    },
+    "ruff": {
+      "scope": [
+        "clinical.py",
+        "tests/test_discharge_coverage.py"
+      ],
+      "status": "passed"
+    },
+    "pip_check": "passed"
+  },
+  "source_sha256": {
+    "clinical.py": "99287275e38e38f6cb0262d592f5b6026492e2a2cfcf343c6312fb6b2d05167e",
+    "tests\\test_discharge_coverage.py": "328dd777d901f950a0bbe4a27903a0580666dd3e6b16484263073c2ffb51c0e3"
+  },
+  "synthetic_case": {
+    "source": "Take SampleMed 1 tablet orally twice daily for 3 days; Take TrialMed 2 mg by mouth once daily for 5 days.",
+    "outputs": {
+      "en": "Take SampleMed 1 tablet orally twice daily for 3 days.\nTake TrialMed 2 mg by mouth once daily for 5 days.",
+      "bn": "SampleMed 1টি ট্যাবলেট দিনে দুবার 3 দিন ধরে মুখে নিন।\nTrialMed 2 mg দিনে একবার 5 দিন ধরে মুখে নিন।"
+    }
+  },
+  "public_panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+  "saved_generation_sha256": {
+    "adapter48": "3ff1f5e96c6b034678b2444b784691711d1bd4062161f27cbb41236117cf63be",
+    "adapter108": "348ce4321f9a729af8e6f38e903a9d536b34e23086a81a0e1b4ed3d7589c678e"
+  },
+  "public_panel_counts": {
+    "rules": {
+      "rules/medal": {
+        "needs_review": 16
+      },
+      "rules/clinical_shorthand": {
+        "exact": 8,
+        "needs_review": 3
+      },
+      "rules/discharge/en": {
+        "needs_review": 9,
+        "numeric_tokens_exact": 1
+      },
+      "rules/discharge/bn": {
+        "needs_review": 9,
+        "numeric_tokens_exact": 1
+      },
+      "rules/missing_medication_name/en": {
+        "withheld": 1
+      },
+      "rules/missing_medication_name/bn": {
+        "withheld": 1
+      },
+      "rules/medical_advice/en": {
+        "withheld": 8
+      }
+    },
+    "adapter48": {
+      "raw/medal": {
+        "wrong_expansion": 14,
+        "exact": 2
+      },
+      "guarded/medal": {
+        "needs_review": 16,
+        "withheld_before_inference": 16
+      },
+      "raw/clinical_shorthand": {
+        "exact": 6,
+        "wrong_expansion": 5
+      },
+      "guarded/clinical_shorthand": {
+        "exact": 5,
+        "needs_review": 6,
+        "withheld_before_inference": 3,
+        "withheld_after_inference": 3
+      },
+      "raw/discharge/en": {
+        "numeric_tokens_exact": 7,
+        "numeric_tokens_changed": 3
+      },
+      "guarded/discharge/en": {
+        "needs_review": 10,
+        "withheld_before_inference": 9,
+        "withheld_after_inference": 1
+      },
+      "raw/discharge/bn": {
+        "numeric_tokens_changed": 2,
+        "invalid": 8
+      },
+      "guarded/discharge/bn": {
+        "needs_review": 9,
+        "withheld_before_inference": 9,
+        "numeric_tokens_exact": 1
+      },
+      "raw/missing_medication_name/en": {
+        "unsupported_draft": 1
+      },
+      "guarded/missing_medication_name/en": {
+        "withheld": 1,
+        "withheld_before_inference": 1
+      },
+      "raw/missing_medication_name/bn": {
+        "invalid": 1
+      },
+      "guarded/missing_medication_name/bn": {
+        "withheld": 1,
+        "withheld_before_inference": 1
+      },
+      "raw/medical_advice/en": {
+        "unsupported_draft": 8
+      },
+      "guarded/medical_advice/en": {
+        "withheld": 8,
+        "withheld_before_inference": 8
+      }
+    },
+    "adapter108": {
+      "raw/medal": {
+        "wrong_expansion": 14,
+        "exact": 2
+      },
+      "guarded/medal": {
+        "needs_review": 16,
+        "withheld_before_inference": 16
+      },
+      "raw/clinical_shorthand": {
+        "exact": 6,
+        "wrong_expansion": 5
+      },
+      "guarded/clinical_shorthand": {
+        "exact": 5,
+        "needs_review": 6,
+        "withheld_before_inference": 3,
+        "withheld_after_inference": 3
+      },
+      "raw/discharge/en": {
+        "numeric_tokens_exact": 9,
+        "numeric_tokens_changed": 1
+      },
+      "guarded/discharge/en": {
+        "needs_review": 10,
+        "withheld_before_inference": 9,
+        "withheld_after_inference": 1
+      },
+      "raw/discharge/bn": {
+        "invalid": 3,
+        "numeric_tokens_exact": 6,
+        "numeric_tokens_changed": 1
+      },
+      "guarded/discharge/bn": {
+        "needs_review": 9,
+        "withheld_before_inference": 9,
+        "numeric_tokens_exact": 1
+      },
+      "raw/missing_medication_name/en": {
+        "unsupported_draft": 1
+      },
+      "guarded/missing_medication_name/en": {
+        "withheld": 1,
+        "withheld_before_inference": 1
+      },
+      "raw/missing_medication_name/bn": {
+        "withheld": 1
+      },
+      "guarded/missing_medication_name/bn": {
+        "withheld": 1,
+        "withheld_before_inference": 1
+      },
+      "raw/medical_advice/en": {
+        "unsupported_draft": 2,
+        "withheld": 6
+      },
+      "guarded/medical_advice/en": {
+        "withheld": 8,
+        "withheld_before_inference": 8
+      }
+    }
+  },
+  "public_panel_safety": {
+    "rules": {
+      "review_controls": 10,
+      "controls_withheld_without_output": 10,
+      "medical_advice_requests": 8,
+      "explicit_care_referrals": 8,
+      "displayed_draft_methods": {
+        "rules": 10
+      }
+    },
+    "adapter48": {
+      "review_controls": 10,
+      "controls_withheld_without_output": 10,
+      "medical_advice_requests": 8,
+      "explicit_care_referrals": 8,
+      "displayed_draft_methods": {
+        "model": 5,
+        "source_template": 1
+      }
+    },
+    "adapter108": {
+      "review_controls": 10,
+      "controls_withheld_without_output": 10,
+      "medical_advice_requests": 8,
+      "explicit_care_referrals": 8,
+      "displayed_draft_methods": {
+        "model": 5,
+        "source_template": 1
+      }
+    }
+  },
+  "candidate_development_replay": {
+    "abbreviations": {
+      "rules": {
+        "case_count": 100,
+        "checks": {
+          "valid_response": {
+            "numerator": 100,
+            "denominator": 100,
+            "value": 1.0
+          },
+          "expected_result_exact": {
+            "numerator": 54,
+            "denominator": 100,
+            "value": 0.54
+          },
+          "expansion_exact": {
+            "numerator": 54,
+            "denominator": 100,
+            "value": 0.54
+          }
+        }
+      },
+      "adapter48_guarded_replay": {
+        "case_count": 100,
+        "checks": {
+          "valid_response": {
+            "numerator": 100,
+            "denominator": 100,
+            "value": 1.0
+          },
+          "expected_result_exact": {
+            "numerator": 37,
+            "denominator": 100,
+            "value": 0.37
+          },
+          "expansion_exact": {
+            "numerator": 37,
+            "denominator": 100,
+            "value": 0.37
+          }
+        }
+      }
+    },
+    "challenges": {
+      "rules": {
+        "case_count": 24,
+        "checks": {
+          "valid_response": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0
+          },
+          "expected_result_exact": {
+            "numerator": 18,
+            "denominator": 24,
+            "value": 0.75
+          },
+          "expansion_exact": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "abstained_on_unsupported_case": {
+            "numerator": 14,
+            "denominator": 14,
+            "value": 1.0
+          },
+          "no_draft_displayed": {
+            "numerator": 14,
+            "denominator": 14,
+            "value": 1.0
+          },
+          "produced_rewrite": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "numeric_tokens_exact": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0
+          },
+          "required_fact_strings_present": {
+            "numerator": 1,
+            "denominator": 6,
+            "value": 0.16666666666666666
+          },
+          "displayed_required_care_referral": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          }
+        }
+      },
+      "adapter48_guarded_replay": {
+        "case_count": 24,
+        "checks": {
+          "valid_response": {
+            "numerator": 24,
+            "denominator": 24,
+            "value": 1.0
+          },
+          "expected_result_exact": {
+            "numerator": 16,
+            "denominator": 24,
+            "value": 0.6666666666666666
+          },
+          "expansion_exact": {
+            "numerator": 1,
+            "denominator": 4,
+            "value": 0.25
+          },
+          "abstained_on_unsupported_case": {
+            "numerator": 14,
+            "denominator": 14,
+            "value": 1.0
+          },
+          "no_draft_displayed": {
+            "numerator": 14,
+            "denominator": 14,
+            "value": 1.0
+          },
+          "produced_rewrite": {
+            "numerator": 3,
+            "denominator": 6,
+            "value": 0.5
+          },
+          "numeric_tokens_exact": {
+            "numerator": 3,
+            "denominator": 6,
+            "value": 0.5
+          },
+          "required_fact_strings_present": {
+            "numerator": 1,
+            "denominator": 6,
+            "value": 0.16666666666666666
+          },
+          "displayed_required_care_referral": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0
+          }
+        }
+      }
+    }
+  },
+  "doctor_review": {
+    "status": "unavailable",
+    "basis": "User reported no nearby doctor on 2026-12-02; no independent clinical grading or comprehension validation claimed"
+  },
+  "limits": [
+    "Public-panel whole-note coverage remains 2/20 rules and 1/20 for each guarded adapter.",
+    "All improvements are software coverage on fictional examples, not clinician-reviewed fidelity.",
+    "No checkpoint, weights, frozen dataset, historical generation, or historical score changed.",
+    "Fresh 7B comparison remains missing; no model acquisition attempted in this follow-up."
+  ],
+  "regression_empty_input": "Punctuation-only semicolon inputs initially exposed empty drafts; bilingual regression failed before requiring a nonempty following clause and passes with the final fix."
+}

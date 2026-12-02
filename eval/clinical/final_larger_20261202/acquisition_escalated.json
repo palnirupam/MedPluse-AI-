@@ -1,0 +1,63 @@
+{
+  "created_at_utc": "2026-12-02T06:59:04.627325+00:00",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "cache_dir": "D:\\MedPulse-AI\\tmp\\hf_larger_cache",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "huggingface_hub_version": "0.36.2",
+  "free_disk_bytes": 28604518400,
+  "network_destination": "huggingface.co and its model download CDN",
+  "inference_started": false,
+  "permission_mode": "require_escalated",
+  "expected_download_bytes": 15242788168,
+  "selected_files": [
+    {
+      "name": "config.json",
+      "size": 663
+    },
+    {
+      "name": "generation_config.json",
+      "size": 243
+    },
+    {
+      "name": "merges.txt",
+      "size": 1671839
+    },
+    {
+      "name": "model-00001-of-00004.safetensors",
+      "size": 3945441440
+    },
+    {
+      "name": "model-00002-of-00004.safetensors",
+      "size": 3864726352
+    },
+    {
+      "name": "model-00003-of-00004.safetensors",
+      "size": 3864726424
+    },
+    {
+      "name": "model-00004-of-00004.safetensors",
+      "size": 3556377672
+    },
+    {
+      "name": "model.safetensors.index.json",
+      "size": 27752
+    },
+    {
+      "name": "tokenizer.json",
+      "size": 7031645
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size": 7305
+    },
+    {
+      "name": "vocab.json",
+      "size": 2776833
+    }
+  ],
+  "status": "acquisition_failed",
+  "error_type": "OSError",
+  "error": "[WinError 1314] A required privilege is not held by the client: '..\\\\..\\\\blobs\\\\0eb3c536657dcd12626e09eca4b6198c0cbcde1e' -> 'D:\\\\MedPulse-AI\\\\tmp\\\\hf_larger_cache\\\\models--Qwen--Qwen2.5-7B-Instruct\\\\snapshots\\\\a09a35458c702b33eeacc393d103063234e8bc28\\\\generation_config.json'",
+  "elapsed_seconds": 92.906
+}

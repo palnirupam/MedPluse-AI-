@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-12-02T08:02:08.728391+00:00",
+  "completed_at_utc": "2026-12-02T08:26:43.995949+00:00",
+  "completed_cases": 124,
+  "elapsed_this_process_seconds": 1475.21,
+  "timing_scope": "This process: loading, weight hashing, generation, checkpoint I/O and cleanup; no scoring",
+  "pure_generation_seconds": null,
+  "torch_peak_memory_bytes": null,
+  "runtime": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 5443300608,
+    "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "model_weights_sha256": {
+      "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+      "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+      "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+      "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+    }
+  },
+  "gpu_before": {
+    "returncode": 0,
+    "device_wide_sample": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 381 MiB, 5621 MiB, 2 %",
+    "scope": "Single device-wide sample; not a process-only or peak-memory measurement"
+  },
+  "gpu_after_cleanup": {
+    "returncode": 0,
+    "device_wide_sample": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 1460 MiB, 4542 MiB, 0 %",
+    "scope": "Single device-wide sample; not a process-only or peak-memory measurement"
+  },
+  "local_raw_sha256": "852da7fea10237981e4916ab71201702006a84df01141095649abdc966ca35cc",
+  "inference_gpu_released": true,
+  "post_process_exit_observation": {
+    "observed_at_utc": "2026-12-02T08:30:04.074824+00:00",
+    "owned_launcher_pid": 29796,
+    "owned_launcher_exited": true,
+    "device_wide_sample": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 323 MiB, 5679 MiB, 2 %",
+    "scope": "Single device-wide sample after owned process exit; not a process-only or peak measurement"
+  }
+}

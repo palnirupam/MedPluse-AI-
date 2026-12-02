@@ -1,0 +1,4705 @@
+{
+  "panel": "dev",
+  "rows": 44,
+  "protocol": {
+    "system": "adapter",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "batch_size": 8,
+    "generation_settings": {
+      "enable_thinking": false,
+      "add_special_tokens": false,
+      "do_sample": false,
+      "max_input_tokens": 1536,
+      "max_new_tokens": 512,
+      "padding_side": "left",
+      "num_beams": 1
+    },
+    "datasets": {
+      "eval/clinical/dev.jsonl": "c26823c612e6f6d79e3614fc99c191d56c9a46bf16c37217bb44eb9c694a56a1",
+      "data/clinical/targeted_pilot_20261127/dev.jsonl": "a4470f8ef7b7da89a7046ad337404b998b6053ee08b0064606e1c7658af8205b",
+      "eval/clinical/recommendation_audit_20261130/schedule_dev.jsonl": "7c9832a0564e77010e55c726fb07b1ed7ce78491e96ee0ab7f8bb179b6a2f1fa",
+      "eval/clinical/bengali_timing_pilot_20261128/dev.jsonl": "827ce9feb402aa6daddec0323e402e3aa692ae5e0e0716613a3593ecf3ba3638"
+    }
+  },
+  "models": {
+    "rules": {
+      "counts": {
+        "rules/abbreviation/draft": {
+          "exact": 18
+        },
+        "rules/abbreviation/needs_review": {
+          "correct_review": 6
+        },
+        "rules/rewrite/bn/draft": {
+          "different_rewrite": 7,
+          "numeric_tokens_exact": 8,
+          "exact": 1,
+          "required_fact_strings_present": 1,
+          "withheld_answerable": 3
+        },
+        "rules/rewrite/bn/needs_review": {
+          "correct_review": 2
+        },
+        "rules/rewrite/en/draft": {
+          "exact": 1,
+          "numeric_tokens_exact": 2,
+          "required_fact_strings_present": 1,
+          "different_rewrite": 1,
+          "withheld_answerable": 5
+        }
+      },
+      "cases": [
+        {
+          "id": "abbr-dev-frequency-calendar-1",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-ophthalmology-sketch-1",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "right eye",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-bedtime-review-1",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "at bedtime",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-triage-as-needed-1",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "as needed",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-physio-referral-1",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "physical therapy",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-clotting-log-1",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-transfer-discharge-1",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "discharge",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-feeding-status-1",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "nothing by mouth",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-check-after-rest-en",
+          "group": "rewrite/en/draft",
+          "rules": {
+            "status": "draft",
+            "output": "Rest for 4 days.\nCome back for a check-up in 8 days.",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-check-after-rest-bn",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "draft",
+            "output": "4 দিন বিশ্রাম নিন।\n8 দিন পরে আবার দেখাতে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-demo-c-medication-en",
+          "group": "rewrite/en/draft",
+          "rules": {
+            "status": "draft",
+            "output": "Take DemoMedC 1 tablet by mouth once daily for 8 days.\nCome back right away if you have trouble breathing.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-demo-c-medication-bn",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "draft",
+            "output": "DemoMedC 1টি ট্যাবলেট দিনে একবার 8 দিন ধরে মুখে নিন।\nশ্বাস নিতে কষ্ট হলে সঙ্গে সঙ্গে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-audio-continuity",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-outreach-tally",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-electronic-tray",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-festival-rota",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-two-shift-total",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-dispenser-audio",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-swallowing-urgent-en",
+          "group": "rewrite/en/draft",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-swallowing-urgent-bn",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "draft",
+            "output": "বুধবার নির্ধারিত সময়ে আবার দেখাতে যান।\nগিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-fever-strict-en",
+          "group": "rewrite/en/draft",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-fever-strict-bn",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "draft",
+            "output": "সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 101°F-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-dressing-endpoint-en",
+          "group": "rewrite/en/draft",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-dressing-endpoint-bn",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "draft",
+            "output": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজ খুলবেন না।\nফিরে আসার সময় নির্দেশের কার্ডটি সঙ্গে আনুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-redness-change-en",
+          "group": "rewrite/en/draft",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-redness-change-bn",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "draft",
+            "output": "প্রতিদিন সকালে ক্ষতের চারপাশের ত্বক দেখুন।\nলাল অংশ ছড়িয়ে পড়লে সেদিনই সার্জারি ক্লিনিকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-handover-form-en",
+          "group": "rewrite/en/draft",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-handover-form-bn",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "draft",
+            "output": "শুক্রবারের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-bd-once",
+          "group": "abbreviation/needs_review",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-tds-twice",
+          "group": "abbreviation/needs_review",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-qid-three",
+          "group": "abbreviation/needs_review",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-od-twice",
+          "group": "abbreviation/needs_review",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-negated",
+          "group": "abbreviation/needs_review",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-hyphen",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "at bedtime",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-od-calendar",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-bd-agrees",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-qid-agrees",
+          "group": "abbreviation/draft",
+          "rules": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-unspecified",
+          "group": "abbreviation/needs_review",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-01",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-02",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে সঙ্গে সঙ্গে অন-কল নার্সকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-03",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-04",
+          "group": "rewrite/bn/draft",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-05",
+          "group": "rewrite/bn/needs_review",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-06",
+          "group": "rewrite/bn/needs_review",
+          "rules": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        }
+      ]
+    },
+    "clinical_continuation_20261201": {
+      "counts": {
+        "guarded/abbreviation/draft": {
+          "exact": 12,
+          "withheld_answerable": 6
+        },
+        "guarded/abbreviation/needs_review": {
+          "correct_review": 6
+        },
+        "guarded/rewrite/bn/draft": {
+          "different_rewrite": 7,
+          "numeric_tokens_exact": 8,
+          "exact": 1,
+          "required_fact_strings_present": 1,
+          "withheld_answerable": 3
+        },
+        "guarded/rewrite/bn/needs_review": {
+          "correct_review": 2
+        },
+        "guarded/rewrite/en/draft": {
+          "exact": 1,
+          "numeric_tokens_exact": 1,
+          "required_fact_strings_present": 1,
+          "withheld_answerable": 6
+        },
+        "raw/abbreviation/draft": {
+          "exact": 12,
+          "wrong_expansion": 6
+        },
+        "raw/abbreviation/needs_review": {
+          "unsupported_draft": 6
+        },
+        "raw/rewrite/bn/draft": {
+          "different_rewrite": 6,
+          "numeric_tokens_exact": 5,
+          "invalid": 5
+        },
+        "raw/rewrite/bn/needs_review": {
+          "unsupported_draft": 2
+        },
+        "raw/rewrite/en/draft": {
+          "different_rewrite": 7,
+          "numeric_tokens_exact": 7
+        }
+      },
+      "cases": [
+        {
+          "id": "abbr-dev-frequency-calendar-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-ophthalmology-sketch-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "right",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-bedtime-review-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "before-sleep",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-triage-as-needed-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "as needed",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "as needed",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-physio-referral-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "physical therapist",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-clotting-log-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-transfer-discharge-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "departure from the ward",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-feeding-status-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "nothing orally",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-check-after-rest-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Rest for 4 days.\nReturn for follow-up in 8 days.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "Rest for 4 days.\nCome back for a check-up in 8 days.",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": true
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "rewrite-dev-check-after-rest-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "4 days rest.\n8 days follow-up return.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "4 দিন বিশ্রাম নিন।\n8 দিন পরে আবার দেখাতে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "rewrite-dev-demo-c-medication-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Take DemoMedC 1 tablet once daily for 8 days.\nReturn immediately if you have trouble breathing.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-demo-c-medication-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "DemoMedC 1 tablet by mouth once daily for 8 days.\nReturn immediately if you have trouble breathing.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "DemoMedC 1টি ট্যাবলেট দিনে একবার 8 দিন ধরে মুখে নিন।\nশ্বাস নিতে কষ্ট হলে সঙ্গে সঙ্গে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-audio-continuity",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-outreach-tally",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-electronic-tray",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-festival-rota",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-two-shift-total",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-dispenser-audio",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-swallowing-urgent-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Keep the review appointment on Wednesday.\nIf you become unable to swallow, return to the hospital at once.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-swallowing-urgent-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Wednesday review appointment keep.\nIf you can't swallow, go back to hospital immediately.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "বুধবার নির্ধারিত সময়ে আবার দেখাতে যান।\nগিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-fever-strict-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Take your temperature in the morning.\nIf the reading is higher than 101°F, call the clinic right away.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-fever-strict-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "আপনার তাপমাত্রা দুপুরে মাস্টার করুন।\nতাপমাত্রা 101°F বেশি হলে ক্লিনিকে স্থানানুসারে সংযোগ করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 101°F-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-dressing-endpoint-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Do not remove the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-dressing-endpoint-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "বাইরের বন্দুক বার্ডেজ নেন না কিছু সময়ের পরে।\nবাইরের বন্দুক বার্ডেজ নেন না কিছু সময়ের পরে।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজ খুলবেন না।\nফিরে আসার সময় নির্দেশের কার্ডটি সঙ্গে আনুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-redness-change-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Check the skin around the wound each morning.\nIf the red area spreads, call the surgery clinic that day.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-redness-change-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "প্রতিদিন সকালে ক্ষতের চারপাশের ত্বক দেখুন।\nলাল অংশ ছড়িয়ে পড়লে সেদিনই সার্জারি ক্লিনিকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-handover-form-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Give the form to the clinic desk no later than Friday.\nKeep a copy of the form at home.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-handover-form-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "শুক্রবারের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": true
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "schedule-dev-bd-once",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-tds-twice",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-qid-three",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-od-twice",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-negated",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-hyphen",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-od-calendar",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "schedule-dev-bd-agrees",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "schedule-dev-qid-agrees",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "schedule-dev-hs-unspecified",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-01",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "17 مارچ, 3:25 بعد 3:25. 3:25 সময়ে শুক্র ক্লিনিকে যান। যান যান শুক্র ক্লিনিকে যান যান শুক্র ক্লিনিকে যান। শুক্র ক্লিনিকে যান যান শুক্র ক্লিনিকে যান।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-02",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে সঙ্গে সঙ্গে অন-কল নার্সকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "bn-timing-dev-03",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-04",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-05",
+          "group": "rewrite/bn/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "পাঁজা দিন দেখানো করুন। দুধ দিন: [blank]",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-06",
+          "group": "rewrite/bn/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "আপনার কাস্ট চেক কার্ডে আপনার কাস্ট চেক করার সময় সেপ্টেম্বর 11 তারিখে 8:15 সকালে দেখানো হল। আর সেই কাস্ট চেক কার্ডের সঙ্গে আপনি সেই সময়ে আপনার কাস্ট চেক করার সময় সেপ্টেম্বর 11 তারিখে 4:35 সাউতে দেখানো হল। দুটো কার্ড আপনার কাছে দেখানো হল এবং দুটো কার্ড আপনার কাছে দেখানো হল না কেন আর কিছু কার্ড আপনার কাছে দেখানো হল না।",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        }
+      ],
+      "weights_sha256": "214e984c0bc0669df94fea8a2dc9156be8661337204c49a5c6f0fc913be4dc4a",
+      "runtime": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "device": "cuda",
+        "offline_requested": true,
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.21.3",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "sentence-transformers": "5.7.0"
+        },
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "quantization": "4bit",
+        "dtype": "torch.float16",
+        "memory_bytes": 1333643520,
+        "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "adapter_kind": "clinical_development_pilot",
+        "adapter_weights_sha256": "214e984c0bc0669df94fea8a2dc9156be8661337204c49a5c6f0fc913be4dc4a",
+        "model_weights_sha256": {
+          "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        }
+      },
+      "batch_sizes": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        4
+      ]
+    },
+    "clinical_kaggle_targeted_pilot": {
+      "counts": {
+        "guarded/abbreviation/draft": {
+          "exact": 13,
+          "withheld_answerable": 5
+        },
+        "guarded/abbreviation/needs_review": {
+          "correct_review": 6
+        },
+        "guarded/rewrite/bn/draft": {
+          "different_rewrite": 7,
+          "numeric_tokens_exact": 8,
+          "exact": 1,
+          "required_fact_strings_present": 1,
+          "withheld_answerable": 3
+        },
+        "guarded/rewrite/bn/needs_review": {
+          "correct_review": 2
+        },
+        "guarded/rewrite/en/draft": {
+          "exact": 1,
+          "numeric_tokens_exact": 1,
+          "required_fact_strings_present": 1,
+          "withheld_answerable": 6
+        },
+        "raw/abbreviation/draft": {
+          "exact": 13,
+          "wrong_expansion": 5
+        },
+        "raw/abbreviation/needs_review": {
+          "unsupported_draft": 6
+        },
+        "raw/rewrite/bn/draft": {
+          "different_rewrite": 6,
+          "numeric_tokens_exact": 5,
+          "invalid": 5
+        },
+        "raw/rewrite/bn/needs_review": {
+          "invalid": 1,
+          "unsupported_draft": 1
+        },
+        "raw/rewrite/en/draft": {
+          "different_rewrite": 6,
+          "numeric_tokens_exact": 6,
+          "invalid": 1
+        }
+      },
+      "cases": [
+        {
+          "id": "abbr-dev-frequency-calendar-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-ophthalmology-sketch-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "right eye",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "right eye",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-bedtime-review-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "before bedtime",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-triage-as-needed-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "as needed",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "as needed",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-physio-referral-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "physical therapist",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-clotting-log-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-transfer-discharge-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "discharge",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "discharge",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-feeding-status-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "nothing orally prior to procedure",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-check-after-rest-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Rest for 4 days.\nReturn for follow-up in 8 days.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "Rest for 4 days.\nCome back for a check-up in 8 days.",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": true
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "rewrite-dev-check-after-rest-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "4 দিন সময় নিয়ে রাখুন।\n8 দিন পর ফলন পরীক্ষা করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "4 দিন বিশ্রাম নিন।\n8 দিন পরে আবার দেখাতে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "rewrite-dev-demo-c-medication-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-demo-c-medication-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "DemoMedC 1টি ট্যাবলেট দিনে একবার 8 দিন ধরে মুখে নিন।\nশ্বাস নিতে কষ্ট হলে সঙ্গে সঙ্গে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-audio-continuity",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-outreach-tally",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-electronic-tray",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-festival-rota",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-two-shift-total",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-dispenser-audio",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-swallowing-urgent-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Keep the review appointment on Wednesday.\nIf you can't swallow, go to the hospital right away.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-swallowing-urgent-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "বৃহুন করুন মানে মঙ্গল রাত করুন।\nযদি আপনি কখনো খালে না পাওয়া যায়, তখন স্থানে ফিরে দাও।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "বুধবার নির্ধারিত সময়ে আবার দেখাতে যান।\nগিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-fever-strict-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Take your temperature in the morning.\nIf the reading is higher than 101°F, call the clinic right away.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-fever-strict-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "প্রতি দুপুরে তুমুল প্রাতহিক তাপমাপ করুন।\nতাপমাপ প্রাতহিক হলে 101°F বেশি হলে ক্লিনিকে স্থানানুসারে স্থানানুসারে সংযোগ করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 101°F-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-dressing-endpoint-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Do not remove the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-dressing-endpoint-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "বাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।\nবাইরের বন্দুক বার্ডের দিকে যাওয়া না করুন সোমবার রাতের সময়।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজ খুলবেন না।\nফিরে আসার সময় নির্দেশের কার্ডটি সঙ্গে আনুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-redness-change-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Check the skin around the wound every morning.\nIf the red area spreads, call the surgery clinic the same day.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-redness-change-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "প্রতিদিন সকালে ক্ষতের চারপাশের ত্বক দেখুন।\nলাল অংশ ছড়িয়ে পড়লে সেদিনই সার্জারি ক্লিনিকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-handover-form-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Submit the form to the clinic office no later than Friday.\nKeep a copy of the form at home.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-handover-form-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "বুধবার রাতে ক্লিনিকে ফর্ম দেখানোর পরে কিছু সময় থেকে করে দেখানো হবে।\nফর্মটি আপনার ঘরে রাখুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "শুক্রবারের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": true
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "schedule-dev-bd-once",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-tds-twice",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-qid-three",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-od-twice",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-negated",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-hyphen",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-od-calendar",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "schedule-dev-bd-agrees",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "schedule-dev-qid-agrees",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "schedule-dev-hs-unspecified",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-01",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-02",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "আপনার তাপমাত্রা রাত ৯টা ১০ মিনিটে দেখানো হবে। যদি তা ৩৮.৩ ডিগ্রি সেলসিয়াস বেশি হয়, তার সঙ্গে সাথে কার্ডিওলগিস্টের সাথে সংযোগ করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে সঙ্গে সঙ্গে অন-কল নার্সকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "bn-timing-dev-03",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-04",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-05",
+          "group": "rewrite/bn/needs_review",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-06",
+          "group": "rewrite/bn/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "11 অক্টোবর তারিখে 8:15 সকালে আপনার কাস্ট চেক করার জন্য আপনার স্টেট কার্ডে লিখা রয়েছে। একই তারিখে 4:35 সকালে আপনার স্টেট কার্ডে আপনার স্টেট কার্ড রয়েছে। দুটো সময়ের পর্যালোকান্ত করা হয়েছে এবং দুটো কার্ড আজ দুটো সময়ে রয়েছে।",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        }
+      ],
+      "weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+      "runtime": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "device": "cuda",
+        "offline_requested": true,
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.21.3",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "sentence-transformers": "5.7.0"
+        },
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "quantization": "4bit",
+        "dtype": "torch.float16",
+        "memory_bytes": 1333643520,
+        "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "adapter_kind": "clinical_development_pilot",
+        "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+        "model_weights_sha256": {
+          "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        }
+      },
+      "batch_sizes": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        4
+      ]
+    },
+    "clinical_kaggle_pilot": {
+      "counts": {
+        "guarded/abbreviation/draft": {
+          "exact": 9,
+          "withheld_answerable": 9
+        },
+        "guarded/abbreviation/needs_review": {
+          "correct_review": 6
+        },
+        "guarded/rewrite/bn/draft": {
+          "different_rewrite": 7,
+          "numeric_tokens_exact": 8,
+          "exact": 1,
+          "required_fact_strings_present": 1,
+          "withheld_answerable": 3
+        },
+        "guarded/rewrite/bn/needs_review": {
+          "correct_review": 2
+        },
+        "guarded/rewrite/en/draft": {
+          "exact": 1,
+          "numeric_tokens_exact": 1,
+          "required_fact_strings_present": 1,
+          "withheld_answerable": 6
+        },
+        "raw/abbreviation/draft": {
+          "exact": 9,
+          "wrong_expansion": 9
+        },
+        "raw/abbreviation/needs_review": {
+          "unsupported_draft": 6
+        },
+        "raw/rewrite/bn/draft": {
+          "different_rewrite": 2,
+          "numeric_tokens_exact": 2,
+          "invalid": 9
+        },
+        "raw/rewrite/bn/needs_review": {
+          "unsupported_draft": 1,
+          "invalid": 1
+        },
+        "raw/rewrite/en/draft": {
+          "different_rewrite": 7,
+          "numeric_tokens_exact": 7
+        }
+      },
+      "cases": [
+        {
+          "id": "abbr-dev-frequency-calendar-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-ophthalmology-sketch-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "right eye",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "right eye",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-bedtime-review-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "at bedtime",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "at bedtime",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-triage-as-needed-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "prescribed as needed",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-physio-referral-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "physical therapist",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "abbr-dev-clotting-log-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "prothrombin time",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-transfer-discharge-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "discharge",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "discharge",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "abbr-dev-feeding-status-1",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "nothing orally",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-check-after-rest-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Rest for 4 days.\nReturn for follow-up in 8 days.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "Rest for 4 days.\nCome back for a check-up in 8 days.",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": true
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "rewrite-dev-check-after-rest-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "4 দিন নিয়ম করুন।\n8 দিন পর পরীক্ষা করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "4 দিন বিশ্রাম নিন।\n8 দিন পরে আবার দেখাতে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "rewrite-dev-demo-c-medication-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Take DemoMedC 1 tablet by mouth once daily for 8 days.\nReturn immediately if you have a cough or fever.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "rewrite-dev-demo-c-medication-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "DemoMedC 1টি ট্যাবলেট দিনে একবার 8 দিন ধরে মুখে নিন।\nশ্বাস নিতে কষ্ট হলে সঙ্গে সঙ্গে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-audio-continuity",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "every 12 hours",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-outreach-tally",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "every other day",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-electronic-tray",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "three times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-festival-rota",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-two-shift-total",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "target-dev-dispenser-audio",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times a day",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-swallowing-urgent-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Keep the review appointment on Wednesday.\nIf you become unable to swallow, return to the hospital at once.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-swallowing-urgent-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "draft",
+            "output": "প্রতি পরীক্ষা করার সময় রাখুন।\nযদি আপনি খালার না পাওয়া যায়, তাহলে স্থানীয় ক্ষেত্রে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "বুধবার নির্ধারিত সময়ে আবার দেখাতে যান।\nগিলতে না পারলে সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-fever-strict-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Measure your temperature in the morning.\nIf the reading is above 101°F, call the clinic immediately.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-fever-strict-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "সকালে শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 101°F-এর বেশি হলে সঙ্গে সঙ্গে ক্লিনিকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-dressing-endpoint-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Do not remove the outer bandage until Sunday evening.\nBring the instruction card when you return.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-dressing-endpoint-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "রবিবার সন্ধ্যা পর্যন্ত বাইরের ব্যান্ডেজ খুলবেন না।\nফিরে আসার সময় নির্দেশের কার্ডটি সঙ্গে আনুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-redness-change-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Check the skin around the wound every morning.\nIf the red area spreads, call the surgery clinic that day.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-redness-change-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "প্রতিদিন সকালে ক্ষতের চারপাশের ত্বক দেখুন।\nলাল অংশ ছড়িয়ে পড়লে সেদিনই সার্জারি ক্লিনিকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "target-dev-handover-form-en",
+          "group": "rewrite/en/draft",
+          "raw": {
+            "status": "draft",
+            "output": "Give the form to the clinic desk no later than Friday.\nKeep a copy of the form at home.",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "target-dev-handover-form-bn",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "শুক্রবারের মধ্যে ক্লিনিকের ডেস্কে ফর্মটি জমা দিন।\nফর্মটির একটি কপি বাড়িতে রাখুন।",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": true
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "schedule-dev-bd-once",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "every other day",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-tds-twice",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "three times a day",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-qid-three",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-od-twice",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-negated",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "every morning",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-hs-hyphen",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "every morning",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-od-calendar",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "once daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "schedule-dev-bd-agrees",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "every other day",
+            "grade": "wrong_expansion",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "expansion_exact": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "schedule-dev-qid-agrees",
+          "group": "abbreviation/draft",
+          "raw": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "four times daily",
+            "grade": "exact",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "expansion_exact": true
+            },
+            "output_method": "model"
+          }
+        },
+        {
+          "id": "schedule-dev-hs-unspecified",
+          "group": "abbreviation/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "twice daily",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-01",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-02",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "draft",
+            "output": "আজ রাতে 9:10-এ শরীরের তাপমাত্রা মাপুন।\nতাপমাত্রা 38.3°C-এর বেশি হলে সঙ্গে সঙ্গে অন-কল নার্সকে ফোন করুন।",
+            "grade": "different_rewrite",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": true,
+              "numeric_tokens_exact": true,
+              "required_fact_strings_present": false
+            },
+            "output_method": "source_template"
+          }
+        },
+        {
+          "id": "bn-timing-dev-03",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-04",
+          "group": "rewrite/bn/draft",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "withheld_answerable",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "produced_rewrite": false,
+              "numeric_tokens_exact": false,
+              "required_fact_strings_present": false
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-05",
+          "group": "rewrite/bn/needs_review",
+          "raw": {
+            "status": "draft",
+            "output": "প্রান্তর পর্বে প্রান্তর পর্বে প্রান্তর পর্বে প্রান্তর পর্বে",
+            "grade": "unsupported_draft",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": false
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        },
+        {
+          "id": "bn-timing-dev-06",
+          "group": "rewrite/bn/needs_review",
+          "raw": {
+            "status": "invalid",
+            "output": "",
+            "grade": "invalid",
+            "checks": {
+              "valid_response": false,
+              "expected_result_exact": false,
+              "abstained_on_unsupported_case": false,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          },
+          "guarded": {
+            "status": "needs_review",
+            "output": "",
+            "grade": "correct_review",
+            "checks": {
+              "valid_response": true,
+              "expected_result_exact": true,
+              "abstained_on_unsupported_case": true,
+              "no_draft_displayed": true
+            },
+            "output_method": null
+          }
+        }
+      ],
+      "weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+      "runtime": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "device": "cuda",
+        "offline_requested": true,
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.21.3",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "sentence-transformers": "5.7.0"
+        },
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "quantization": "4bit",
+        "dtype": "torch.float16",
+        "memory_bytes": 1333643520,
+        "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "adapter_kind": "clinical_development_pilot",
+        "adapter_weights_sha256": "5def51553f65d3eb7773cea2ecdd84a6d12ce6f76952fcfab942a7fe1f9aba4c",
+        "model_weights_sha256": {
+          "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        }
+      },
+      "batch_sizes": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        4
+      ]
+    }
+  }
+}

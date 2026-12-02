@@ -2,12 +2,16 @@
 
 import copy
 import io
+import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.parse import parse_qs, urlparse
 
+from scripts import fetch_labels
 from scripts.fetch_labels import (
     MAX_RESPONSE_BYTES,
     fetch_json,
@@ -133,6 +137,35 @@ class SourceTests(unittest.TestCase):
                     fetch_json("https://example.invalid/fixture")
         self.assertEqual(request.call_count, 1)
         sleep.assert_not_called()
+
+    def test_ingestion_falls_back_to_alternate_ingredient_alias(self):
+        label = label_fixture()
+        label["openfda"]["substance_name"] = ["CETIRIZINE HYDROCHLORIDE"]
+        label["active_ingredient"] = ["Active ingredient (in each tablet) Cetirizine Hydrochloride 10 mg"]
+        missing = HTTPError("https://api.fda.gov/drug/label.json", 404, "missing", {}, None)
+        queries = []
+
+        def fetch(url):
+            search = parse_qs(urlparse(url).query)["search"][0]
+            queries.append(search)
+            if 'substance_name.exact:"CETIRIZINE HYDROCHLORIDE"' in search:
+                raise missing
+            if 'substance_name.exact:"CETIRIZINE"' in search:
+                return {"results": [label]}, json.dumps({"results": [label]}).encode()
+            raise missing
+
+        with tempfile.TemporaryDirectory() as directory:
+            with patch("scripts.fetch_labels.fetch_json", side_effect=fetch), \
+                    patch.object(sys, "argv", ["fetch_labels", "--output-dir", directory]):
+                try:
+                    fetch_labels.main()
+                except SystemExit as error:
+                    self.fail(f"alternate alias should find a validated label: {error}")
+            manifest = json.loads((Path(directory) / "source_manifest.json").read_text(encoding="utf-8"))
+
+        self.assertEqual([row["ingredient"] for row in manifest["sources"]], ["cetirizine"])
+        self.assertTrue(any('substance_name.exact:"CETIRIZINE HYDROCHLORIDE"' in query for query in queries))
+        self.assertTrue(any('substance_name.exact:"CETIRIZINE"' in query for query in queries))
 
 
 if __name__ == "__main__":

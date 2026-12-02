@@ -1,0 +1,32 @@
+{
+  "created_at_utc": "2026-12-02T07:10:25.694135+00:00",
+  "completed_public_cases": 14,
+  "gpu_sample": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB, 5925 MiB, 77 MiB, 100 %",
+  "sample_scope": "One device-wide observation during inference, not process-only or peak GPU memory",
+  "current_weight_hashes_match_historical_pinned_revision": true,
+  "runtime": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 5443300608,
+    "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "model_weights_sha256": {
+      "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+      "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+      "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+      "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+    }
+  }
+}

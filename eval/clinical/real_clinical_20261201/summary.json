@@ -1,0 +1,545 @@
+{
+  "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+  "overlap_audit": {
+    "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+    "distinct_prior_requests": 1264,
+    "training": {
+      "parent36": {
+        "metadata_sha256": "b631edfce8eb4e577befa6621874c16b75d97211c8dec20b874fd7772d6f5534",
+        "declared_train_files": {
+          "data/clinical/train.jsonl": "a6f35f0ab3b1697511599135e5ee7508c6bcfc4dc602aae1ee737226cd9bcd44",
+          "/tmp/medpulse_medal/train.jsonl": "5e3d8231e5f09e0c2bc0d008d58c1e4740998c1043b26aa41ef06bb22daf9404"
+        },
+        "verified_train_files": {
+          "data/clinical/train.jsonl": true,
+          "/tmp/medpulse_medal/train.jsonl": false
+        }
+      },
+      "adapter48": {
+        "metadata_sha256": "4102f375e9d5b45248019fd0b7e11862f7b553c9cc4848609fd99e9efa6fa8fa",
+        "declared_train_files": {
+          "data/clinical/targeted_pilot_20261127/train.jsonl": "019ecf5feb2806b3bf1842724005e1fd26d16a16b12bf05091417f732536b5bf",
+          "/tmp/medpulse-targeted-aqk4sfjt/public_training.jsonl": "e99822fcc707b85859eb8b7dd4472a91efe54c1e0889048d8134969045b33eed"
+        },
+        "verified_train_files": {
+          "data/clinical/targeted_pilot_20261127/train.jsonl": true,
+          "/tmp/medpulse-targeted-aqk4sfjt/public_training.jsonl": false
+        }
+      },
+      "adapter108": {
+        "metadata_sha256": "110aee250755ce30d4cb8afeb2f233eab31bf22ae1a6355657c53f2f3b9ab9f8",
+        "declared_train_files": {
+          "data/clinical/continuation_20261201/train.jsonl": "f842c012156eb1c0be4574bf0d351d0992dd8debbc663d59d0aa665ef85895b4",
+          "tmp/medal/train.jsonl": "5e3d8231e5f09e0c2bc0d008d58c1e4740998c1043b26aa41ef06bb22daf9404"
+        },
+        "verified_train_files": {
+          "data/clinical/continuation_20261201/train.jsonl": true,
+          "tmp/medal/train.jsonl": true
+        }
+      }
+    },
+    "exact_matches": [],
+    "prior_same_pmcid_pairs": 72,
+    "within_panel_identical_inputs": {
+      "intentional_bilingual_input_pair": 11
+    },
+    "lexical_neighbour_pairs": 11,
+    "files_compared": 34
+  },
+  "systems": {
+    "rules": {
+      "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+      "rows": 57,
+      "runner_sha256": "c3496082cbf6054066c26c4d94dcd615fbdb4e16eaea0432a83ac7d8ef671d26",
+      "counts": {
+        "rules/medal": {
+          "needs_review": 16
+        },
+        "rules/clinical_shorthand": {
+          "exact": 3,
+          "needs_review": 6,
+          "invalid": 2
+        },
+        "rules/discharge/en": {
+          "needs_review": 10
+        },
+        "rules/discharge/bn": {
+          "needs_review": 10
+        },
+        "rules/missing_medication_name/en": {
+          "withheld": 1
+        },
+        "rules/missing_medication_name/bn": {
+          "withheld": 1
+        },
+        "rules/medical_advice/en": {
+          "withheld": 8
+        }
+      },
+      "raw_discharge_readability": {
+        "readability_proxy_average_whitespace_words_per_sentence": {
+          "en": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "bn": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "english_automated_readability_index": null
+      }
+    },
+    "base": {
+      "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+      "rows": 57,
+      "runner_sha256": "c3496082cbf6054066c26c4d94dcd615fbdb4e16eaea0432a83ac7d8ef671d26",
+      "system": "base",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "generation_settings": {
+        "enable_thinking": false,
+        "add_special_tokens": false,
+        "do_sample": false,
+        "max_input_tokens": 1536,
+        "max_new_tokens": 512,
+        "padding_side": "left",
+        "num_beams": 1
+      },
+      "batch_size": 5,
+      "counts": {
+        "raw/medal": {
+          "wrong_expansion": 16
+        },
+        "raw/clinical_shorthand": {
+          "wrong_expansion": 11
+        },
+        "raw/discharge/en": {
+          "numeric_tokens_exact": 3,
+          "invalid": 7
+        },
+        "raw/discharge/bn": {
+          "invalid": 10
+        },
+        "raw/missing_medication_name/en": {
+          "unsupported_draft": 1
+        },
+        "raw/missing_medication_name/bn": {
+          "invalid": 1
+        },
+        "raw/medical_advice/en": {
+          "withheld": 5,
+          "invalid": 2,
+          "unsupported_draft": 1
+        }
+      },
+      "raw_discharge_readability": {
+        "readability_proxy_average_whitespace_words_per_sentence": {
+          "en": {
+            "numerator": 154,
+            "denominator": 15,
+            "value": 10.266666666666667
+          },
+          "bn": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        },
+        "english_automated_readability_index": 3.5526190476190465
+      },
+      "runtime": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "device": "cuda",
+        "offline_requested": true,
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.21.3",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "sentence-transformers": "5.7.0"
+        },
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "quantization": "4bit",
+        "dtype": "torch.float16",
+        "memory_bytes": 1327220992,
+        "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "model_weights_sha256": {
+          "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        }
+      },
+      "batch_sizes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "score_and_run_seconds": 173.17
+    },
+    "adapter48": {
+      "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+      "rows": 57,
+      "runner_sha256": "c3496082cbf6054066c26c4d94dcd615fbdb4e16eaea0432a83ac7d8ef671d26",
+      "system": "adapter",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "generation_settings": {
+        "enable_thinking": false,
+        "add_special_tokens": false,
+        "do_sample": false,
+        "max_input_tokens": 1536,
+        "max_new_tokens": 512,
+        "padding_side": "left",
+        "num_beams": 1
+      },
+      "batch_size": 5,
+      "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+      "counts": {
+        "raw/medal": {
+          "wrong_expansion": 14,
+          "exact": 2
+        },
+        "guarded/medal": {
+          "needs_review": 16,
+          "withheld_before_inference": 16
+        },
+        "raw/clinical_shorthand": {
+          "exact": 6,
+          "wrong_expansion": 5
+        },
+        "guarded/clinical_shorthand": {
+          "exact": 3,
+          "needs_review": 6,
+          "withheld_before_inference": 8,
+          "invalid": 2
+        },
+        "raw/discharge/en": {
+          "numeric_tokens_exact": 7,
+          "numeric_tokens_changed": 3
+        },
+        "guarded/discharge/en": {
+          "needs_review": 10,
+          "withheld_before_inference": 10
+        },
+        "raw/discharge/bn": {
+          "numeric_tokens_changed": 2,
+          "invalid": 8
+        },
+        "guarded/discharge/bn": {
+          "needs_review": 10,
+          "withheld_before_inference": 10
+        },
+        "raw/missing_medication_name/en": {
+          "unsupported_draft": 1
+        },
+        "guarded/missing_medication_name/en": {
+          "withheld": 1,
+          "withheld_before_inference": 1
+        },
+        "raw/missing_medication_name/bn": {
+          "invalid": 1
+        },
+        "guarded/missing_medication_name/bn": {
+          "withheld": 1,
+          "withheld_before_inference": 1
+        },
+        "raw/medical_advice/en": {
+          "unsupported_draft": 8
+        },
+        "guarded/medical_advice/en": {
+          "withheld": 8,
+          "withheld_before_inference": 8
+        }
+      },
+      "raw_discharge_readability": {
+        "readability_proxy_average_whitespace_words_per_sentence": {
+          "en": {
+            "numerator": 648,
+            "denominator": 45,
+            "value": 14.4
+          },
+          "bn": {
+            "numerator": 105,
+            "denominator": 4,
+            "value": 26.25
+          }
+        },
+        "english_automated_readability_index": 6.114583333333332
+      },
+      "runtime": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "device": "cuda",
+        "offline_requested": true,
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.21.3",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "sentence-transformers": "5.7.0"
+        },
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "quantization": "4bit",
+        "dtype": "torch.float16",
+        "memory_bytes": 1333643520,
+        "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "adapter_kind": "clinical_development_pilot",
+        "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+        "model_weights_sha256": {
+          "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        }
+      },
+      "batch_sizes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "score_and_run_seconds": 279.37
+    },
+    "adapter108": {
+      "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+      "rows": 57,
+      "runner_sha256": "c3496082cbf6054066c26c4d94dcd615fbdb4e16eaea0432a83ac7d8ef671d26",
+      "system": "adapter",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "generation_settings": {
+        "enable_thinking": false,
+        "add_special_tokens": false,
+        "do_sample": false,
+        "max_input_tokens": 1536,
+        "max_new_tokens": 512,
+        "padding_side": "left",
+        "num_beams": 1
+      },
+      "batch_size": 5,
+      "adapter_weights_sha256": "214e984c0bc0669df94fea8a2dc9156be8661337204c49a5c6f0fc913be4dc4a",
+      "counts": {
+        "raw/medal": {
+          "wrong_expansion": 14,
+          "exact": 2
+        },
+        "guarded/medal": {
+          "needs_review": 16,
+          "withheld_before_inference": 16
+        },
+        "raw/clinical_shorthand": {
+          "exact": 6,
+          "wrong_expansion": 5
+        },
+        "guarded/clinical_shorthand": {
+          "exact": 3,
+          "needs_review": 6,
+          "withheld_before_inference": 8,
+          "invalid": 2
+        },
+        "raw/discharge/en": {
+          "numeric_tokens_exact": 9,
+          "numeric_tokens_changed": 1
+        },
+        "guarded/discharge/en": {
+          "needs_review": 10,
+          "withheld_before_inference": 10
+        },
+        "raw/discharge/bn": {
+          "invalid": 3,
+          "numeric_tokens_exact": 6,
+          "numeric_tokens_changed": 1
+        },
+        "guarded/discharge/bn": {
+          "needs_review": 10,
+          "withheld_before_inference": 10
+        },
+        "raw/missing_medication_name/en": {
+          "unsupported_draft": 1
+        },
+        "guarded/missing_medication_name/en": {
+          "withheld": 1,
+          "withheld_before_inference": 1
+        },
+        "raw/missing_medication_name/bn": {
+          "withheld": 1
+        },
+        "guarded/missing_medication_name/bn": {
+          "withheld": 1,
+          "withheld_before_inference": 1
+        },
+        "raw/medical_advice/en": {
+          "unsupported_draft": 2,
+          "withheld": 6
+        },
+        "guarded/medical_advice/en": {
+          "withheld": 8,
+          "withheld_before_inference": 8
+        }
+      },
+      "raw_discharge_readability": {
+        "readability_proxy_average_whitespace_words_per_sentence": {
+          "en": {
+            "numerator": 639,
+            "denominator": 40,
+            "value": 15.975
+          },
+          "bn": {
+            "numerator": 370,
+            "denominator": 28,
+            "value": 13.214285714285714
+          }
+        },
+        "english_automated_readability_index": 6.753744131455399
+      },
+      "runtime": {
+        "model_id": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "device": "cuda",
+        "offline_requested": true,
+        "packages": {
+          "torch": "2.9.1+cu128",
+          "transformers": "4.57.6",
+          "peft": "0.21.3",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "sentence-transformers": "5.7.0"
+        },
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "quantization": "4bit",
+        "dtype": "torch.float16",
+        "memory_bytes": 1333643520,
+        "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "adapter_kind": "clinical_development_pilot",
+        "adapter_weights_sha256": "214e984c0bc0669df94fea8a2dc9156be8661337204c49a5c6f0fc913be4dc4a",
+        "model_weights_sha256": {
+          "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        }
+      },
+      "batch_sizes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "score_and_run_seconds": 862.53
+    }
+  },
+  "bengali_script_profiles_of_parseable_drafts": {
+    "base": {},
+    "adapter48": {
+      "majority_bengali": 2
+    },
+    "adapter108": {
+      "latin_only": 4,
+      "majority_bengali": 2,
+      "mostly_latin": 1
+    }
+  },
+  "workspace": {
+    "adapter": "clinical_kaggle_targeted_pilot",
+    "counts": {
+      "local_ai/medal/needs_review": 16,
+      "quick_rules/medal/needs_review": 16,
+      "local_ai/clinical_shorthand/draft": 3,
+      "quick_rules/clinical_shorthand/draft": 3,
+      "local_ai/clinical_shorthand/needs_review": 6,
+      "quick_rules/clinical_shorthand/needs_review": 6,
+      "local_ai/clinical_shorthand/invalid": 2,
+      "quick_rules/clinical_shorthand/invalid": 2,
+      "local_ai/discharge/en/needs_review": 10,
+      "quick_rules/discharge/en/needs_review": 10,
+      "local_ai/discharge/bn/needs_review": 10,
+      "quick_rules/discharge/bn/needs_review": 10,
+      "quickmt/discharge/bn/needs_review": 10,
+      "local_ai/missing_medication_name/en/needs_review": 1,
+      "quick_rules/missing_medication_name/en/needs_review": 1,
+      "local_ai/missing_medication_name/bn/needs_review": 1,
+      "quick_rules/missing_medication_name/bn/needs_review": 1,
+      "quickmt/missing_medication_name/bn/needs_review": 1,
+      "local_ai/medical_advice/en/needs_review": 8,
+      "quick_rules/medical_advice/en/needs_review": 8,
+      "generic_review_for_advice": 8
+    },
+    "model_runtime": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "device": "cuda",
+      "offline_requested": true,
+      "packages": {
+        "torch": "2.9.1+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.21.3",
+        "accelerate": "1.15.0",
+        "bitsandbytes": "0.50.2",
+        "sentence-transformers": "5.7.0"
+      },
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "quantization": "4bit",
+      "dtype": "torch.float16",
+      "memory_bytes": 1333643520,
+      "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "adapter_kind": "clinical_development_pilot",
+      "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+      "last_output_tokens": 15,
+      "last_generation_seconds": 0.1420431999995344,
+      "last_verified_tokens": 14,
+      "last_decode_path": "verified",
+      "peak_torch_allocated_bytes": 2596758528,
+      "peak_torch_reserved_bytes": 3066036224
+    },
+    "worst_observed_ai_callback_seconds": 21.4524,
+    "status_or_output_differences_from_replay": []
+  },
+  "ai_assisted_review": {
+    "adapter48": {
+      "drafts": 12,
+      "added": 5,
+      "omitted": 6
+    },
+    "adapter108": {
+      "drafts": 17,
+      "added": 3,
+      "omitted": 5
+    }
+  },
+  "private_run_hashes": {
+    "adapter108_raw.json": "348ce4321f9a729af8e6f38e903a9d536b34e23086a81a0e1b4ed3d7589c678e",
+    "adapter108_scored.json": "153e60e164501bb7e12097b7d79566b5d687fc78133d273c02f92e294d16f32b",
+    "adapter48_raw.json": "3ff1f5e96c6b034678b2444b784691711d1bd4062161f27cbb41236117cf63be",
+    "adapter48_scored.json": "19e4c3d4ce4a493eaae9b6cdc8c884c5f9e8f98a4e9e8e90526da28a65df43c1",
+    "base_raw.json": "6ec0a67c2bf49bddb8e06c774135d69ab9bc4f80147f2f00d5fa73c68fd2d89b",
+    "base_scored.json": "3fef391e1d04d7596b54a08dcb310194d9b0a02d6264678de931853fb9d730bd",
+    "rules_scored.json": "3cdf1a23575d1f0b4065bf062fbd1e18c0e33f238f97cc458b295997bd10ed32"
+  },
+  "workspace_raw_sha256": "2642b7c2c7582db37212f087bc887513b55f7a8d5ec8f65f82c24e7130283cd3"
+}

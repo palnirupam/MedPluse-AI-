@@ -1,0 +1,35 @@
+{
+  "created_at_utc": "2026-12-02T07:02:17.185643+00:00",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "cache_dir": "D:\\MedPulse-AI\\tmp\\hf_larger_cache",
+  "free_disk_bytes": 24657342464,
+  "already_cached_weight_bytes": 3945441440,
+  "estimated_remaining_bytes": 11297346728,
+  "download_workers": 1,
+  "inference_started": false,
+  "permission_mode": "require_escalated",
+  "resume_reason": "WinError1314; preflight symlink capability serially and retain cached shard",
+  "symlinks_supported": false,
+  "status": "download_complete",
+  "snapshot_dir": "D:\\MedPulse-AI\\tmp\\hf_larger_cache\\models--Qwen--Qwen2.5-7B-Instruct\\snapshots\\a09a35458c702b33eeacc393d103063234e8bc28",
+  "weight_files": [
+    {
+      "name": "model-00001-of-00004.safetensors",
+      "size": 3945441440
+    },
+    {
+      "name": "model-00002-of-00004.safetensors",
+      "size": 3864726352
+    },
+    {
+      "name": "model-00003-of-00004.safetensors",
+      "size": 3864726424
+    },
+    {
+      "name": "model-00004-of-00004.safetensors",
+      "size": 3556377672
+    }
+  ],
+  "elapsed_seconds": 220.031
+}

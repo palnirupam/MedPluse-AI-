@@ -1,0 +1,208 @@
+[
+  {
+    "index": 0,
+    "inputs": [
+      "Sentence from the note",
+      "Abbreviation",
+      "Answer with"
+    ],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        15,
+        "click"
+      ]
+    ]
+  },
+  {
+    "index": 1,
+    "inputs": [],
+    "outputs": [
+      "Sentence from the note",
+      "Abbreviation",
+      null
+    ],
+    "targets": [
+      [
+        12,
+        "click"
+      ]
+    ]
+  },
+  {
+    "index": 2,
+    "inputs": [],
+    "outputs": [
+      "Sentence from the note",
+      "Abbreviation",
+      null
+    ],
+    "targets": [
+      [
+        13,
+        "click"
+      ]
+    ]
+  },
+  {
+    "index": 3,
+    "inputs": [],
+    "outputs": [
+      "Sentence from the note",
+      "Abbreviation",
+      null
+    ],
+    "targets": [
+      [
+        14,
+        "click"
+      ]
+    ]
+  },
+  {
+    "index": 4,
+    "inputs": [],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        8,
+        "input"
+      ]
+    ]
+  },
+  {
+    "index": 5,
+    "inputs": [],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        9,
+        "input"
+      ]
+    ]
+  },
+  {
+    "index": 6,
+    "inputs": [
+      "Original instructions",
+      "Draft language",
+      "Answer with"
+    ],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        27,
+        "click"
+      ]
+    ]
+  },
+  {
+    "index": 7,
+    "inputs": [
+      "Original instructions"
+    ],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        28,
+        "click"
+      ]
+    ]
+  },
+  {
+    "index": 8,
+    "inputs": [
+      "Draft language",
+      "Answer with"
+    ],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        26,
+        "input"
+      ]
+    ]
+  },
+  {
+    "index": 9,
+    "inputs": [
+      "Draft language",
+      "Answer with"
+    ],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        2,
+        "input"
+      ]
+    ]
+  },
+  {
+    "index": 10,
+    "inputs": [],
+    "outputs": [
+      "Original instructions",
+      null
+    ],
+    "targets": [
+      [
+        25,
+        "click"
+      ]
+    ]
+  },
+  {
+    "index": 11,
+    "inputs": [],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        24,
+        "input"
+      ]
+    ]
+  },
+  {
+    "index": 12,
+    "inputs": [],
+    "outputs": [
+      null
+    ],
+    "targets": [
+      [
+        26,
+        "input"
+      ]
+    ]
+  },
+  {
+    "index": 13,
+    "inputs": [],
+    "outputs": [
+      null,
+      null
+    ],
+    "targets": [
+      [
+        2,
+        "input"
+      ]
+    ]
+  }
+]

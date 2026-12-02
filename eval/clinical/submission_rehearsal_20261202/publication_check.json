@@ -1,0 +1,41 @@
+{
+  "created_at_utc": "2026-12-02T10:07:14.734033+00:00",
+  "status": "pass",
+  "scope": "Publication-only copies; production application code, model weights, scores and case IDs are unchanged. Final ZIP member hashes and fresh-extraction tests are recorded in the separate release receipt.",
+  "summaries": [
+    {
+      "file": "eval/clinical/followup_20261201/summary.json",
+      "original_sha256": "684a1ae0d367a15e6f54b88d059ba6076c4b53f224f9a58fd58b1f365347b649",
+      "public_sha256": "b2f2cd5b214f11b6f6fec7d301502286d21d83344e59443039f4b68c1f2fd2e9",
+      "raw_output_strings_omitted": 114,
+      "all_existing_non_output_fields_unchanged": true
+    },
+    {
+      "file": "eval/clinical/gap_closure_20261201/summary.json",
+      "original_sha256": "0f00ccd940736d188a4138f75f640003003567a6a8b52ce0b0307eca636fa79f",
+      "public_sha256": "0dfc1a9f235f8e366f946df74c5ca68f11a78184a2ec2ad4cf2d6e64c8387807",
+      "raw_output_strings_omitted": 114,
+      "all_existing_non_output_fields_unchanged": true
+    }
+  ],
+  "workbook": {
+    "original_workbook_sha256": "775c6351188e87690f15a3b5c55f3d54f717f125756c5e2031dd73a2cbbbaafc",
+    "public_workbook": "eval/clinical/candidate_review_20261202/MedPulse_Manual_Review_Public.xlsx",
+    "public_workbook_sha256": "26b3672ac7527df391b429b4bbcd1a753fe426de438495338188a543f28d5052",
+    "doctor_payload_cells_omitted": 58,
+    "only_changed_workbook_part": "xl/worksheets/sheet5.xml",
+    "candidate_sheet_xml_byte_identical": true,
+    "doctor_non_payload_cells_unchanged": true,
+    "signed_csv_files_unmodified": true,
+    "original_bytes_preserved_locally": true,
+    "digital_signature_parts_present": false
+  },
+  "scan": {
+    "scope": "Every distributable standard/continuation member, decoded JSON/raw_generation strings, all workbook XML/shared strings and PDF text layers; normalized full local public-panel passages and omitted raw outputs of at least100 characters; credential patterns.",
+    "distributable_member_union_count": 443,
+    "known_text_needles": 64,
+    "restricted_input_and_omitted_output_matches": 0,
+    "credential_pattern_matches": 0
+  },
+  "limitations": "Finite exact-text and credential-pattern checks do not prove absence of every possible paraphrase or unknown secret. No independent digital-signature authenticity claim."
+}

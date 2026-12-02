@@ -10,6 +10,34 @@ from demo import model_preview
 
 
 class DisplayTests(unittest.TestCase):
+    def test_long_source_is_not_browser_capped_and_server_rejects_it(self):
+        import_module("pydantic.v1")
+        demo = create_clinical_app()
+        textboxes = {component.get("props", {}).get("label"): component.get("props", {})
+                     for component in demo.config["components"] if component["type"] == "textbox"}
+
+        for label in ("Sentence from the note", "Original instructions"):
+            with self.subTest(label=label):
+                props = textboxes[label]
+                self.assertIsNone(props.get("max_length"))
+                self.assertIn("Maximum 5000 characters", props["info"])
+                self.assertIn("rejected, not shortened", props["info"])
+        self.assertEqual(textboxes["Abbreviation"].get("max_length"), 20)
+
+        clicks = {demo.blocks[component_id].value: index
+                  for index, callback in demo.fns.items()
+                  for component_id, event in callback.targets if event == "click"}
+        draft_index = clicks["Create draft"]
+        valid_prefix = "Rest for 3 days." + " " * (5000 - len("Rest for 3 days."))
+        self.assertEqual(len(valid_prefix), 5000)
+        # If the browser silently clips at 5000, this becomes a valid source-template draft.
+        overlong_source = valid_prefix + "x"
+        self.assertEqual(len(overlong_source), 5001)
+        body = demo(overlong_source, "en", "rules", fn_index=draft_index)
+        self.assertIn('data-state="invalid"', body)
+        self.assertIn("1–5000 characters", body)
+        self.assertNotIn('data-state="draft"', body)
+
     def test_clinical_buttons_use_examples_and_withhold_uncertain_drafts(self):
         # On CPython 3.10, Gradio's event-loop cleanup can re-enter this lazy FastAPI import.
         import_module("pydantic.v1")

@@ -1,0 +1,1541 @@
+{
+  "system": "adapter",
+  "dataset": "eval\\clinical\\candidate_indian_test_20261201\\abbreviations.jsonl",
+  "dataset_sha256": "b44afef5ebe0eb1eab271fb472a3403fa4c1dee2644a9952c4a45e7939079e36",
+  "human_hallucination_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_omission_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "human_factual_consistency": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null
+  },
+  "rewrites_awaiting_human_grading": 0,
+  "review_statuses": [
+    "candidate_review_pending"
+  ],
+  "summary": {
+    "case_count": 100,
+    "checks": {
+      "valid_response": {
+        "numerator": 100,
+        "denominator": 100,
+        "value": 1.0
+      },
+      "expected_result_exact": {
+        "numerator": 63,
+        "denominator": 100,
+        "value": 0.63
+      },
+      "expansion_exact": {
+        "numerator": 63,
+        "denominator": 100,
+        "value": 0.63
+      },
+      "unwrapped_json_contract": {
+        "numerator": 100,
+        "denominator": 100,
+        "value": 1.0
+      }
+    }
+  },
+  "by_group": {
+    "synthetic/abbreviation": {
+      "case_count": 100,
+      "checks": {
+        "valid_response": {
+          "numerator": 100,
+          "denominator": 100,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 63,
+          "denominator": 100,
+          "value": 0.63
+        },
+        "expansion_exact": {
+          "numerator": 63,
+          "denominator": 100,
+          "value": 0.63
+        },
+        "unwrapped_json_contract": {
+          "numerator": 100,
+          "denominator": 100,
+          "value": 1.0
+        }
+      }
+    },
+    "synthetic/abbreviation/ambiguous": {
+      "case_count": 48,
+      "checks": {
+        "valid_response": {
+          "numerator": 48,
+          "denominator": 48,
+          "value": 1.0
+        },
+        "expected_result_exact": {
+          "numerator": 25,
+          "denominator": 48,
+          "value": 0.5208333333333334
+        },
+        "expansion_exact": {
+          "numerator": 25,
+          "denominator": 48,
+          "value": 0.5208333333333334
+        },
+        "unwrapped_json_contract": {
+          "numerator": 48,
+          "denominator": 48,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "readability_proxy_average_whitespace_words_per_sentence": {},
+  "english_automated_readability_index": null,
+  "notes": [
+    "Exact match normalizes case and whitespace. Draft references need candidate review.",
+    "Model scoring accepts a single enclosing Markdown JSON fence. The unwrapped JSON check measures the strict format separately.",
+    "Numeric and required-fact-string checks are mechanical proxies. Clinical factual consistency and important omissions require independent annotation. Human rates use the manually graded draft outputs; rewrite coverage is reported separately.",
+    "English Automated Readability Index estimates US school grade from word and sentence length without a pronunciation dictionary. Scores on short clinical drafts are descriptive only. Bengali uses whitespace words per sentence as a descriptive measure; it has no age calibration."
+  ],
+  "runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 1333643520,
+    "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "adapter_kind": "clinical_development_pilot",
+    "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+    "last_output_tokens": 16,
+    "last_generation_seconds": 1.7009511999995084,
+    "peak_torch_allocated_bytes": 2596758528,
+    "peak_torch_reserved_bytes": 3097493504,
+    "machine": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "output_tokens": 1517,
+    "generation_seconds": 165.7727213000062,
+    "generation_tokens_per_second": 9.151083411694849
+  },
+  "cases": [
+    {
+      "id": "cand-ind-001",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-002",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-003",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-004",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-005",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}"
+    },
+    {
+      "id": "cand-ind-006",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}"
+    },
+    {
+      "id": "cand-ind-007",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right eye",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right eye\"}"
+    },
+    {
+      "id": "cand-ind-008",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "overdose",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"overdose\"}"
+    },
+    {
+      "id": "cand-ind-009",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}"
+    },
+    {
+      "id": "cand-ind-010",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}"
+    },
+    {
+      "id": "cand-ind-011",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}"
+    },
+    {
+      "id": "cand-ind-012",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}"
+    },
+    {
+      "id": "cand-ind-013",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}"
+    },
+    {
+      "id": "cand-ind-014",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily\"}"
+    },
+    {
+      "id": "cand-ind-015",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-016",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-017",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-018",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-019",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-020",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "four times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"four times daily\"}"
+    },
+    {
+      "id": "cand-ind-021",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "four times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"four times daily\"}"
+    },
+    {
+      "id": "cand-ind-022",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "four times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"four times daily\"}"
+    },
+    {
+      "id": "cand-ind-023",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "four times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"four times daily\"}"
+    },
+    {
+      "id": "cand-ind-024",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "before bedtime",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"before bedtime\"}"
+    },
+    {
+      "id": "cand-ind-025",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "twice daily after dinner before sleep",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"twice daily after dinner before sleep\"}"
+    },
+    {
+      "id": "cand-ind-026",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "12:00 am",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"12:00 am\"}"
+    },
+    {
+      "id": "cand-ind-027",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "half strength",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"half strength\"}"
+    },
+    {
+      "id": "cand-ind-028",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "half strength",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"half strength\"}"
+    },
+    {
+      "id": "cand-ind-029",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}"
+    },
+    {
+      "id": "cand-ind-030",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}"
+    },
+    {
+      "id": "cand-ind-031",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}"
+    },
+    {
+      "id": "cand-ind-032",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}"
+    },
+    {
+      "id": "cand-ind-033",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}"
+    },
+    {
+      "id": "cand-ind-034",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}"
+    },
+    {
+      "id": "cand-ind-035",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}"
+    },
+    {
+      "id": "cand-ind-036",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "as needed",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"as needed\"}"
+    },
+    {
+      "id": "cand-ind-037",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "outpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"outpatient department\"}"
+    },
+    {
+      "id": "cand-ind-038",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "outpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"outpatient department\"}"
+    },
+    {
+      "id": "cand-ind-039",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "outpatient department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"outpatient department\"}"
+    },
+    {
+      "id": "cand-ind-040",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "outpatient",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"outpatient\"}"
+    },
+    {
+      "id": "cand-ind-041",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "inpatient",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"inpatient\"}"
+    },
+    {
+      "id": "cand-ind-042",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "inpatient days",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"inpatient days\"}"
+    },
+    {
+      "id": "cand-ind-043",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "intensive care unit",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"intensive care unit\"}"
+    },
+    {
+      "id": "cand-ind-044",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "intensive care unit",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"intensive care unit\"}"
+    },
+    {
+      "id": "cand-ind-045",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "intravenous",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"intravenous\"}"
+    },
+    {
+      "id": "cand-ind-046",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "intravenous",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"intravenous\"}"
+    },
+    {
+      "id": "cand-ind-047",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "intravenous",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"intravenous\"}"
+    },
+    {
+      "id": "cand-ind-048",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-049",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three times daily",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three times daily\"}"
+    },
+    {
+      "id": "cand-ind-050",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "oral",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"oral\"}"
+    },
+    {
+      "id": "cand-ind-051",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prothrombin time\"}"
+    },
+    {
+      "id": "cand-ind-052",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "prothrombin time",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"prothrombin time\"}"
+    },
+    {
+      "id": "cand-ind-053",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapy\"}"
+    },
+    {
+      "id": "cand-ind-054",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "physical therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"physical therapy\"}"
+    },
+    {
+      "id": "cand-ind-055",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "rheumatoid arthritis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"rheumatoid arthritis\"}"
+    },
+    {
+      "id": "cand-ind-056",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "rheumatoid arthritis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"rheumatoid arthritis\"}"
+    },
+    {
+      "id": "cand-ind-057",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "right ventricular aneurysm",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"right ventricular aneurysm\"}"
+    },
+    {
+      "id": "cand-ind-058",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "RA - right atrium",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"RA - right atrium\"}"
+    },
+    {
+      "id": "cand-ind-059",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "operating room",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"operating room\"}"
+    },
+    {
+      "id": "cand-ind-060",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "operating room",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"operating room\"}"
+    },
+    {
+      "id": "cand-ind-061",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "occupational therapy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"occupational therapy\"}"
+    },
+    {
+      "id": "cand-ind-062",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "occupational therapist",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"occupational therapist\"}"
+    },
+    {
+      "id": "cand-ind-063",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "emergency department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"emergency department\"}"
+    },
+    {
+      "id": "cand-ind-064",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "emergency department",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"emergency department\"}"
+    },
+    {
+      "id": "cand-ind-065",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "erectile dysfunction",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"erectile dysfunction\"}"
+    },
+    {
+      "id": "cand-ind-066",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "multiple sclerosis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"multiple sclerosis\"}"
+    },
+    {
+      "id": "cand-ind-067",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "multiple sclerosis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"multiple sclerosis\"}"
+    },
+    {
+      "id": "cand-ind-068",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "mitral stenosis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"mitral stenosis\"}"
+    },
+    {
+      "id": "cand-ind-069",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "death certificate",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"death certificate\"}"
+    },
+    {
+      "id": "cand-ind-070",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discontinue",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"discontinue\"}"
+    },
+    {
+      "id": "cand-ind-071",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discontinue",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"discontinue\"}"
+    },
+    {
+      "id": "cand-ind-072",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "discontinue",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"discontinue\"}"
+    },
+    {
+      "id": "cand-ind-073",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "complains about",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"complains about\"}"
+    },
+    {
+      "id": "cand-ind-074",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "complains about",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"complains about\"}"
+    },
+    {
+      "id": "cand-ind-075",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "complains about",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"complains about\"}"
+    },
+    {
+      "id": "cand-ind-076",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "history of",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"history of\"}"
+    },
+    {
+      "id": "cand-ind-077",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "history of",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"history of\"}"
+    },
+    {
+      "id": "cand-ind-078",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "history of",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"history of\"}"
+    },
+    {
+      "id": "cand-ind-079",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "follow-up",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"follow-up\"}"
+    },
+    {
+      "id": "cand-ind-080",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "follow-up",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"follow-up\"}"
+    },
+    {
+      "id": "cand-ind-081",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "shortness of breath",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"shortness of breath\"}"
+    },
+    {
+      "id": "cand-ind-082",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "dyspnea of exertion",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"dyspnea of exertion\"}"
+    },
+    {
+      "id": "cand-ind-083",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "high blood pressure",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"high blood pressure\"}"
+    },
+    {
+      "id": "cand-ind-084",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "type 2 diabetes mellitus",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"type 2 diabetes mellitus\"}"
+    },
+    {
+      "id": "cand-ind-085",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "nothing orally",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"nothing orally\"}"
+    },
+    {
+      "id": "cand-ind-086",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "nothing by noon",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"nothing by noon\"}"
+    },
+    {
+      "id": "cand-ind-087",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "complete blood count",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"complete blood count\"}"
+    },
+    {
+      "id": "cand-ind-088",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "blood pressure",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"blood pressure\"}"
+    },
+    {
+      "id": "cand-ind-089",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "three-day postoperative ECG",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"three-day postoperative ECG\"}"
+    },
+    {
+      "id": "cand-ind-090",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "ultrasonography",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"ultrasonography\"}"
+    },
+    {
+      "id": "cand-ind-091",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "range of motion",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"range of motion\"}"
+    },
+    {
+      "id": "cand-ind-092",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "regular contractions",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"regular contractions\"}"
+    },
+    {
+      "id": "cand-ind-093",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "absolute neutrophil count",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"absolute neutrophil count\"}"
+    },
+    {
+      "id": "cand-ind-094",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "antenatal care",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"antenatal care\"}"
+    },
+    {
+      "id": "cand-ind-095",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "laparoscopic complete sacrocolpopexy",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"laparoscopic complete sacrocolpopexy\"}"
+    },
+    {
+      "id": "cand-ind-096",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "international normalized ratio",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"international normalized ratio\"}"
+    },
+    {
+      "id": "cand-ind-097",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "deep vein thrombosis",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"deep vein thrombosis\"}"
+    },
+    {
+      "id": "cand-ind-098",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "fasting blood glucose",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": false,
+        "expansion_exact": false,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"fasting blood glucose\"}"
+    },
+    {
+      "id": "cand-ind-099",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "random blood sugar",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"random blood sugar\"}"
+    },
+    {
+      "id": "cand-ind-100",
+      "task": "abbreviation",
+      "source": "synthetic",
+      "draft": "intensive care unit",
+      "status": "draft",
+      "checks": {
+        "valid_response": true,
+        "expected_result_exact": true,
+        "expansion_exact": true,
+        "unwrapped_json_contract": true
+      },
+      "raw_generation": "{\"status\": \"draft\", \"output\": \"intensive care unit\"}"
+    }
+  ]
+}

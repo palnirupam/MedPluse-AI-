@@ -1,0 +1,53 @@
+{
+  "created_at_utc": "2026-12-01T15:16:13.594319+00:00",
+  "status": "blocked_before_download",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "cache_dir": "D:\\MedPulse-AI\\tmp\\hf_larger_cache",
+  "expected_snapshot_dir": "D:\\MedPulse-AI\\tmp\\hf_larger_cache\\models--Qwen--Qwen2.5-7B-Instruct\\snapshots\\a09a35458c702b33eeacc393d103063234e8bc28",
+  "snapshot_available": false,
+  "free_disk_bytes": 28788281344,
+  "huggingface_hub_version": "0.36.2",
+  "network_probe": {
+    "method": "HfApi(token=False).model_info(revision=pinned_revision, files_metadata=True, timeout=20)",
+    "destination": "huggingface.co:443",
+    "result": "PermissionError WinError 10013: socket access forbidden",
+    "weight_bytes_downloaded": 0,
+    "escalation_requested": false
+  },
+  "previous_weight_observation": {
+    "report": "eval\\clinical\\medal_comparison_20261127\\kaggle\\test_larger.json",
+    "report_sha256": "81dfa493962e620523f9500f10235fe4fdc4cd221b0c0cb6b57caa0d3d274751",
+    "weight_sha256": {
+      "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+      "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+      "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+      "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+    },
+    "note": "Historical weight observations only; no current local7B weights were available to verify"
+  },
+  "inputs": {
+    "tmp/real_clinical_20261201/panel.jsonl": {
+      "sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+      "rows": 57
+    },
+    "eval/clinical/candidate_indian_test_20261201/abbreviations.jsonl": {
+      "sha256": "b44afef5ebe0eb1eab271fb472a3403fa4c1dee2644a9952c4a45e7939079e36",
+      "rows": 100
+    },
+    "eval/clinical/candidate_indian_test_20261201/challenges.jsonl": {
+      "sha256": "9b3200ef9680d96ebb46d8ba09fe5393af27d58cdc165ee9cff2f27618721b8f",
+      "rows": 24
+    }
+  },
+  "source_sha256": {
+    "clinical_ml.py": "323f606e0cf54b31ee56716e8e8cb99eb3b226150278014f76b22eae40d2084b",
+    "ml_runtime.py": "0c2cad871f422d1bdae93d73a30a5b9e15ce913a2c0d5962bcbf0f2dc9de3072",
+    "eval/clinical/real_clinical_20261201/run.py": "c3496082cbf6054066c26c4d94dcd615fbdb4e16eaea0432a83ac7d8ef671d26",
+    "scripts/run_medal_comparison.py": "67b2ff6ee449de312f5291ac9404c89b0b97d3969c9d95e7baaf13ca320788c2"
+  },
+  "download_limit_seconds": 600,
+  "gpu_inference_started": false,
+  "resume": "Keep partial hub cache files; snapshot_download resumes incomplete blobs. Existing generations() validates IDs/order, hashes, protocol identity and completed batch sizes before resume.",
+  "clinical_review": "No new inference, model scores or clinician judgments created."
+}

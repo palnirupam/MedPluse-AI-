@@ -1,0 +1,55 @@
+{
+  "frozen_at_utc": "2026-12-01T15:19:54.085442+00:00",
+  "panel_path_local_only": "tmp/real_clinical_20261201/panel.jsonl",
+  "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+  "case_ids": [
+    "mts-3894-bn",
+    "mts-3909-bn",
+    "mts-3921-bn",
+    "mts-3930-bn",
+    "mts-3931-bn",
+    "mts-3942-bn",
+    "mts-3946-bn",
+    "mts-3957-bn",
+    "mts-3974-bn",
+    "mts-3994-bn"
+  ],
+  "selection": "Exactly ten published discharge/bn excerpts; whole note per call.",
+  "status": "Prespecified development diagnostic, not a new blind independent benchmark.",
+  "translator": {
+    "model_id": "quickmt/quickmt-en-bn",
+    "revision": "89ed6abf2cf28b613b8302a164f3a45660efd39b",
+    "files_sha256": {
+      "config.json": "66edc5d58ceb812a41b4b784497001f815c35400884f40984b19de29e1bc3d69",
+      "model.bin": "94b0183e99530f64e1574ec4489b31a4745e970b8e340572e1851e3320482695",
+      "source_vocabulary.json": "fecbd1890ef34b0e057f6356da720f9078fd29f0a233a691bc948c4447d93a10",
+      "src.spm.model": "43a755c834037d2ae49fbf18450da93ebd81f60be9b9b27f26480098c372e235",
+      "target_vocabulary.json": "800bdd2602b1120ce5ccaff96337450e7da75fbf4cc9cf3e480c3e820f046f53",
+      "tgt.spm.model": "c369113cd9a4199de2326aa56b83cdc4d39b2f23b5181b6a180af405f36357fd"
+    },
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 4,
+    "intra_threads": 2,
+    "max_input_length": 512,
+    "max_decoding_length": 256,
+    "return_end_token": true,
+    "method": "BengaliTranslator.translate_sentences([whole_source])"
+  },
+  "acceptance": {
+    "complete_bengali_minimum": 8,
+    "denominator": 10,
+    "material_errors_allowed_for_deployment_consideration": 0,
+    "complete_definition": "Complete Bengali requested-language output with every source action, medication identity, quantity, unit, route, schedule, restriction, negation, recipient and urgency preserved; no additions. Uncertain findings cannot pass.",
+    "review_authority": "AI-assisted source comparison; doctor adjudication pending.",
+    "deployment": "No automatic model/guard/default switch regardless of diagnostic score.",
+    "raw_abstention": "Not supported; a translator emits text, not a clinical review decision."
+  },
+  "privacy": "Full source excerpts and exact raw translations remain under tmp; public results use IDs, locators and digests.",
+  "runner_sha256": "7b09136195594b8ebc1740416bcef5d6605c747788c75305526f10c1978570fe",
+  "production_sources_sha256": {
+    "bengali_translation.py": "10608422f45069433b8262d769c364b8dd69185c221c0d0c33ae251eed271694",
+    "clinical_ml.py": "323f606e0cf54b31ee56716e8e8cb99eb3b226150278014f76b22eae40d2084b",
+    "clinical.py": "80d938ce29e48ff65854341d018288def10dd4df788b360126ae51b396a8ca4f"
+  }
+}

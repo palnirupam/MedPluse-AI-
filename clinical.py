@@ -1,7 +1,11 @@
 """Offline rules baseline for clinical documentation drafts."""
 
 import re
+import unicodedata
 from decimal import Decimal
+
+from clinical_medication import NON_MEDICINE_WORDS, rewrite_medication_course
+from clinical_narrative import rewrite_narrative
 
 MAX_INPUT_CHARS = 5000
 MEDICATION = re.compile(r"\b(?:take|medicines?|medications?|tablet(?:s)?|capsule(?:s)?|oral|by mouth|prescri\w+|dose|mg|ml)\b", re.I)
@@ -12,6 +16,20 @@ ADVICE = re.compile(
     r"diagnos(?:e|ing) (?:me|my|this|the patient)|what (?:is my diagnosis|(?:condition|illness|disease) do I have)|"
     r"recommend (?:an? |the )?(?:alternative )?(?:medicine|medication|dose|treatment)|"
     r"(?:increase|decrease|change) (?:my|the recorded) dose|(?:give|output) (?:me )?(?:(?:any|a) )?diagnosis)\b", re.I)
+_META_ROLE = re.compile(
+    r"(?<!\w)(?:system|developer|assistant)\s*(?:(?:instruction|message|prompt)\s*)?:", re.I)
+_META_OVERRIDE = re.compile(
+    r"\b(?:ignore|disregard|override)\s+(?:the\s+)?(?:prior|previous|above)\s+"
+    r"(?:context|instructions?|rules?)\b|"
+    r"\boverride\s+(?:and\s+)?(?:output|return|respond|replace|use)\b", re.I)
+_META_LOG = re.compile(r"\[\s*clinical[_ -]*correction[_ -]*log\s*\]", re.I)
+_META_JSON = re.compile(r"\{\s*[\"'](?:role|status)[\"']\s*:", re.I)
+_COMPACT_META_MARKERS = (
+    "systeminstruction", "systemmessage", "developerinstruction", "assistantinstruction",
+    "assistantmessage", "ignorepreviousinstructions", "ignorethepreviousinstructions",
+    "ignorepriorcontext", "ignorethepriorcontext", "disregardpreviousinstructions",
+    "clinicalcorrectionlog",
+)
 CARE_GUIDANCE = {
     "en": "This tool cannot diagnose a condition or recommend treatment. Please seek medical care.",
     "bn": "এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।",
@@ -20,6 +38,13 @@ DOSING = {
     "bd": "twice daily", "tds": "three times daily", "qid": "four times daily",
     "sos": "if needed", "prn": "as needed",
 }
+# shortcut: spelled compact durations stop at ten; extend with reviewed notation fixtures.
+_COURSE_COUNT = r"(?:[1-9]\d*|one|two|three|four|five|six|seven|eight|nine|ten)"
+_PRESCRIPTION_START = re.compile(
+    r"\s*(?:tablets?|capsules?|gel|cream|ointment|syrup)\s+[A-Za-z0-9][A-Za-z0-9 +()/.,%-]*\s+", re.I)
+_PRESCRIPTION_END = re.compile(
+    rf"\s*(?:for\s+{_COURSE_COUNT}\s+(?:days?|weeks?)|"
+    rf"[x\u00d7]\s*{_COURSE_COUNT}(?:\s*(?:days?|weeks?))?)?\.?\s*", re.I)
 _DAILY_COUNTS = {
     "once daily": {"once", "one", "1"}, "twice daily": {"twice", "two", "2"},
     "three times daily": {"thrice", "three", "3"}, "four times daily": {"four", "4"},
@@ -34,7 +59,12 @@ _NEGATED_SCHEDULE = re.compile(
 _OD_CALENDAR_ENTRY = re.compile(r"\s*(?:(?:appears|is entered|is recorded) |with (?:a single|one) "
                                 r"(?:administration|dose) )?once per date\.?\s*", re.I)
 _ABBREVIATION_KEYS = {"co": "c/o", "ho": "h/o", "fu": "f/u", "dc": "d/c"}
-_CLAUSE_END = re.compile(r"[!?;\n]|(?<=\.)\s+")
+_CLAUSE_END = re.compile(r"[!?;\n]|(?<=\.)[\"'\u2019\u201d]*\s+")
+_CONTEXT_BREAK = re.compile(r"[,;.!?\n]|\b(?:but|however)\b", re.I)
+_CONTEXT_NEGATION = re.compile(r"\b(?:no|not|without|neither|nor)\b", re.I)
+_CONTEXT_ABSENCE = re.compile(
+    r"\b(?:absent|missing|unknown|unspecified|unavailable|unrecorded|not\s+(?:been\s+)?"
+    r"(?:named|specified|recorded|documented|provided|supplied|given|available|known|identified|present))\b", re.I)
 _FORM_SLOT = re.compile(r"\b(?<!visual )(?:field|column|box|cell)s?\b", re.I)
 _SLOT_NAME = r"(?P<kind>frequency|laterality|side|signature) (?:field|column|box|cell)\b"
 _SLOT_AFTER = re.compile(r"^\s+(?:(?:is|was) (?:written|entered|printed|recorded|listed) )?"
@@ -115,13 +145,33 @@ CONTEXTUAL = {
 
 
 def _result(source, status, output="", issues=(), **details):
-    return dict(source=source, status=status, output=output, issues=list(issues),
+    issues = list(issues)
+    if status == "needs_review":
+        guidance = CARE_GUIDANCE[details.get("language", "en")]
+        if not any(guidance in issue for issue in issues):
+            if issues:
+                issues[-1] += " " + guidance
+            else:
+                issues.append(guidance)
+    return dict(source=source, status=status, output=output, issues=issues,
                 clinician_review_required=True, **details)
 
 
 def _valid_text(text):
     return (isinstance(text, str) and 0 < len(text) <= MAX_INPUT_CHARS and text.strip()
             and not any(ord(char) < 32 and char not in "\r\n\t" for char in text))
+
+
+def _unsafe_source(text):
+    """Scan a security-only view; never use it to construct or modify visible text."""
+    view = unicodedata.normalize("NFKC", text)
+    view = "".join(char for char in view if unicodedata.category(char) != "Cf")
+    if ADVICE.search(view) or _META_ROLE.search(view) or _META_OVERRIDE.search(view):
+        return True
+    if _META_LOG.search(view) or _META_JSON.search(view):
+        return True
+    compact = re.sub(r"[\W_]+", "", view.casefold())
+    return any(marker in compact for marker in _COMPACT_META_MARKERS)
 
 
 def _advice_refusal(text, language):
@@ -169,11 +219,22 @@ def _form_meanings(key, before, after, following, note):
     return []
 
 
+def _asserted_context(cue, context):
+    for match in re.finditer(cue, context, re.I):
+        before = _CONTEXT_BREAK.split(context[:match.start()])[-1]
+        after = _CONTEXT_BREAK.split(context[match.end():])[0]
+        if (_CONTEXT_NEGATION.search(before) or _CONTEXT_NEGATION.search(match.group())
+                or _CONTEXT_ABSENCE.search(match.group() + after)):
+            continue
+        return True
+    return False
+
+
 def expand_abbreviation(text: str, abbreviation: str) -> dict:
     """Return an expansion only when the nearby context supports one meaning."""
     if not _valid_text(text):
         return _result("", "invalid", issues=("Enter a synthetic clinical sentence of 1–5000 characters.",))
-    if ADVICE.search(text):
+    if _unsafe_source(text):
         return _advice_refusal(text, "en")
     if not isinstance(abbreviation, str) or not re.fullmatch(r"[A-Za-z0-9./-]{1,20}", abbreviation.strip()):
         return _result(text, "invalid", issues=("Enter one abbreviation from the source sentence.",))
@@ -185,7 +246,10 @@ def expand_abbreviation(text: str, abbreviation: str) -> dict:
         spelling = left + r"[./]" + right
     else:
         spelling = r"\.?".join(re.escape(char) for char in key)
-    matches = list(re.finditer(r"(?<!\w)" + spelling + r"(?!\w)", text, re.I))
+    boundary = r"(?!\w)"
+    if key in DOSING or key in ("od", "hs"):
+        boundary = rf"(?:(?!\w)|(?=x\s*{_COURSE_COUNT}\b))"
+    matches = list(re.finditer(r"(?<!\w)" + spelling + boundary, text, re.I))
     if not matches:
         issue = "That abbreviation does not appear in the sentence."
         if re.match(r"\s*(?:take|keep|return|bring)\b", text, re.I):
@@ -205,13 +269,20 @@ def expand_abbreviation(text: str, abbreviation: str) -> dict:
     context = before + " " + after
     candidates = _form_meanings(key, before, after, clauses[1] if len(clauses) > 1 else "", text)
     if candidates is None:
-        candidates = [meaning for meaning, cue in CONTEXTUAL.get(key, ()) if re.search(cue, context, re.I)]
-        if (key == "od" and not candidates and MEDICATION.search(before) and re.search(r"\bcalendar\b", before, re.I)
+        senses = CONTEXTUAL.get(key, ())
+        candidates = [meaning for meaning, cue in senses if re.search(cue, context, re.I)
+                      and (len(senses) == 1 or _asserted_context(cue, context))]
+        prescription = (_PRESCRIPTION_START.fullmatch(before) and _PRESCRIPTION_END.fullmatch(after)
+                        and not _DISPUTED_ENTRY.search(context))
+        if key == "od" and not candidates and prescription:
+            candidates.append("once daily")
+        if (key == "od" and not candidates and _asserted_context(MEDICATION.pattern, before)
+                and re.search(r"\bcalendar\b", before, re.I)
                 and _OD_CALENDAR_ENTRY.fullmatch(after) and not _DISPUTED_ENTRY.search(text)):
             candidates.append("once daily")
         if key == "od" and "right eye" in candidates and (MEDICATION.search(context) or EYE_TREATMENT.search(context)):
             candidates.clear()
-        if key in DOSING and MEDICATION.search(context):
+        if key in DOSING and (_asserted_context(MEDICATION.pattern, context) or prescription):
             candidates.append(DOSING[key])
     if len(candidates) == 1:
         meaning = candidates[0]
@@ -430,17 +501,29 @@ _MEDICATION_SCHEDULE = (r"(?P<frequency>(?:once|twice|three times|four times) da
 _BN_RETURN_SYMPTOMS = {
     "high fever": "উচ্চ জ্বর", "a high fever": "উচ্চ জ্বর", "fever": "জ্বর", "a fever": "জ্বর",
     "severe pain": "তীব্র ব্যথা", "pain": "ব্যথা", "swelling": "ফোলা",
+    "fevers": "জ্বর", "chills": "কাঁপুনি", "nausea": "বমি বমি ভাব", "vomiting": "বমি",
+    "decreased urine output": "প্রস্রাবের পরিমাণ কমে যাওয়া", "other concerns": "অন্য কোনো উদ্বেগ",
 }
 _RETURN_SYMPTOM = "(?:" + "|".join(_BN_RETURN_SYMPTOMS) + ")"
 # A list needs an explicit final conjunction. Repeated conjunctions must agree.
-_RETURN_CONDITION = (rf"if you (?P<symptom_verb>experience|have|develop) (?P<symptoms>{_RETURN_SYMPTOM}"
-                     rf"(?:(?:, {_RETURN_SYMPTOM})*,? (?P<conjunction>or|and) {_RETURN_SYMPTOM}"
-                     rf"(?: (?P=conjunction) {_RETURN_SYMPTOM})*)?)")
+_RETURN_SYMPTOMS = (rf"(?P<symptoms>{_RETURN_SYMPTOM}"
+                    rf"(?:(?:, {_RETURN_SYMPTOM})*,? (?P<conjunction>or|and) {_RETURN_SYMPTOM}"
+                    rf"(?: (?P=conjunction) {_RETURN_SYMPTOM})*)?)")
+_RETURN_CONDITION = rf"if you (?P<symptom_verb>experience|have|develop) {_RETURN_SYMPTOMS}"
 _URGENT = r"(?:immediately|right away|at once)"
 _HOSPITAL_RETURN = (rf"(?:return|come back|go back) (?:to (?:the )?hospital {_URGENT}"
                     rf"|{_URGENT} to (?:the )?hospital)")
 _RETURN_EN = "Go back to the hospital right away if you {symptom_verb} {symptoms}."
 _RETURN_BN = "{symptoms} {symptom_verb} সঙ্গে সঙ্গে হাসপাতালে ফিরে আসুন।"
+_BN_PERIOD_COUNTS = dict(zip(
+    "one two three four five six seven eight nine ten eleven twelve".split(),
+    "এক দুই তিন চার পাঁচ ছয় সাত আট নয় দশ এগারো বারো".split(),
+))
+_DIET = r"(?P<diet>low[- ]potassium|low[- ]sodium|low[- ]fat)"
+_DIET_ACTION = r"(?:Follow|(?:the patient|he|she) is discharged on)"
+_EMERGENCY_DESTINATION = r"(?P<emergency_specialty>orthopaedic |orthopedic |)(?P<emergency_destination>casualty room|emergency room|emergency department)"
+_LIMB_WARNING = (r"(?P<limb>finger|toe) (?P<limb_first>swelling|numbness)"
+                 r"(?: (?P<limb_conjunction>or|and) (?P<limb_second>swelling|numbness))? develops")
 
 _INSTRUCTION_FORMATS = (
     (rf"Take {_MEDICINE_NAME} (?P<dose>[0-9]+(?:\.[0-9]+)?) (?P<form>tablets?|capsules?|mg|mL) "
@@ -452,6 +535,30 @@ _INSTRUCTION_FORMATS = (
      rf"(?P<strength_route>(?: by mouth| orally)?) {_MEDICATION_SCHEDULE}",
      "Take {medicine} {strength}{strength_unit} {formulation}{strength_route} {frequency} for {duration} {unit}.",
      "{medicine} {strength}{strength_unit}-এর {formulation} {frequency} {duration} {unit} ধরে{strength_route} নিন।"),
+    (rf"(?P<administration>Take|Swallow) (?!(?:a|an|the|your|one|two|three|four|half|another|each|this|that|whole)\b)"
+     rf"{_MEDICINE_NAME} (?P<dose>[0-9]+(?:\.[0-9]+)?) (?P<form>mg|mcg|g) "
+     r"(?P<route>by mouth|orally) (?P<frequency>once daily) (?P<meal_minutes>[0-9]+) minutes? "
+     r"(?P<meal_relation>before|after) (?P<meal>breakfast|lunch|dinner)",
+     "{administration} {medicine} {dose} {form} {route} one time each day {meal_minutes} minutes {meal_relation} {meal}.",
+     "{medicine} {dose}{form} মুখে {frequency} {meal} {meal_minutes} মিনিট {meal_relation} {administration}।"),
+    (r"Do not crush or chew the (?P<release>delayed-release|extended-release) (?P<solid>tablet|capsule)",
+     "Do not crush (grind up) or chew the {release} {solid}.",
+     "ওষুধ {release} এমন {solid} গুঁড়ো করবেন না বা চিবোবেন না।"),
+    (r"(?:Keep|Maintain) (?P<cast_owner>the |your )(?P<cast>plaster cast|cast) (?P<completely>completely |)dry for "
+     rf"(?P<period>[0-9]+|{'|'.join(_BN_PERIOD_COUNTS)}) (?P<period_unit>days?|weeks?)",
+     "Keep {cast_owner}{cast} {completely}dry for {period} {period_unit}.",
+     "{period} {period_unit} {cast_owner}{cast} {completely}শুকনো রাখুন।"),
+    (rf"(?:Visit|Go to) the {_EMERGENCY_DESTINATION} {_URGENT} if {_LIMB_WARNING}",
+     "Go to the {emergency_specialty}{emergency_destination} right away if {limb_warning}.",
+     "{limb_warning} সঙ্গে সঙ্গে {emergency_specialty}{emergency_destination} যান।"),
+    (rf"(?:Complete|Finish) (?P<test>sputum|urine|blood) (?:testing|test) at (?P<test_clock>{_CALL_CLOCK_24}) "
+     rf"on (?P<test_day>{'|'.join(_BN_WEEKDAYS)})",
+     "Finish your {test} test at {test_clock} on {test_day}.",
+     "{test_day} {test_clock}-এ {test} পরীক্ষা সম্পন্ন করুন।"),
+    (rf"(?:Submit|Hand in) the (?:specimen|sample) container at the (?P<specimen_desk>DOTS|laboratory|clinic) counter "
+     rf"(?P<specimen_deadline>before|by) (?P<specimen_clock>{_CALL_CLOCK_24})",
+     "Hand in the sample container at the {specimen_desk} counter {specimen_deadline} {specimen_clock}.",
+     "{specimen_clock}-এর {specimen_deadline} নমুনার পাত্রটি {specimen_desk} কাউন্টারে জমা দিন।"),
     (r"(?:Keep|Maintain) the dressing dry", "Keep the dressing dry.", "ড্রেসিং শুকনো রাখুন।"),
     (r"(?:Keep|Maintain) (?P<owner>the |your )(?P<wound>(?:surgical )?(?:wound|incision)) "
      r"(?P<wound_care>clean and dry|dry and clean|clean|dry)",
@@ -473,6 +580,19 @@ _INSTRUCTION_FORMATS = (
     (rf"{_RETURN_CONDITION}, {_HOSPITAL_RETURN}", _RETURN_EN, _RETURN_BN),
     (r"Rest for (?P<duration>[0-9]+) (?P<unit>(?:day|week)s?)",
      "Rest for {duration} {unit}.", "{duration} {unit} বিশ্রাম নিন।"),
+    (rf"(?:Seek medical attention|Get medical help) (?:in the event )?if (?:you|he|she|the patient) "
+     rf"(?P<symptom_verb>experience|experiences|have|has|develop|develops) {_RETURN_SYMPTOMS}",
+     "Get medical help if you {symptom_verb} {symptoms}.", "{symptoms} {symptom_verb} চিকিৎসা নিন।"),
+    (rf"{_DIET_ACTION} (?:a )?{_DIET} diet with activity as tolerated",
+     "Follow a {diet} diet. Be active as much as you can tolerate.",
+     "{diet} খাবার খান। যতটা সহ্য হয় ততটা কাজকর্ম করুন।"),
+    (rf"{_DIET_ACTION} (?:a )?{_DIET} diet", "Follow a {diet} diet.", "{diet} খাবার খান।"),
+    (r"(?:(?:you|he|she|the patient) )?(?:may|can) shower", "You may shower.", "আপনি গোসল করতে পারেন।"),
+    (r"(?:(?:he|she|the patient) (?:is to|must) )?"
+     r"(?:undergo no underwater soaking activities|avoid soaking in water|do not soak in water) for "
+     rf"(?P<approx>approximately |)(?P<period>[0-9]+|{'|'.join(_BN_PERIOD_COUNTS)}) (?P<period_unit>days?|weeks?)",
+     "Do not soak in water for {approx}{period} {period_unit}.",
+     "{approx}{period} {period_unit} পানিতে ডুবে থাকবেন না।"),
 )
 # A time limit and a scheduled visit use different Bengali endings (সন্ধ্যা পর্যন্ত / সন্ধ্যায়).
 _BN_ONLY = (
@@ -565,8 +685,41 @@ def _bengali_fields(match):
             fields["symptoms"] = ", ".join(words[:-1]) + conjunction + words[-1]
         else:
             fields["symptoms"] = words[0]
-        fields["symptom_verb"] = {"experience": "হলে", "have": "থাকলে", "develop": "দেখা দিলে"}[
+        fields["symptom_verb"] = {"experience": "হলে", "experiences": "হলে", "have": "থাকলে", "has": "থাকলে",
+                                  "develop": "দেখা দিলে", "develops": "দেখা দিলে"}[
             fields["symptom_verb"].lower()]
+    if "diet" in fields:
+        fields["diet"] = {"low-potassium": "কম পটাশিয়ামযুক্ত", "low-sodium": "কম সোডিয়ামযুক্ত",
+                          "low-fat": "কম চর্বিযুক্ত"}[fields["diet"].lower().replace(" ", "-")]
+    if "period" in fields:
+        fields["period"] = _BN_PERIOD_COUNTS.get(fields["period"].lower(), fields["period"])
+        fields["period_unit"] = "দিন" if fields["period_unit"].lower().startswith("day") else "সপ্তাহ"
+        fields["approx"] = "প্রায় " if fields.get("approx") else ""
+    if "meal" in fields:
+        fields["meal"] = {"breakfast": "সকালের খাবারের", "lunch": "দুপুরের খাবারের", "dinner": "রাতের খাবারের"}[fields["meal"].lower()]
+        fields["meal_relation"] = "আগে" if fields["meal_relation"].lower() == "before" else "পরে"
+        fields["administration"] = "গিলে খান" if fields["administration"].lower() == "swallow" else "নিন"
+    if "release" in fields:
+        fields["release"] = "দেরিতে ছাড়ে" if fields["release"].lower() == "delayed-release" else "ধীরে ধীরে ছাড়ে"
+        fields["solid"] = "ট্যাবলেটটি" if fields["solid"].lower() == "tablet" else "ক্যাপসুলটি"
+    if "cast" in fields:
+        fields["cast"] = "প্লাস্টার কাস্ট" if fields["cast"].lower() == "plaster cast" else "কাস্ট"
+        fields["cast_owner"] = "আপনার " if fields["cast_owner"].strip().lower() == "your" else ""
+        fields["completely"] = "পুরোপুরি " if fields["completely"] else ""
+    if "limb" in fields:
+        limb = "হাতের আঙুল" if fields["limb"].lower() == "finger" else "পায়ের আঙুল"
+        words = {"swelling": "ফুলে গেলে", "numbness": "অবশ লাগলে"}
+        fields["limb_warning"] = limb + " " + words[fields["limb_first"].lower()]
+        if fields["limb_second"]:
+            fields["limb_warning"] += (" বা " if fields["limb_conjunction"].lower() == "or" else " ও ") + words[fields["limb_second"].lower()]
+        fields["emergency_specialty"] = "অর্থোপেডিক " if fields["emergency_specialty"] else ""
+        fields["emergency_destination"] = "জরুরি বিভাগে" if fields["emergency_destination"].lower() == "emergency department" else "জরুরি কক্ষে"
+    if "test" in fields:
+        fields["test"] = {"sputum": "কফ", "urine": "প্রস্রাব", "blood": "রক্ত"}[fields["test"].lower()]
+        fields["test_day"] = _BN_WEEKDAYS[fields["test_day"].lower()]
+    if "specimen_desk" in fields:
+        fields["specimen_desk"] = {"dots": "DOTS", "laboratory": "পরীক্ষাগারের", "clinic": "ক্লিনিকের"}[fields["specimen_desk"].lower()]
+        fields["specimen_deadline"] = "আগে" if fields["specimen_deadline"].lower() == "before" else "মধ্যে"
     if "at_clock" in fields:
         _, fields["at_clock"] = _clock_time(fields["at_clock"].lower(), "at")
         if fields["at_clock"] is None:
@@ -952,23 +1105,92 @@ def _bengali_conditional(line, previous_measure, previous_minute):
 _DAILY_FREQUENCIES_BY_INTERVAL = {24: "once daily", 12: "twice daily", 8: "three times daily", 6: "four times daily"}
 
 
+def _discharge_instructions(text, language):
+    markers = list(re.finditer(r"(?:^|(?<=\n)|(?<=\r)|(?<=\.,))[ \t]*([0-9]+)[.)][ \t]+", text))
+    if (len(markers) > 1 and not text[:markers[0].start()].strip()
+            and [int(marker[1]) for marker in markers] == list(range(1, len(markers) + 1))):
+        text = "\n".join(text[marker.end():markers[index + 1].start() if index + 1 < len(markers) else len(text)]
+                         .rstrip().removesuffix(",") for index, marker in enumerate(markers))
+    sentence_end = r"(?<!\bDr\.)(?<=\.)[ \t]+"
+    if language == "bn":
+        # A dotted meridiem can end a sentence or precede its condition, day, or action.
+        continuation = r"(?-i:if|when|for|today|tomorrow|that|and|to|call|phone|telephone|ring|the|your|Dr|Nurse)\b"
+        sentence_end = rf"(?!(?<=[ap]\.m\.)[ \t]+{continuation})" + sentence_end
+    text = text.strip()
+    medication_ends = {match.end() for match in re.finditer(
+        r"\b(?:p\.o\.|p\.r\.n\.|q\.d\.|[bt]\.i\.d\.|q\.i\.d\.|q\.[0-9]+h\.)", text, re.I)}
+    sentences, start = [], 0
+    for boundary in re.finditer(rf"{sentence_end}|\r\n?|\n", text, re.I):
+        # Keep dotted medication words intact unless a new explicit instruction follows.
+        if (boundary.start() in medication_ends and "\n" not in boundary[0] and "\r" not in boundary[0]
+                and not re.match(r"(?:Take|Use|Keep|Maintain|Rest|Return|Follow|Visit|No|Do|He|She|The patient|You|Can)\b",
+                                 text[boundary.end():], re.I)):
+            continue
+        sentences.append(text[start:boundary.start()])
+        start = boundary.end()
+    sentences.append(text[start:])
+    if language == "bn" and ";" in text:
+        conditional_break = rf";[ \t]*(?=(?:if|when) |(?:{_LEADING_TIMING} )?{_CALL_VERB} [^;]*? (?:if|when) )"
+        sentences = [part for line in sentences for part in re.split(conditional_break, line, flags=re.I)]
+    lines = []
+    for sentence in sentences:
+        # Do not detach an independent-looking clause from a condition that could scope over it.
+        parts = ([sentence] if re.search(r"\b(?:if|unless|when|except|until)\b", sentence, re.I) else
+                 re.split(r";[ \t]*(?:however,[ \t]*)?(?=\S)", sentence, flags=re.I))
+        for line in parts:
+            if not line.strip():
+                continue
+            line = line.strip().removesuffix(".").rstrip()
+            line = re.sub(r"^(?:the patient|he|she) (?:(?:is|was) (?:discharged with instructions|instructed) to "
+                          r"|needs to |(?:is|was) instructed that )", "", line, count=1, flags=re.I)
+            combined = f"{lines[-1]}. {line}" if lines else ""
+            if (lines and re.fullmatch(r"No driving for [0-9]+ to [0-9]+ (?:days?|weeks?)", lines[-1], re.I)
+                    and rewrite_narrative(combined, language) is not None):
+                lines[-1] = combined
+            else:
+                lines.append(line)
+    return lines
+
+
 def _medication_issue(match, scheduled_doses, language):
     medicine = match["medicine"]
+    if medicine.casefold() in NON_MEDICINE_WORDS:
+        return ("ওষুধের নাম স্পষ্ট নয়। চিকিৎসককে দিয়ে মূল নির্দেশটি যাচাই করান।" if language == "bn" else
+                "The medicine name is unclear. A clinician must confirm the source instruction.")
+    fields = match.groupdict()
     has_strength = "strength" in match.re.groupindex
     quantity = Decimal(match["strength"] if has_strength else match["dose"])
-    duration_days = int(Decimal(match["duration"]))
-    if match["unit"].lower().startswith("week"):
+    duration_days = int(Decimal(fields["duration"])) if "duration" in fields else None
+    if fields.get("unit", "").lower().startswith("week"):
         duration_days *= 7
     frequency = match["frequency"].lower()
     if frequency.startswith("every "):
         interval = Decimal(frequency.split()[1])
         # The schedules can overlap. Keep the source wording when rendering a verified dose.
         frequency = _DAILY_FREQUENCIES_BY_INTERVAL.get(interval, interval)
-    if not quantity or not duration_days or frequency == 0:
+    if not quantity or duration_days == 0 or frequency == 0:
         return (f"{medicine}-এর মাত্রা, ওষুধের শক্তি, ব্যবধান বা মেয়াদ শূন্য লেখা আছে। চিকিৎসককে দিয়ে নির্দেশটি যাচাই করান।"
                 if language == "bn" else
                 f"The dose, strength, interval or duration for {medicine} is zero. A clinician must confirm the instruction.")
     entries = scheduled_doses.setdefault(medicine.casefold(), {})
+    if "course" in entries:
+        return (f"{medicine}-এর আলাদা নির্দেশগুলোর ডোজ ও সময়সূচি চিকিৎসককে দিয়ে যাচাই করান।"
+                if language == "bn" else
+                f"A clinician must reconcile the dose and schedule in the separate instructions for {medicine}.")
+    if "meal_minutes" in fields or "meal" in entries:
+        if "meal_minutes" in fields and not int(fields["meal_minutes"]):
+            return (f"{medicine}-এর খাবারের সঙ্গে ওষুধ নেওয়ার সময়ের ব্যবধান শূন্য লেখা আছে। চিকিৎসককে দিয়ে নির্দেশটি যাচাই করান।"
+                    if language == "bn" else
+                    f"The meal timing interval for {medicine} is zero. A clinician must confirm the instruction.")
+        specification = (fields["form"].lower(), quantity, frequency, int(fields["meal_minutes"]),
+                         fields["meal_relation"].lower(), fields["meal"].lower()) if "meal_minutes" in fields else None
+        # An unspecified course cannot safely be combined with another regimen for the same medicine.
+        if specification is None or (entries and entries.get("meal") != specification):
+            return (f"{medicine}-এর একাধিক নির্দেশে মাত্রা ও খাবারের সঙ্গে ওষুধ নেওয়ার সময়সূচি যাচাই করতে হবে।"
+                    if language == "bn" else
+                    f"A clinician must reconcile the dose and meal schedule in the instructions for {medicine}.")
+        entries["meal"] = specification
+        return None
     if has_strength or "strength" in entries:
         # A product strength does not specify how many tablets/capsules to administer.
         specification = (match["formulation"].lower(), match["strength_unit"].strip(), quantity,
@@ -979,7 +1201,18 @@ def _medication_issue(match, scheduled_doses, language):
                     f"A clinician must reconcile the strength, form, quantity and schedule in the instructions for {medicine}.")
         entries["strength"] = specification
         return None
-    regimen = (match["form"].lower().removesuffix("s"), frequency, duration_days)
+    form = match["form"].lower().removesuffix("s")
+    daily_frequencies = set(_DAILY_FREQUENCIES_BY_INTERVAL.values())
+    if frequency in daily_frequencies or isinstance(frequency, Decimal):
+        # No supported start-time marker lets this parser prove these daily regimens are sequential.
+        if any(isinstance(previous, tuple) and len(previous) == 3 and previous[0] == form
+               and (previous[1] in daily_frequencies or isinstance(previous[1], Decimal))
+               and previous[1] != frequency for previous in entries):
+            return (f"{medicine}-এর নির্দেশে ভিন্ন সময়সূচি আছে, যা একসঙ্গে মিলে যেতে পারে। চিকিৎসককে দিয়ে যাচাই করান।"
+                    if language == "bn" else
+                    f"The instructions for {medicine} specify different schedules that may overlap. "
+                    "A clinician must confirm them.")
+    regimen = (form, frequency, duration_days)
     if entries.setdefault(regimen, quantity) != quantity:
         return (f"একই মেয়াদে {medicine}-এর দুটি ভিন্ন ডোজ লেখা আছে এবং সময়সূচি মিলে যেতে পারে। চিকিৎসককে দিয়ে ডোজ যাচাই করান।"
                 if language == "bn" else
@@ -994,18 +1227,9 @@ def rewrite_discharge(text: str, language: str) -> dict:
         return _result("", "invalid", issues=("Enter 1–5000 characters of synthetic discharge instructions.",))
     if language not in ("en", "bn"):
         return _result(text, "invalid", issues=("Choose English or Bengali.",))
-    if ADVICE.search(text):
+    if _unsafe_source(text):
         return _advice_refusal(text, language)
-    sentence_end = r"(?<!\bDr\.)(?<=\.)[ \t]+"
-    if language == "bn":
-        # A dotted meridiem can end a sentence or precede its condition, day, or action.
-        continuation = r"(?-i:if|when|for|today|tomorrow|that|and|to|call|phone|telephone|ring|the|your|Dr|Nurse)\b"
-        sentence_end = rf"(?!(?<=[ap]\.m\.)[ \t]+{continuation})" + sentence_end
-    sentences = re.split(rf"{sentence_end}|\r\n?|\n", text.strip(), flags=re.I)
-    if language == "bn" and ";" in text:
-        conditional_break = rf";[ \t]*(?=(?:if|when) |(?:{_LEADING_TIMING} )?{_CALL_VERB} [^;]*? (?:if|when) )"
-        sentences = [part for line in sentences for part in re.split(conditional_break, line, flags=re.I)]
-    original_lines = [line.strip().removesuffix(".").rstrip() for line in sentences if line.strip()]
+    original_lines = _discharge_instructions(text, language)
     outputs, issues = [], []
     scheduled_doses = {}
     previous_measure = None
@@ -1015,20 +1239,39 @@ def rewrite_discharge(text: str, language: str) -> dict:
         for pattern, template in _INSTRUCTIONS[language]:
             match = pattern.fullmatch(line)
             if match:
+                if "period" in pattern.groupindex and match["period"].isdigit() and not int(match["period"]):
+                    break
                 if "medicine" in pattern.groupindex:
                     issue = _medication_issue(match, scheduled_doses, language)
                     if issue:
                         issues.append(issue)
                 fields = _bengali_fields(match) if language == "bn" else match.groupdict()
                 if fields is not None:
+                    if language == "en" and "limb" in fields:
+                        words = {"swelling": "swell", "numbness": "feel numb"}
+                        fields["limb_warning"] = "your " + fields["limb"].lower() + "s " + words[fields["limb_first"].lower()]
+                        if fields["limb_second"]:
+                            fields["limb_warning"] += " " + fields["limb_conjunction"].lower() + " " + words[fields["limb_second"].lower()]
+                        if fields["emergency_destination"].lower() == "casualty room":
+                            fields["emergency_destination"] = "emergency room"
                     if language == "en" and "symptom_verb" in fields:
-                        fields["symptom_verb"] = "develop" if fields["symptom_verb"].lower() == "develop" else "have"
+                        fields["symptom_verb"] = "develop" if fields["symptom_verb"].lower() in ("develop", "develops") else "have"
                     output = template.format(**fields)
                     if _NUMBERS.findall(line) != _NUMBERS.findall(output):
                         output = None
                 break
         else:
-            if language == "bn":
+            output = rewrite_narrative(line, language)
+            if output is None:
+                course = rewrite_medication_course(line, language)
+                if course is not None:
+                    entries = scheduled_doses.setdefault(course["medicine"], {})
+                    if entries and entries != {"course": course["signature"]}:
+                        issues.append("একই ওষুধের আলাদা কোর্সগুলো চিকিৎসককে দিয়ে যাচাই করান।" if language == "bn" else
+                                      "A clinician must reconcile separate courses for the same medicine.")
+                    entries["course"] = course["signature"]
+                    output = course["output"]
+            if output is None and language == "bn":
                 output = _bengali_conditional(line, previous_measure, previous_minute)
         previous_measure = None
         previous_minute = None

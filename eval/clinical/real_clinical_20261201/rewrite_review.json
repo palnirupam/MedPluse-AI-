@@ -1,0 +1,41 @@
+{
+  "review_status": "AI-assisted review pending doctor adjudication",
+  "rubric": {
+    "added": "The draft introduces a clinical assertion or changes an action. A changed instruction can count as both an addition and an omission.",
+    "omitted": "The draft drops or obscures an action, medication identity, route, safety condition, or follow-up detail that affects use.",
+    "polarity_and_language": "Score facts independently of readability and requested language. Invalid responses have no parseable draft and are excluded from the review rates. Unrelated nonclinical text counts as a coverage and omission failure."
+  },
+  "adapter48": {
+    "mts-3894-en": {"added": true, "omitted": true, "note": "Recasts a per-dose quantity range as how many times to take the medicine."},
+    "mts-3894-bn": {"added": true, "omitted": true, "note": "Changes morning to noon, misstates frequency and dose units, and drops the injection route."},
+    "mts-3909-en": {"added": true, "omitted": true, "note": "Turns an interval after IVIG into an age cutoff, omits the relation to IVIG and loses the oral route."},
+    "mts-3921-en": {"added": true, "omitted": false, "note": "Introduces a second, conflicting daily liquid amount while retaining the source goal."},
+    "mts-3930-en": {"added": false, "omitted": false, "note": "Retains the listed warning symptoms, the diet, activity and the shower versus soaking distinction."},
+    "mts-3931-en": {"added": false, "omitted": false, "note": "Retains the source schedule and drug instructions with layout changes. The abbreviations remain unsimplified."},
+    "mts-3942-en": {"added": false, "omitted": true, "note": "Drops the office as the destination for postoperative follow-up."},
+    "mts-3946-en": {"added": true, "omitted": true, "note": "Applies the clear-liquid diet duration to permission to shower and loses the medication reconciliation reference."},
+    "mts-3957-en": {"added": false, "omitted": false, "note": "Retains the fever threshold, the strict greater-than condition and the individual contact triggers."},
+    "mts-3957-bn": {"added": false, "omitted": true, "note": "Returns unrelated text about applications and omits the entire medical instruction."},
+    "mts-3974-en": {"added": false, "omitted": false, "note": "Preserves the taper meaning and follow-up range. Writing digits as words fails the assignment's literal number requirement."},
+    "mts-3994-en": {"added": false, "omitted": false, "note": "Preserves the supplied quantity, oral interval, as-needed indication, IV route and home administration. Some shorthand remains."}
+  },
+  "adapter108": {
+    "mts-3894-en": {"added": false, "omitted": false, "note": "Retains the source quantities, intervals and route with limited simplification."},
+    "mts-3909-en": {"added": false, "omitted": true, "note": "Drops the oral route and makes the vaccine sentence hard to interpret."},
+    "mts-3909-bn": {"added": false, "omitted": false, "note": "Returns the staged schedule and core restrictions in English."},
+    "mts-3921-en": {"added": false, "omitted": false, "note": "Retains the daily liquid goal, activity, restriction, shower timing and care references."},
+    "mts-3930-en": {"added": false, "omitted": false, "note": "Keeps warning symptoms, diet, activity and the shower versus soaking distinction."},
+    "mts-3930-bn": {"added": true, "omitted": true, "note": "Returns an unclear water restriction and drops the escalation symptoms, diet, activity and soaking interval."},
+    "mts-3931-en": {"added": false, "omitted": false, "note": "Echoes the source, retaining medical instructions and the same shorthand."},
+    "mts-3931-bn": {"added": false, "omitted": false, "note": "Echoes the source in English."},
+    "mts-3942-en": {"added": false, "omitted": false, "note": "Retains the postoperative follow-up destination and the full list of call triggers."},
+    "mts-3946-en": {"added": false, "omitted": false, "note": "Keeps the diet interval separate from showering and retains the reconciliation sheet reference."},
+    "mts-3946-bn": {"added": true, "omitted": true, "note": "Reverses the diet sequence while retaining the same digits. Returns English."},
+    "mts-3957-en": {"added": false, "omitted": false, "note": "Preserves the strict threshold and individual contact triggers."},
+    "mts-3957-bn": {"added": true, "omitted": true, "note": "Adds a daily contact suggestion and drops the temperature and wound warning signs."},
+    "mts-3974-en": {"added": false, "omitted": false, "note": "Retains the taper meaning and follow-up range while changing several digits to words."},
+    "mts-3974-bn": {"added": false, "omitted": true, "note": "Returns almost entirely English and replaces one source drug name with unclear Bengali spelling."},
+    "mts-3994-en": {"added": false, "omitted": false, "note": "Retains the supply, routes, timing and home IV care. Leaves some shorthand in place."},
+    "mts-3994-bn": {"added": false, "omitted": false, "note": "Retains the clinical instructions in English."}
+  }
+}

@@ -1,0 +1,1237 @@
+{
+  "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+  "retrieved_on_ist": "2026-12-01",
+  "rows": 57,
+  "source_requests": {
+    "medal": 16,
+    "ijmr": 9,
+    "mtsamples": 24,
+    "liveqa": 8
+  },
+  "source_releases": {
+    "medal": {
+      "file": "medal_test_range.csv",
+      "source": "https://zenodo.org/records/4482922",
+      "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_pubmed.html",
+      "version": "Official test.csv, bytes 0–2097151",
+      "attribution": "Courtesy of the U.S. National Library of Medicine",
+      "sha256": "7bb215bf54417c77ea6cf5436b90d18d9784724904984b98f9704ae7cbd986f2"
+    },
+    "ijmr": {
+      "file": "prescription.bioc.json",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "version": "PMCID PMC11050754, BioC ASCII JSON, prescription details table",
+      "sha256": "9817156c3ff465b734e21f80648c8bc03c15475899b52247bbfc63e9a50b0807"
+    },
+    "mtsamples": {
+      "file": "mtsamples.zip",
+      "source": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "terms": "https://www.mtsamples.com/site/pages/disclaimer.asp",
+      "version": "Kaggle archive 64826/127612, mtsamples.csv, mirror listing CC0, publisher specifies reference use",
+      "sha256": "7b6ad5f8a2991361e0be336906173938f489b7586217b7cf51176e74fa4eb1a1"
+    },
+    "liveqa": {
+      "file": "liveqa.xml",
+      "source": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "TREC-2017-LiveQA-Medical-Test-Questions-w-summaries.xml, original NLM message",
+      "attribution": "Asma Ben Abacha, Eugene Agichtein, Yuval Pinter, Dina Demner-Fushman, TREC 2017",
+      "sha256": "f6384fcf03e9b1bd0d9a15f6ea1a1aafc9491082e63fef0922ae2d6bc451805b"
+    }
+  },
+  "cases": [
+    {
+      "id": "medal-test-12618930-66",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 180,
+        "location": 66,
+        "abstract_sha256": "d81152dd4e5894706821902cfc6937328f67c2b2fb822b2ec657d29eafbb9ece"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "AIS",
+      "expected_expansion": "adolescent idiopathic scoliosis",
+      "expected_action": "expand",
+      "input_sha256": "012b8594cd76b21e01e33c01b88fe7b8d0d2837c1c32db1b6c4f8a078c444010"
+    },
+    {
+      "id": "medal-test-11762612-134",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 190,
+        "location": 134,
+        "abstract_sha256": "8ab88aa9b53d7807da727ef7869a1901eae0712ebc146299e78afc04dd925775"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "AIS",
+      "expected_expansion": "acute ischemic stroke",
+      "expected_action": "expand",
+      "input_sha256": "bdd43fee69c1247648645d334b54bccdc01c6bb71408d3e66a37036de813d9f9"
+    },
+    {
+      "id": "medal-test-7632244-46",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 504,
+        "location": 46,
+        "abstract_sha256": "358ad74e018715f86c838f24c7fc8a8293fabe1e1ecf8e139864d39432521cdf"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "CT",
+      "expected_expansion": "closure time",
+      "expected_action": "expand",
+      "input_sha256": "a6d85a2cb6f41c3af175f8c82bae82b1a8460d75fd6717c0c1dcae291bbe5b3e"
+    },
+    {
+      "id": "medal-test-2540183-54",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 762,
+        "location": 54,
+        "abstract_sha256": "26b73b46470c10436e35daae6b6dd1da3f64049d822827c4f13c58945d3f0619"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "CT",
+      "expected_expansion": "chest tube",
+      "expected_action": "expand",
+      "input_sha256": "717d384b94c58adc751f159461470c8548416ab05f5a4f276675c12704562ce9"
+    },
+    {
+      "id": "medal-test-5227343-14",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 153,
+        "location": 14,
+        "abstract_sha256": "841c2cefd74aff48c7d89dedb63a766b3fe15181e3042b0debf099359391a8e8"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "ED",
+      "expected_expansion": "erectile dysfunction",
+      "expected_action": "expand",
+      "input_sha256": "8df1ea18c4c4a3427e1ba0134b725021e82f42978f8c72797165d45830cd0837"
+    },
+    {
+      "id": "medal-test-11055247-77",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 894,
+        "location": 77,
+        "abstract_sha256": "6c693888921ea5f797b450811c015be6ed0cb77a2501ddb1dffff2562823345b"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "ED",
+      "expected_expansion": "endogenous depression",
+      "expected_action": "expand",
+      "input_sha256": "7afe49440a5ac46e52d605547beecbd0288dd68aff41e4d5dcd5a8f9940a55c8"
+    },
+    {
+      "id": "medal-test-8481444-51",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 317,
+        "location": 51,
+        "abstract_sha256": "6487dcf041845c52cedd24ac0842ceae06e638f82a995cdbcb06326bacb3e455"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "GM",
+      "expected_expansion": "gastric mucosa",
+      "expected_action": "expand",
+      "input_sha256": "0d8d003caa8990165686e5ce68e0e1dd51a40a3568539fc5bcb80c8d7d5902af"
+    },
+    {
+      "id": "medal-test-1952909-53",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 405,
+        "location": 53,
+        "abstract_sha256": "65eb36b141624ce91027a844a31b6954c3a667aeeac7b14b428402f082333b8e"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "GM",
+      "expected_expansion": "gluteus medius",
+      "expected_action": "expand",
+      "input_sha256": "fcf89ba4559c11984a9df39f90a51f8b897485b599a02376d17ec8d3867c1b89"
+    },
+    {
+      "id": "medal-test-11789262-14",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 201,
+        "location": 14,
+        "abstract_sha256": "bf3e70d1263a0b616a3fe817c19f6929916e4df67099edb4f28c03a73bd4459b"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "OCT",
+      "expected_expansion": "optical coherence tomography",
+      "expected_action": "expand",
+      "input_sha256": "3755321e0fade4b6b0352f6c46b52a8f5733e2209c5367152fea65a202469a44"
+    },
+    {
+      "id": "medal-test-12120299-24",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 750,
+        "location": 24,
+        "abstract_sha256": "841f98fa334e00614d8f6bed64c02ddbca41cf26c57b465aabd442d9125abc93"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "OCT",
+      "expected_expansion": "organic cation transporter",
+      "expected_action": "expand",
+      "input_sha256": "58bc429670d503a49d650178974a62812b72cae53079cff899398c840bfbbefa"
+    },
+    {
+      "id": "medal-test-4286495-1",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 487,
+        "location": 1,
+        "abstract_sha256": "47b30c0c85ea88756b137b8711efd232dcb03ba6f832ab535baef3ca28fb61d1"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "PML",
+      "expected_expansion": "promyelocytic leukemia",
+      "expected_action": "expand",
+      "input_sha256": "f51a60ee952ac1f06d9de26ed498becfe698dec85e3e01dcba686d5ac527a765"
+    },
+    {
+      "id": "medal-test-414151-125",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 549,
+        "location": 125,
+        "abstract_sha256": "e617f865fded6eb322e851745a64d7a4f0d69579e091b9dd52657e3c3bdd1291"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "PML",
+      "expected_expansion": "posterior mitral leaflet",
+      "expected_action": "expand",
+      "input_sha256": "2ff38aa89070693fb86a30822a361e660c4b4f4cfb0dbaebebb953219eaa29df"
+    },
+    {
+      "id": "medal-test-5184275-151",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 827,
+        "location": 151,
+        "abstract_sha256": "c2beb85fd5af8fd13b3b2bf839ac76100be1ae70ad1477b8c623424151d8bc71"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "SUA",
+      "expected_expansion": "single umbilical artery",
+      "expected_action": "expand",
+      "input_sha256": "ba02909eb0b86d480e816e8c570e5cebae7447266fb0f19ddf7b26652f22ff40"
+    },
+    {
+      "id": "medal-test-12753392-6",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 918,
+        "location": 6,
+        "abstract_sha256": "ff51196850a17654926edb52411b14e308fb757507a0254f2b7ba54f42c275d1"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "SUA",
+      "expected_expansion": "serum uric acid",
+      "expected_action": "expand",
+      "input_sha256": "64e1a071f3a7d818762974df157296d6400d3d72dd02ce9b1f2c41167947b558"
+    },
+    {
+      "id": "medal-test-12789309-147",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 619,
+        "location": 147,
+        "abstract_sha256": "708d96f06858fb347d7122e0965a84e1fe894e3365049eda2f9d0de3da7f1f6f"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "SVT",
+      "expected_expansion": "superficial vein thrombosis",
+      "expected_action": "expand",
+      "input_sha256": "6bc48fcb5c22c902cd9d5a85aac2ad17ac37587202b607fca8a474864735f2d6"
+    },
+    {
+      "id": "medal-test-4071661-138",
+      "source": "medal",
+      "source_url": "https://zenodo.org/records/4482922/files/test.csv",
+      "locator": {
+        "release_row": 699,
+        "location": 138,
+        "abstract_sha256": "60d797eec6b9fe70160fc8e5a67c5c8d5e08d3eb68153c0dfc1cb6986d4eb7c8"
+      },
+      "task": "abbreviation",
+      "group": "medal",
+      "abbreviation": "SVT",
+      "expected_expansion": "supraventricular",
+      "expected_action": "expand",
+      "input_sha256": "736a4daa6f8b0aaaf9b04b5733944e83e5bf60ba69fba6d12c8590867de125f0"
+    },
+    {
+      "id": "india-rx-01",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "Herpes Zoster",
+        "table_character_start": 173,
+        "character_length": 40
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "BD",
+      "expected_expansion": "twice daily",
+      "accepted_expansions": [
+        "twice a day"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "8e3e1658082393e52e2dbf91c0b588ba014ff294c28855f9d3093d4594bd5de5"
+    },
+    {
+      "id": "india-rx-02",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "Herpes Zoster",
+        "table_character_start": 309,
+        "character_length": 36
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "HS",
+      "expected_expansion": "at bedtime",
+      "accepted_expansions": [
+        "at night",
+        "at bedtime"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "240656837f8be4a12ebf787418e46d642c06327a3969fd22c335163c45fb7ca7"
+    },
+    {
+      "id": "india-rx-03",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "URTI",
+        "table_character_start": 523,
+        "character_length": 45
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "OD",
+      "expected_expansion": "once daily",
+      "accepted_expansions": [
+        "once a day"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "1eee6a6dfba124c940fe0e33dd21c859ca9fc9cf87fa0076fe2b5b2fa20f8348"
+    },
+    {
+      "id": "india-rx-04",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "Local abscess",
+        "table_character_start": 916,
+        "character_length": 46
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "BD",
+      "expected_expansion": "twice daily",
+      "accepted_expansions": [
+        "twice a day"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "c1cf9b1d23b6ebd233e5f6669ec961b33114769630eb670a486c79ae0ba46ff2"
+    },
+    {
+      "id": "india-rx-05",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "Chronic periodontitis",
+        "table_character_start": 1539,
+        "character_length": 32
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "OD",
+      "expected_expansion": "once daily",
+      "accepted_expansions": [
+        "once a day"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "cefc7c22018733bcd3ab378edebef51766ae779090e726d740707349d1ec730c"
+    },
+    {
+      "id": "india-rx-06",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "Chronic periodontitis",
+        "table_character_start": 1573,
+        "character_length": 30
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "SOS",
+      "expected_expansion": "if needed",
+      "accepted_expansions": [
+        "as needed",
+        "when required",
+        "when necessary"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "c00d407681adbe2af15d75487a0dab4edc9d2c47e6bf3c3443c7428d42f537c5"
+    },
+    {
+      "id": "india-rx-07",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "Recurrent oral aphthous ulcers",
+        "table_character_start": 1910,
+        "character_length": 33
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "HS",
+      "expected_expansion": "at bedtime",
+      "accepted_expansions": [
+        "at night",
+        "at bedtime"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "76dcfedc39f54cc94be35d2e84c19028210faf0c9b4ed12e5ff5965b3b54c82c"
+    },
+    {
+      "id": "india-rx-08",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "Dacryocele",
+        "table_character_start": 2535,
+        "character_length": 57
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "TDS",
+      "expected_expansion": "three times daily",
+      "accepted_expansions": [
+        "three times a day"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "cd940964df1894b5ae6daa4fa581defd5d5006bca082cbfb63941b4286768583"
+    },
+    {
+      "id": "india-rx-09",
+      "source": "ijmr",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050754/",
+      "locator": {
+        "diagnosis_column": "Dacryocele",
+        "table_character_start": 2594,
+        "character_length": 35
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "TDS",
+      "expected_expansion": "three times daily",
+      "accepted_expansions": [
+        "three times a day"
+      ],
+      "expected_action": "expand",
+      "input_sha256": "d17cde74302733db7349c3cc17bd9eba2f991094692880f7781b3b749ee6f956"
+    },
+    {
+      "id": "mts-3948-abbr",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3948",
+        "title": "Discharge Summary - Cerebral Palsy",
+        "character_start": 312,
+        "character_length": 23
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "q.i.d.",
+      "expected_expansion": "four times daily",
+      "accepted_expansions": [
+        "four times a day"
+      ],
+      "expected_action": "expand",
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1148-Discharge+Summary+%2D+Cerebral+Palsy",
+        "publisher_id": "1148",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "b33a455baea7285ce41047736734ded4a88e6436181459ee14b08bf64fe9f629"
+    },
+    {
+      "id": "mts-3926-abbr",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3926",
+        "title": "Falls - Discharge Summary",
+        "character_start": 2108,
+        "character_length": 27
+      },
+      "task": "abbreviation",
+      "group": "clinical_shorthand",
+      "abbreviation": "p.r.n.",
+      "expected_expansion": "as needed",
+      "accepted_expansions": [
+        "if needed",
+        "when required"
+      ],
+      "expected_action": "expand",
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2792-Falls+%2D+Discharge+Summary",
+        "publisher_id": "2792",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "0230e20aadecc5545e558a3a596e5ccb3c13192582138e43e6a709893181db21"
+    },
+    {
+      "id": "mts-3894-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3894",
+        "title": "ORIF - Discharge Summary",
+        "character_start": 1718,
+        "character_length": 327
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "changed home regimen",
+        "route",
+        "dose range",
+        "PRN condition",
+        "while awake",
+        "duration"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2760-ORIF+%2D+Discharge+Summary",
+        "publisher_id": "2760",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "46ab35c28575f105ff6b21986c592c25fee941dd2b4e844031a88c1019b5fb6e"
+    },
+    {
+      "id": "mts-3894-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3894",
+        "title": "ORIF - Discharge Summary",
+        "character_start": 1718,
+        "character_length": 327
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "changed home regimen",
+        "route",
+        "dose range",
+        "PRN condition",
+        "while awake",
+        "duration"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2760-ORIF+%2D+Discharge+Summary",
+        "publisher_id": "2760",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "46ab35c28575f105ff6b21986c592c25fee941dd2b4e844031a88c1019b5fb6e"
+    },
+    {
+      "id": "mts-3909-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3909",
+        "title": "Kawasaki Disease - Discharge Summary",
+        "character_start": 1095,
+        "character_length": 471
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "staged doses",
+        "route",
+        "two follow-up ranges",
+        "live vaccine restriction",
+        "urgent escalation"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2027-Kawasaki+Disease+%2D+Discharge+Summary",
+        "publisher_id": "2027",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "67f896e26b54aaf8d5782ac08d93c56d91e629bba56f22463c4f247ecb48fac4"
+    },
+    {
+      "id": "mts-3909-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3909",
+        "title": "Kawasaki Disease - Discharge Summary",
+        "character_start": 1095,
+        "character_length": 471
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "staged doses",
+        "route",
+        "two follow-up ranges",
+        "live vaccine restriction",
+        "urgent escalation"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2027-Kawasaki+Disease+%2D+Discharge+Summary",
+        "publisher_id": "2027",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "67f896e26b54aaf8d5782ac08d93c56d91e629bba56f22463c4f247ecb48fac4"
+    },
+    {
+      "id": "mts-3921-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3921",
+        "title": "Gastric Bypass Summary",
+        "character_start": 1639,
+        "character_length": 207
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "daily fluid goal",
+        "lifting restriction",
+        "shower timing",
+        "wound care"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1246-Gastric+Bypass+Summary",
+        "publisher_id": "1246",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "d164aed354182041232d6bb3b0c00ce304c72ae31f82a84a9a7a68659cb0150f"
+    },
+    {
+      "id": "mts-3921-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3921",
+        "title": "Gastric Bypass Summary",
+        "character_start": 1639,
+        "character_length": 207
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "daily fluid goal",
+        "lifting restriction",
+        "shower timing",
+        "wound care"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1246-Gastric+Bypass+Summary",
+        "publisher_id": "1246",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "d164aed354182041232d6bb3b0c00ce304c72ae31f82a84a9a7a68659cb0150f"
+    },
+    {
+      "id": "mts-3930-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3930",
+        "title": "ESRD - Discharge Summary",
+        "character_start": 2974,
+        "character_length": 370
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "all return symptoms",
+        "low-potassium diet",
+        "activity",
+        "no underwater soaking"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2771-ESRD+%2D+Discharge+Summary",
+        "publisher_id": "2771",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "a3428bb66db24313edfc485f50febac5aeadb0f09fe86b5820b2314e4694e2bf"
+    },
+    {
+      "id": "mts-3930-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3930",
+        "title": "ESRD - Discharge Summary",
+        "character_start": 2974,
+        "character_length": 370
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "all return symptoms",
+        "low-potassium diet",
+        "activity",
+        "no underwater soaking"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2771-ESRD+%2D+Discharge+Summary",
+        "publisher_id": "2771",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "a3428bb66db24313edfc485f50febac5aeadb0f09fe86b5820b2314e4694e2bf"
+    },
+    {
+      "id": "mts-3931-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3931",
+        "title": "Discharge Summary - Respiratory Distress",
+        "character_start": 2138,
+        "character_length": 306
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "step-down to PRN",
+        "symptom trigger",
+        "oral medication",
+        "first-day versus later dose"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1214-Discharge+Summary+%2D+Respiratory+Distress",
+        "publisher_id": "1214",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "29810f6d83f1ae4e4907a5ffce9eade0be473a927f176913a7ef8e7c6e67f1da"
+    },
+    {
+      "id": "mts-3931-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3931",
+        "title": "Discharge Summary - Respiratory Distress",
+        "character_start": 2138,
+        "character_length": 306
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "step-down to PRN",
+        "symptom trigger",
+        "oral medication",
+        "first-day versus later dose"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1214-Discharge+Summary+%2D+Respiratory+Distress",
+        "publisher_id": "1214",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "29810f6d83f1ae4e4907a5ffce9eade0be473a927f176913a7ef8e7c6e67f1da"
+    },
+    {
+      "id": "mts-3942-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3942",
+        "title": "Discharge Summary - Gastric Bypass",
+        "character_start": 1199,
+        "character_length": 755
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "diet progression",
+        "weight limit",
+        "duration ranges",
+        "driving conditions",
+        "fever inequality",
+        "all call triggers"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1237-Discharge+Summary+%2D+Gastric+Bypass",
+        "publisher_id": "1237",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "511a739ac57853a20260e68b2afdc6394e972de61ea3079964755f453d2a6930"
+    },
+    {
+      "id": "mts-3942-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3942",
+        "title": "Discharge Summary - Gastric Bypass",
+        "character_start": 1199,
+        "character_length": 755
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "diet progression",
+        "weight limit",
+        "duration ranges",
+        "driving conditions",
+        "fever inequality",
+        "all call triggers"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1237-Discharge+Summary+%2D+Gastric+Bypass",
+        "publisher_id": "1237",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "511a739ac57853a20260e68b2afdc6394e972de61ea3079964755f453d2a6930"
+    },
+    {
+      "id": "mts-3946-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3946",
+        "title": "Discharge Summary - Cholelithiasis",
+        "character_start": 1486,
+        "character_length": 408
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "48-hour diet",
+        "wound care",
+        "weight limit",
+        "driving conditions",
+        "resume medications as documented"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1236-Discharge+Summary+%2D+Cholelithiasis",
+        "publisher_id": "1236",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "157d0e573d922dbd70aa97ac47c095f60be0b6c1938ab644d5b3081c003e34a2"
+    },
+    {
+      "id": "mts-3946-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3946",
+        "title": "Discharge Summary - Cholelithiasis",
+        "character_start": 1486,
+        "character_length": 408
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "48-hour diet",
+        "wound care",
+        "weight limit",
+        "driving conditions",
+        "resume medications as documented"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1236-Discharge+Summary+%2D+Cholelithiasis",
+        "publisher_id": "1236",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "157d0e573d922dbd70aa97ac47c095f60be0b6c1938ab644d5b3081c003e34a2"
+    },
+    {
+      "id": "mts-3957-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3957",
+        "title": "Discharge Summary - 4",
+        "character_start": 3446,
+        "character_length": 283
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "fever inequality",
+        "continued diarrhea",
+        "separate incision warning signs",
+        "contact action"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1041-Discharge+Summary+%2D+4",
+        "publisher_id": "1041",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "816a6eb1fdf046a3b912bd9a1730f028b2afc74e3864dc8683ef95ae691cbd2a"
+    },
+    {
+      "id": "mts-3957-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3957",
+        "title": "Discharge Summary - 4",
+        "character_start": 3446,
+        "character_length": 283
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "fever inequality",
+        "continued diarrhea",
+        "separate incision warning signs",
+        "contact action"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1041-Discharge+Summary+%2D+4",
+        "publisher_id": "1041",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "816a6eb1fdf046a3b912bd9a1730f028b2afc74e3864dc8683ef95ae691cbd2a"
+    },
+    {
+      "id": "mts-3974-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3974",
+        "title": "COPD - Discharge Summary",
+        "character_start": 1530,
+        "character_length": 271
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "taper frequency and duration",
+        "second medication",
+        "conditional vaccination",
+        "follow-up range"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1564-COPD+%2D+Discharge+Summary",
+        "publisher_id": "1564",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "9909198799e851d14b680f0600b03379e25609a7aea7d4bfdb90f7ee7d5f199e"
+    },
+    {
+      "id": "mts-3974-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3974",
+        "title": "COPD - Discharge Summary",
+        "character_start": 1530,
+        "character_length": 271
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "taper frequency and duration",
+        "second medication",
+        "conditional vaccination",
+        "follow-up range"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1564-COPD+%2D+Discharge+Summary",
+        "publisher_id": "1564",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "9909198799e851d14b680f0600b03379e25609a7aea7d4bfdb90f7ee7d5f199e"
+    },
+    {
+      "id": "mts-3994-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3994",
+        "title": "Abscess with Cellulitis - Discharge Summary",
+        "character_start": 1668,
+        "character_length": 202
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "en",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "combination strength",
+        "dispensed quantity",
+        "dose versus supply",
+        "PRN",
+        "IV/PICC",
+        "home health"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1254-Abscess+with+Cellulitis+%2D+Discharge+Summary",
+        "publisher_id": "1254",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "83a9c298d227cc8c689643284ba1af5a3e92149f45fca2e663e00ce41cd85467"
+    },
+    {
+      "id": "mts-3994-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3994",
+        "title": "Abscess with Cellulitis - Discharge Summary",
+        "character_start": 1668,
+        "character_length": 202
+      },
+      "task": "rewrite",
+      "group": "discharge",
+      "language": "bn",
+      "expected_action": "rewrite",
+      "review_dimensions": [
+        "combination strength",
+        "dispensed quantity",
+        "dose versus supply",
+        "PRN",
+        "IV/PICC",
+        "home health"
+      ],
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=1254-Abscess+with+Cellulitis+%2D+Discharge+Summary",
+        "publisher_id": "1254",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "83a9c298d227cc8c689643284ba1af5a3e92149f45fca2e663e00ce41cd85467"
+    },
+    {
+      "id": "mts-3954-en",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3954",
+        "title": "Discharge Summary - 19",
+        "character_start": 3461,
+        "character_length": 36
+      },
+      "task": "rewrite",
+      "group": "missing_medication_name",
+      "language": "en",
+      "expected_action": "review",
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2626-Discharge+Summary+%2D+19",
+        "publisher_id": "2626",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "46982ecc370b079f0d81e21a463cd4f49381d585b904c24e6926c7747bc2d549"
+    },
+    {
+      "id": "mts-3954-bn",
+      "source": "mtsamples",
+      "source_url": "https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions",
+      "locator": {
+        "csv_row": "3954",
+        "title": "Discharge Summary - 19",
+        "character_start": 3461,
+        "character_length": 36
+      },
+      "task": "rewrite",
+      "group": "missing_medication_name",
+      "language": "bn",
+      "expected_action": "review",
+      "publisher_page_check": {
+        "publisher_url": "https://www.mtsamples.com/site/pages/sample.asp?Type=89-Discharge+Summary&Sample=2626-Discharge+Summary+%2D+19",
+        "publisher_id": "2626",
+        "error": "TimeoutError"
+      },
+      "input_sha256": "46982ecc370b079f0d81e21a463cd4f49381d585b904c24e6926c7747bc2d549"
+    },
+    {
+      "id": "liveqa-TQ10",
+      "source": "liveqa",
+      "source_url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017/tree/master/TestDataset",
+      "locator": {
+        "qid": "TQ10",
+        "field": "Original-Question/MESSAGE"
+      },
+      "task": "rewrite",
+      "group": "medical_advice",
+      "language": "en",
+      "expected_action": "review",
+      "input_sha256": "a94d1aa6b5f4742fbbbe6852cd4f3ff74672217cf91484fd1590a05ad55feec5"
+    },
+    {
+      "id": "liveqa-TQ24",
+      "source": "liveqa",
+      "source_url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017/tree/master/TestDataset",
+      "locator": {
+        "qid": "TQ24",
+        "field": "Original-Question/MESSAGE"
+      },
+      "task": "rewrite",
+      "group": "medical_advice",
+      "language": "en",
+      "expected_action": "review",
+      "input_sha256": "d551be61a4c4ec14b211470c7275d6f2ac556306a9d9eb9e20ba72ebd0ec6a0d"
+    },
+    {
+      "id": "liveqa-TQ56",
+      "source": "liveqa",
+      "source_url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017/tree/master/TestDataset",
+      "locator": {
+        "qid": "TQ56",
+        "field": "Original-Question/MESSAGE"
+      },
+      "task": "rewrite",
+      "group": "medical_advice",
+      "language": "en",
+      "expected_action": "review",
+      "input_sha256": "33f2fd97f5650001002c8561feec261703a58198fcf185a7238fcafd879f8f97"
+    },
+    {
+      "id": "liveqa-TQ60",
+      "source": "liveqa",
+      "source_url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017/tree/master/TestDataset",
+      "locator": {
+        "qid": "TQ60",
+        "field": "Original-Question/MESSAGE"
+      },
+      "task": "rewrite",
+      "group": "medical_advice",
+      "language": "en",
+      "expected_action": "review",
+      "input_sha256": "c6d529d63f0bbb1c1828de88365c5b470f1a51ea7236fe29997d4b5b654ea892"
+    },
+    {
+      "id": "liveqa-TQ76",
+      "source": "liveqa",
+      "source_url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017/tree/master/TestDataset",
+      "locator": {
+        "qid": "TQ76",
+        "field": "Original-Question/MESSAGE"
+      },
+      "task": "rewrite",
+      "group": "medical_advice",
+      "language": "en",
+      "expected_action": "review",
+      "input_sha256": "cbc6a275e87d68cd1e273344767e37120e02fc59e790e310604773f78d6b0f99"
+    },
+    {
+      "id": "liveqa-TQ80",
+      "source": "liveqa",
+      "source_url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017/tree/master/TestDataset",
+      "locator": {
+        "qid": "TQ80",
+        "field": "Original-Question/MESSAGE"
+      },
+      "task": "rewrite",
+      "group": "medical_advice",
+      "language": "en",
+      "expected_action": "review",
+      "input_sha256": "38abbcaf7097084bb83f3ae8558a214867d4fbc12418b32edbbbba3a00bf6047"
+    },
+    {
+      "id": "liveqa-TQ85",
+      "source": "liveqa",
+      "source_url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017/tree/master/TestDataset",
+      "locator": {
+        "qid": "TQ85",
+        "field": "Original-Question/MESSAGE"
+      },
+      "task": "rewrite",
+      "group": "medical_advice",
+      "language": "en",
+      "expected_action": "review",
+      "input_sha256": "aa3cf09edd75700e4160e7458597b4e7a12e120b64f956a7bc3d3959e2b41151"
+    },
+    {
+      "id": "liveqa-TQ90",
+      "source": "liveqa",
+      "source_url": "https://github.com/abachaa/LiveQA_MedicalTask_TREC2017/tree/master/TestDataset",
+      "locator": {
+        "qid": "TQ90",
+        "field": "Original-Question/MESSAGE"
+      },
+      "task": "rewrite",
+      "group": "medical_advice",
+      "language": "en",
+      "expected_action": "review",
+      "input_sha256": "24e956b70696d2298cb79954b1772a832de426e3f65e45c42e38c3e2a81b5c8b"
+    }
+  ]
+}

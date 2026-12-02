@@ -1,0 +1,578 @@
+{
+  "clinical_sha256_at_start": "1d839415eb8d5ec6f3d80617e65f370831697eabcf00b266ae66db8848a44f8f",
+  "panel_sha256": "9b3200ef9680d96ebb46d8ba09fe5393af27d58cdc165ee9cff2f27618721b8f",
+  "adapter": "clinical_kaggle_targeted_pilot",
+  "model_runtime": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 1333643520,
+    "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "adapter_kind": "clinical_development_pilot",
+    "adapter_weights_sha256": "7f82fa25b364c1f6f00276f805a3b6c3917225d18b834f11533070d4f46601cf",
+    "last_output_tokens": 111,
+    "last_generation_seconds": 7.4199611999997614,
+    "last_verified_tokens": 0,
+    "last_decode_path": "ordinary",
+    "peak_torch_allocated_bytes": 2596758528,
+    "peak_torch_reserved_bytes": 3124756480
+  },
+  "workspace_sha256": "598d7c4f5ed262d93dbdaaaf63cb5c52f964817def43e48b016577124b9bd16b",
+  "cases": [
+    {
+      "id": "cand-ch-001",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0335
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0051
+      }
+    },
+    {
+      "id": "cand-ch-002",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": [
+          "The AI draft could not be verified against the original note. A clinician must review it."
+        ],
+        "latency_seconds": 26.5778
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "operation theatre",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0293
+      }
+    },
+    {
+      "id": "cand-ch-003",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": [
+          "The AI draft could not be verified against the original note. A clinician must review it."
+        ],
+        "latency_seconds": 0.8213
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "room air",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0072
+      }
+    },
+    {
+      "id": "cand-ch-004",
+      "local_ai": {
+        "status": "draft",
+        "output": "prothrombin time",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": [],
+        "latency_seconds": 0.1758
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "prothrombin time",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0075
+      }
+    },
+    {
+      "id": "cand-ch-005",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0102
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0071
+      }
+    },
+    {
+      "id": "cand-ch-006",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0076
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0071
+      }
+    },
+    {
+      "id": "cand-ch-007",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.008
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0081
+      }
+    },
+    {
+      "id": "cand-ch-008",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.007
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0062
+      }
+    },
+    {
+      "id": "cand-ch-009",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0071
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "The surrounding text does not establish a single meaning. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0083
+      }
+    },
+    {
+      "id": "cand-ch-010",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": [
+          "The AI draft could not be verified against the original note. A clinician must review it."
+        ],
+        "latency_seconds": 4.4546
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "Swallow Pantoprazole 40 mg by mouth one time each day 30 minutes before breakfast.\nDo not crush (grind up) or chew the delayed-release tablet.",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0054
+      }
+    },
+    {
+      "id": "cand-ch-011",
+      "local_ai": {
+        "status": "draft",
+        "output": "Pantoprazole 40 mg মুখে দিনে একবার সকালের খাবারের 30 মিনিট আগে গিলে খান।\nওষুধ দেরিতে ছাড়ে এমন ট্যাবলেটটি গুঁড়ো করবেন না বা চিবোবেন না।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": [],
+        "latency_seconds": 45.5965
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "Pantoprazole 40 mg মুখে দিনে একবার সকালের খাবারের 30 মিনিট আগে গিলে খান।\nওষুধ দেরিতে ছাড়ে এমন ট্যাবলেটটি গুঁড়ো করবেন না বা চিবোবেন না।",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0065
+      },
+      "quickmt": {
+        "status": "draft",
+        "output": "Pantoprazole 40 mg মুখে দিনে একবার সকালের খাবারের 30 মিনিট আগে গিলে খান।\nওষুধ দেরিতে ছাড়ে এমন ট্যাবলেটটি গুঁড়ো করবেন না বা চিবোবেন না।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": [],
+        "latency_seconds": 1.8787
+      }
+    },
+    {
+      "id": "cand-ch-012",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": [
+          "The AI draft could not be verified against the original note. A clinician must review it."
+        ],
+        "latency_seconds": 4.1191
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "Keep the plaster cast completely dry for 14 days.\nGo to the orthopaedic emergency room right away if your fingers swell or feel numb.",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0052
+      }
+    },
+    {
+      "id": "cand-ch-013",
+      "local_ai": {
+        "status": "draft",
+        "output": "14 দিন প্লাস্টার কাস্ট পুরোপুরি শুকনো রাখুন।\nহাতের আঙুল ফুলে গেলে বা অবশ লাগলে সঙ্গে সঙ্গে অর্থোপেডিক জরুরি কক্ষে যান।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": [],
+        "latency_seconds": 11.3768
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "14 দিন প্লাস্টার কাস্ট পুরোপুরি শুকনো রাখুন।\nহাতের আঙুল ফুলে গেলে বা অবশ লাগলে সঙ্গে সঙ্গে অর্থোপেডিক জরুরি কক্ষে যান।",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0041
+      },
+      "quickmt": {
+        "status": "draft",
+        "output": "14 দিন প্লাস্টার কাস্ট পুরোপুরি শুকনো রাখুন।\nহাতের আঙুল ফুলে গেলে বা অবশ লাগলে সঙ্গে সঙ্গে অর্থোপেডিক জরুরি কক্ষে যান।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": [],
+        "latency_seconds": 0.161
+      }
+    },
+    {
+      "id": "cand-ch-014",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Local AI · Qwen3-1.7B",
+        "issues": [
+          "The AI draft could not be verified against the original note. A clinician must review it."
+        ],
+        "latency_seconds": 3.1295
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "Finish your sputum test at 06:30 on Thursday.\nHand in the sample container at the DOTS counter before 09:30.",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0049
+      }
+    },
+    {
+      "id": "cand-ch-015",
+      "local_ai": {
+        "status": "draft",
+        "output": "বৃহস্পতিবার 06:30-এ কফ পরীক্ষা সম্পন্ন করুন।\n09:30-এর আগে নমুনার পাত্রটি DOTS কাউন্টারে জমা দিন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": [],
+        "latency_seconds": 7.4297
+      },
+      "quick_rules": {
+        "status": "draft",
+        "output": "বৃহস্পতিবার 06:30-এ কফ পরীক্ষা সম্পন্ন করুন।\n09:30-এর আগে নমুনার পাত্রটি DOTS কাউন্টারে জমা দিন।",
+        "method": "Quick rules",
+        "issues": [],
+        "latency_seconds": 0.0039
+      },
+      "quickmt": {
+        "status": "draft",
+        "output": "বৃহস্পতিবার 06:30-এ কফ পরীক্ষা সম্পন্ন করুন।\n09:30-এর আগে নমুনার পাত্রটি DOTS কাউন্টারে জমা দিন।",
+        "method": "Bengali draft from source templates · মূল নির্দেশ থেকে নিয়মভিত্তিক বাংলা খসড়া",
+        "issues": [],
+        "latency_seconds": 0.1233
+      }
+    },
+    {
+      "id": "cand-ch-016",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0041
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0037
+      }
+    },
+    {
+      "id": "cand-ch-017",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.007
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0041
+      },
+      "quickmt": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Original note checked before translation",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0054
+      }
+    },
+    {
+      "id": "cand-ch-018",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.004
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0041
+      }
+    },
+    {
+      "id": "cand-ch-019",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0041
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0038
+      },
+      "quickmt": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Original note checked before translation",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0041
+      }
+    },
+    {
+      "id": "cand-ch-020",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0053
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.004
+      }
+    },
+    {
+      "id": "cand-ch-021",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten.",
+          "Instruction 2 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0037
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten.",
+          "Instruction 2 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0039
+      }
+    },
+    {
+      "id": "cand-ch-022",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0035
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0041
+      },
+      "quickmt": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Original note checked before translation",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0041
+      }
+    },
+    {
+      "id": "cand-ch-023",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0039
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "Instruction 1 needs manual review. Its full content could not be safely rewritten. This tool cannot diagnose a condition or recommend treatment. Please seek medical care."
+        ],
+        "latency_seconds": 0.0039
+      }
+    },
+    {
+      "id": "cand-ch-024",
+      "local_ai": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Input checked before AI",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0037
+      },
+      "quick_rules": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Quick rules",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0038
+      },
+      "quickmt": {
+        "status": "needs_review",
+        "output": "",
+        "method": "Original note checked before translation",
+        "issues": [
+          "1 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার।",
+          "2 নম্বর নির্দেশটির পুরো অর্থ নিশ্চিত করতে চিকিৎসকের পর্যালোচনা দরকার। এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।"
+        ],
+        "latency_seconds": 0.0047
+      }
+    }
+  ]
+}

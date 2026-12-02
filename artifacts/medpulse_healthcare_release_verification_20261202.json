@@ -1,0 +1,49 @@
+{
+  "created_at_utc": "2026-12-02T10:08:15.159720+00:00",
+  "artifacts": [
+    {
+      "filename": "medpulse_healthcare_project.zip",
+      "bytes": 21046962,
+      "sha256": "d252433d768aa07096c2bb3302a98abe6786450b2350f022463481dd154a7789",
+      "members": 432,
+      "all_member_hashes_match_workspace": true,
+      "zip_crc_pass": true,
+      "tmp_and_caches_excluded": true,
+      "review_workbook_and_latest_evidence_present": true,
+      "extracted_imports_verified": true,
+      "extracted_test_count": 260,
+      "extracted_tests_exit_code": 0
+    },
+    {
+      "filename": "medpulse_healthcare_project_clinical_continuation_20261201.zip",
+      "bytes": 30933072,
+      "sha256": "9dbfb2d838ed176aa0d27e28c97eaefc0ef73699bf479bf0beb17e38a71d904e",
+      "members": 443,
+      "all_member_hashes_match_workspace": true,
+      "zip_crc_pass": true,
+      "tmp_and_caches_excluded": true,
+      "review_workbook_and_latest_evidence_present": true,
+      "extracted_imports_verified": true,
+      "extracted_test_count": 260,
+      "extracted_tests_exit_code": 0
+    }
+  ],
+  "pdf_pages": {
+    "healthcare_report_draft.pdf": 4,
+    "healthcare_model_card_draft.pdf": 1
+  },
+  "scope": "Both freshly rebuilt clinical ZIPs extracted separately; source/adapter hashes, CRC, required final evidence, isolated extracted imports and complete software suites verified. Base-model caches and local-only published panel inputs remain excluded.",
+  "publication_check_sha256": "8dd5b2ba300ae6e90027156947a35add4b2878960d15eac9b30745897e645cc7",
+  "final_archive_publication_scan": [
+    {
+      "filename": "medpulse_healthcare_project.zip",
+      "restricted_input_and_omitted_output_matches": 0,
+      "credential_pattern_matches": 0
+    },
+    {
+      "filename": "medpulse_healthcare_project_clinical_continuation_20261201.zip",
+      "restricted_input_and_omitted_output_matches": 0,
+      "credential_pattern_matches": 0
+    }
+  ]
+}

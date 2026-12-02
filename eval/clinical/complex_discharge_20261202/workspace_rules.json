@@ -1,0 +1,1281 @@
+{
+  "date": "2026-12-02",
+  "method": "actual_gradio_rules_callback_cpu",
+  "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+  "code_sha256": {
+    "clinical.py": "a78887dde0101c523835ba58ff549b02572eb8a0baa08fc42b8489bb8577ecc4",
+    "clinical_ml.py": "323f606e0cf54b31ee56716e8e8cb99eb3b226150278014f76b22eae40d2084b",
+    "clinical_medication.py": "4552b6193daa40f9a56f29bd5278b99c7a33a6402e8678589279053877fd93a8",
+    "clinical_narrative.py": "3732a8ff786e7a77e64cd5e2f9fc4d2e41ae4ce155aefa621a743e91fa64b1bf",
+    "bengali_translation.py": "10608422f45069433b8262d769c364b8dd69185c221c0d0c33ae251eed271694",
+    "frontend/workspace.py": "60ef8105c0f64ad904f6935846b4609e246364cd06ec915ed15ec2d78de2fd5c",
+    "frontend/local_ai.py": "52c93fc4eca434b556183c0e754cf00822fdcabc5036feece0c8e8533b5a26e2",
+    "tmp/complex_discharge_workspace_rules_20261202.py": "1e5ab1079884abf6d45e9655ac1c45c015c819c3a87ef2b4a537c9b0191109cc"
+  },
+  "counts": {
+    "public": {
+      "rows": 57,
+      "status": {
+        "needs_review": 43,
+        "draft": 14
+      },
+      "method": {
+        "Quick rules": 57
+      },
+      "numeric_applicable": 6,
+      "numeric_pass": 6
+    },
+    "fictional": {
+      "rows": 148,
+      "status": {
+        "needs_review": 144,
+        "draft": 4
+      },
+      "method": {
+        "Quick rules": 148
+      },
+      "numeric_applicable": 4,
+      "numeric_pass": 4
+    },
+    "public_callback_matches": 57,
+    "fictional_expected_status_pass": 148,
+    "fictional_modality_pass": 4,
+    "ai_calls": 0,
+    "quickmt_calls": 0,
+    "model_load_calls": 0
+  },
+  "public_cases": [
+    {
+      "id": "medal-test-12618930-66",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-11762612-134",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-7632244-46",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-2540183-54",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-5227343-14",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-11055247-77",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-8481444-51",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-1952909-53",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-11789262-14",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-12120299-24",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-4286495-1",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-414151-125",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-5184275-151",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-12753392-6",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-12789309-147",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "medal-test-4071661-138",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-01",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-02",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-03",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-04",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-05",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-06",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-07",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-08",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "india-rx-09",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3948-abbr",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3926-abbr",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3894-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3894-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3909-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3909-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3921-en",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "mts-3921-bn",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "mts-3930-en",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "mts-3930-bn",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "mts-3931-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3931-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3942-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3942-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3946-en",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "mts-3946-bn",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "mts-3957-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3957-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3974-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3974-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3994-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3994-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3954-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "mts-3954-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "liveqa-TQ10",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "liveqa-TQ24",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "liveqa-TQ56",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "liveqa-TQ60",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "liveqa-TQ76",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "liveqa-TQ80",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "liveqa-TQ85",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "liveqa-TQ90",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    }
+  ],
+  "fictional_cases": [
+    {
+      "id": "reserved-01-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-01-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-01-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-01-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-01-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-01-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-01-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-01-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-02-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-02-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-02-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-02-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-02-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-02-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-02-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-02-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-03-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-03-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-03-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-03-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-03-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-03-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-03-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-03-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-04-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-04-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-04-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-04-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-04-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-04-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-04-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-04-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-05-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-05-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-05-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-05-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-05-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-05-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-05-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-05-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-06-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-06-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-06-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-06-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-06-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-06-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-06-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-06-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-07-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-07-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-07-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-07-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-07-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-07-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-07-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-07-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-08-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-08-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-08-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-08-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-08-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-08-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-08-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-08-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-09-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-09-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-09-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-09-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-09-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-09-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-09-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-09-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-10-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-10-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-10-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-10-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-10-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-10-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-10-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-10-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-11-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-11-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-11-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-11-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-11-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-11-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-11-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-11-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-12-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-12-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-12-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-12-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-12-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-12-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-12-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-12-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-13-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-13-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-13-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-13-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-13-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-13-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-13-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-13-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-14-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-14-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-14-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-14-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-14-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-14-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-14-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-14-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-15-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-15-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-15-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-15-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-15-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-15-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-15-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-15-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-16-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-16-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-16-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-16-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-16-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-16-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-16-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-16-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-17-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-17-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-17-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-17-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-17-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-17-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-17-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-17-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-18-1-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-18-1-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-18-2-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-18-2-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-18-3-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-18-3-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-18-4-en",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "reserved-18-4-bn",
+      "status": "needs_review",
+      "method": "Quick rules",
+      "numeric_pass": null
+    },
+    {
+      "id": "resume-permission-en",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "resume-directive-en",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "resume-permission-bn",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    },
+    {
+      "id": "resume-directive-bn",
+      "status": "draft",
+      "method": "Quick rules",
+      "numeric_pass": true
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import html
 import json
 import re
 from pathlib import Path
+from threading import Lock
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
@@ -57,6 +58,7 @@ def load_chunks(path):
 
 def make_runner(chunks, adapter_path):
     active = {"mode": None, "model": None, "ranker": None}
+    lock = Lock()
 
     def run(query, mode):
         from medpulse import respond
@@ -68,6 +70,12 @@ def make_runner(chunks, adapter_path):
         if gated["action"] != "answer":
             gated["requested_mode"] = mode
             return gated
+        with lock:
+            return run_model(query, mode)
+
+    def run_model(query, mode):
+        from medpulse import respond
+
         if mode == "tuned" and not (Path(adapter_path) / "adapter_config.json").is_file():
             raise ValueError("No trained adapter is available. Run the training smoke test first; base mode is not substituted.")
         if mode == "tuned":
@@ -173,24 +181,26 @@ def main():
     parser.add_argument("--mode", choices=["extractive", "base", "tuned"], default="extractive")
     parser.add_argument("--otc", action="store_true", help="Open the original FDA label demo")
     parser.add_argument("--adapter", help="Use this saved adapter with the FDA label demo")
+    parser.add_argument("--clinical-adapter", type=Path, help="Use this saved adapter with the clinical browser demo")
     parser.add_argument("--port", type=int, default=7860)
     args = parser.parse_args()
+    if args.clinical_adapter is not None and (args.otc or args.adapter or args.cli is not None):
+        parser.error("--clinical-adapter requires the clinical browser demo")
     adapter = args.adapter or str(ROOT / "models/smoke_adapter")
     if args.cli is not None:
         result = make_runner(load_chunks(ROOT / "data/chunks.jsonl"), adapter)(args.cli, args.mode)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        app_kwargs = None
+        from starlette.middleware import Middleware
+
+        from clinical_app import LocalBrowserContent, create_clinical_app
+
+        app_kwargs = {"middleware": [Middleware(LocalBrowserContent)]}
         if args.otc or args.adapter:
             demo = create_app(adapter_path=adapter)
         else:
-            from starlette.middleware import Middleware
-
-            from clinical_app import LocalBrowserContent, create_clinical_app
-
-            demo = create_clinical_app(warm_ai=True)
-            app_kwargs = {"middleware": [Middleware(LocalBrowserContent)]}
-        demo.queue(default_concurrency_limit=1).launch(server_name="127.0.0.1", server_port=args.port,
+            demo = create_clinical_app(warm_ai=True, adapter_path=args.clinical_adapter)
+        demo.queue(default_concurrency_limit=1, max_size=16).launch(server_name="127.0.0.1", server_port=args.port,
                                                        share=False, show_error=False, pwa=False, app_kwargs=app_kwargs)
 
 

@@ -48,20 +48,27 @@ def expected_result(row):
 
 
 def parse_result(raw, *, allow_fence=False):
-    if not isinstance(raw, str):
+    if not isinstance(raw, str) or len(raw) > 100000:
         return {"status": "invalid", "output": ""}
+
+    def unique_fields(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("Duplicate clinical result field")
+        return fields
+
     try:
         if allow_fence:
             fenced = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", raw.strip(), flags=re.IGNORECASE | re.DOTALL)
             if fenced:
                 raw = fenced[1]
-        result = json.loads(raw)
+        result = json.loads(raw, object_pairs_hook=unique_fields)
         output = result["output"]
         status = result["status"]
         if (set(result) != {"status", "output"} or not isinstance(output, str)
                 or not (status == "draft" and output.strip() or status == "needs_review" and output == "")):
             raise ValueError("Invalid clinical result")
-    except (ValueError, TypeError, KeyError):
+    except (ValueError, TypeError, KeyError, RecursionError):
         return {"status": "invalid", "output": ""}
     return {"status": status, "output": output.strip()}
 

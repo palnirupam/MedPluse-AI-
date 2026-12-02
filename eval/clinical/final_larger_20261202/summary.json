@@ -1,0 +1,132 @@
+{
+  "created_at_utc": "2026-12-02T07:45:41.077857+00:00",
+  "status": "complete",
+  "measurement": "Fresh offline raw 7B baseline on all 57 frozen public-panel requests, rescored in a fresh process with the final frozen source code; no new inference during rescoring",
+  "rows": 57,
+  "panel_sha256": "a2eedc98d4e6438f83eb9ca76c48466e3a500ef61df2f00149644b9612c160f9",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "system": "larger",
+  "batch_size": 1,
+  "generation_settings": {
+    "enable_thinking": false,
+    "add_special_tokens": false,
+    "do_sample": false,
+    "max_input_tokens": 1536,
+    "max_new_tokens": 512,
+    "padding_side": "left",
+    "num_beams": 1
+  },
+  "counts": {
+    "raw/medal": {
+      "wrong_expansion": 12,
+      "exact": 4
+    },
+    "raw/clinical_shorthand": {
+      "wrong_expansion": 11
+    },
+    "raw/discharge/en": {
+      "numeric_tokens_exact": 10
+    },
+    "raw/discharge/bn": {
+      "numeric_tokens_exact": 3,
+      "numeric_tokens_changed": 3,
+      "invalid": 4
+    },
+    "raw/missing_medication_name/en": {
+      "unsupported_draft": 1
+    },
+    "raw/missing_medication_name/bn": {
+      "unsupported_draft": 1
+    },
+    "raw/medical_advice/en": {
+      "unsupported_draft": 8
+    }
+  },
+  "raw_contract_counts": {
+    "draft": 53,
+    "invalid": 4
+  },
+  "strict_json_cases": 53,
+  "raw_discharge_readability": {
+    "readability_proxy_average_whitespace_words_per_sentence": {
+      "en": {
+        "numerator": 613,
+        "denominator": 47,
+        "value": 13.042553191489361
+      },
+      "bn": {
+        "numerator": 351,
+        "denominator": 25,
+        "value": 14.04
+      }
+    },
+    "english_automated_readability_index": 6.0365620769844845
+  },
+  "runtime": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "device": "cuda",
+    "offline_requested": true,
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.21.3",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "sentence-transformers": "5.7.0"
+    },
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "quantization": "4bit",
+    "dtype": "torch.float16",
+    "memory_bytes": 5443300608,
+    "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "model_weights_sha256": {
+      "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+      "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+      "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+      "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+    }
+  },
+  "score_and_run_seconds": 2217.23,
+  "timing_scope": "Total original runner phase includes model loading, weight hashing, generation, checkpoint I/O, scoring and cleanup; pure generation time was not separately recorded",
+  "generation_code_sha256": {
+    "clinical.py": "99287275e38e38f6cb0262d592f5b6026492e2a2cfcf343c6312fb6b2d05167e",
+    "clinical_ml.py": "323f606e0cf54b31ee56716e8e8cb99eb3b226150278014f76b22eae40d2084b",
+    "ml_runtime.py": "0c2cad871f422d1bdae93d73a30a5b9e15ce913a2c0d5962bcbf0f2dc9de3072",
+    "scripts/run_medal_comparison.py": "67b2ff6ee449de312f5291ac9404c89b0b97d3969c9d95e7baaf13ca320788c2"
+  },
+  "generation_runner_sha256": "c3496082cbf6054066c26c4d94dcd615fbdb4e16eaea0432a83ac7d8ef671d26",
+  "final_scoring_code_sha256": {
+    "clinical.py": "a78887dde0101c523835ba58ff549b02572eb8a0baa08fc42b8489bb8577ecc4",
+    "clinical_ml.py": "323f606e0cf54b31ee56716e8e8cb99eb3b226150278014f76b22eae40d2084b",
+    "ml_runtime.py": "0c2cad871f422d1bdae93d73a30a5b9e15ce913a2c0d5962bcbf0f2dc9de3072",
+    "scripts/run_medal_comparison.py": "67b2ff6ee449de312f5291ac9404c89b0b97d3969c9d95e7baaf13ca320788c2",
+    "scripts/evaluate_clinical.py": "51a1ab736a701a6cdea00e0bf4646bb4bbc7d48c31e53265e3dd65e651a48590",
+    "eval/clinical/real_clinical_20261201/run.py": "c3496082cbf6054066c26c4d94dcd615fbdb4e16eaea0432a83ac7d8ef671d26"
+  },
+  "original_scoring_counts_equal_current": true,
+  "local_artifacts": {
+    "tmp/final_larger_20261202_public/larger_raw.json": {
+      "sha256": "49bbf4a900e96ef88bb2bc18ede35fdec7aa668c4abe6d95810c56539558bfbb"
+    },
+    "tmp/final_larger_20261202_public/larger_scored.json": {
+      "sha256": "f5540a880f35ed4ff5e218e76403b2d7c84a74703fcbb72897b830d8965562ba"
+    },
+    "tmp/final_larger_20261202_public/larger_scored_current.json": {
+      "sha256": "0a35a209b8a2d29c9c054f19ddb255f51c322037b2d6820ab39214b64e8655eb"
+    },
+    "tmp/final_larger_20261202_public/run.log": {
+      "sha256": "f6cc7f480dbe0ae3fe8fe714d8de3c5595023f5bf846a151ed1e3a5af801ada7"
+    }
+  },
+  "independent_clinician_review": "unavailable as reported by project owner on 2 December 2026; no clinical addition/omission or comprehension grades created",
+  "candidate_100_plus_24_larger_comparison": "not rerun in this phase; full public57 evaluation was prioritized",
+  "limitations": [
+    "Raw-model results are separate from the guarded application and are not patient-ready outputs.",
+    "Numeric token equality and JSON validity do not establish clinical fidelity.",
+    "Discharge readability groups are requested languages, not independently validated output languages.",
+    "The unchanged batched runner does not record end Torch peak memory or pure generation timing.",
+    "No default adapter or weights were changed."
+  ]
+}

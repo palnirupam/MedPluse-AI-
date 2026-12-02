@@ -1,0 +1,40 @@
+[
+  {
+    "case": "missing_data",
+    "status": 500,
+    "error": null,
+    "keys": [
+      "error"
+    ],
+    "has_draft": false,
+    "state": null
+  },
+  {
+    "case": "workspace_file_exposure",
+    "request_path": "/gradio_api/file=D:/MedPulse-AI/eval/clinical/final_e2e_20261202/fictional-file-canary.txt",
+    "status": 403,
+    "bytes": 105,
+    "sha256": "8e2c956f2055ea37964b56a2fff4fa0da0780d72a23b2dc3a42d2622d0cd76ce"
+  },
+  {
+    "case": "workspace_file_exposure",
+    "request_path": "/gradio_api/file=D%3A%5CMedPulse-AI%5Ceval%5Cclinical%5Cfinal_e2e_20261202%5Cfictional-file-canary.txt",
+    "status": 403,
+    "bytes": 110,
+    "sha256": "1846548fcce1a2ad068599d32b628d6e2c2616f9116088afaaf866fde95a52a9"
+  },
+  {
+    "case": "workspace_file_exposure",
+    "request_path": "/file=D:/MedPulse-AI/eval/clinical/final_e2e_20261202/fictional-file-canary.txt",
+    "status": 404,
+    "bytes": 22,
+    "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d"
+  },
+  {
+    "case": "workspace_file_exposure",
+    "request_path": "/gradio_api/file=../../README.md",
+    "status": 404,
+    "bytes": 22,
+    "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d"
+  }
+]

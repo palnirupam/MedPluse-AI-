@@ -1,5 +1,15 @@
 # MedPulse — Healthcare assignment-এর কাজের পরিকল্পনা
 
+## ২ ডিসেম্বর ২০২৬-এর বর্তমান অবস্থা
+
+প্রার্থীর স্বাক্ষরিত review-তে ভারতীয় ১০০টি উদাহরণ ও ২৪টি challenge, বাংলার ২২টি timing row এবং ৩টি reference concern আছে। মূল AI-assisted ডেটা ও পুরোনো score বদলানো হয়নি। স্বাধীন চিকিৎসকের review পাওয়া যাচ্ছে না বলে প্রকল্পের মালিক জানিয়েছেন; clinical validation বা মানুষের comprehension grade দাবি করা হচ্ছে না। [স্বাক্ষরিত review](eval/clinical/candidate_review_20261202/README.md)
+
+নতুন source parser-এ নির্দিষ্ট medication stage, dotted shorthand এবং সীমিত diet/activity/care নির্দেশ সমর্থিত। একই published discharge panel-এর development replay-তে rules 6/20, guarded 48-step 3/20 এবং guarded 108-step 4/20 খসড়া দেখায়। তিন পথেই 10/10 control আটকে যায় ও 8/8 care referral থাকে। এগুলি clinical accuracy নয়; raw model এবং source-template ফল আলাদা। [বর্তমান প্রমাণ ও সীমা](eval/clinical/complex_discharge_20261202/README.md)
+
+একই 57-request panel-এ pinned untuned 7B-এর নতুন run সম্পূর্ণ হয়েছে: raw MeDAL 4/16 ও shorthand 0/11 exact, discharge 16/20 parseable এবং 13/20-তে সংখ্যার ক্রম মিলে গেছে। 10টি unsupported control-এর একটিও raw model আটকে দেয়নি। এগুলি mechanical check; clinical fidelity বা ভাষার মানের grade নয়। default adapter বদলানো হয়নি। [নতুন 7B ফল](eval/clinical/final_larger_20261202/summary.json)
+
+নিচের ২৭ নভেম্বরের কাজের পরিকল্পনা ও আগের পরীক্ষাগুলি ঐতিহাসিক নথি; উপরের বর্তমান অবস্থা তাদের পরবর্তী অগ্রগতি জানায়।
+
 ২৭ নভেম্বর ২০২৬। SVGI-এর মেইল অনুযায়ী প্রত্যেকে তিনটি assignment থেকে একটি বেছে এককভাবে জমা দেবেন। MedPulse-এর নির্বাচিত কাজ **JD 3 Healthcare**। অন্য দুটি বিকল্পের বিষয় হল Defence-এ প্রকাশ্য procurement ও policy নথি বোঝানো, আর Agriculture-এ কৃষকের প্রশ্ন বুঝে যাচাই করা উৎস থেকে উত্তর দেওয়া।
 
 ## Healthcare-এ কী করতে বলেছে

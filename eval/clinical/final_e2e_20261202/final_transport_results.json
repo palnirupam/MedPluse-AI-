@@ -1,0 +1,297 @@
+{
+  "checks": [
+    {
+      "case": "7887_root_csp",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    },
+    {
+      "case": "7887_config",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "analytics_enabled": false,
+      "max_queue_size": null
+    },
+    {
+      "case": "7887_normal_local_asset",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "case": "7887_normal_predict",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "duration_ms": 7.17
+    },
+    {
+      "case": "7887_dns_rebinding_host",
+      "status": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "case": "7887_cross_origin_predict",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "7887_null_origin",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "7887_different_loopback_origin",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "7887_same_origin_predict",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "case": "7887_unused_upload_blocked",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "7887_oversized_body",
+      "status": 413,
+      "expected": 413,
+      "pass": true
+    },
+    {
+      "case": "7887_chunked_oversized_body",
+      "status": 413,
+      "expected": 413,
+      "pass": true
+    },
+    {
+      "case": "7887_unsafe_path_0",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/gradio_api/file=D:/MedPulse-AI/eval/clinical/final_e2e_20261202/fictional-file-canary.txt",
+      "canary_exposed": false
+    },
+    {
+      "case": "7887_unsafe_path_1",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/gradio_api/file=D:eval/clinical/final_e2e_20261202/fictional-file-canary.txt",
+      "canary_exposed": false
+    },
+    {
+      "case": "7887_unsafe_path_2",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/static/D:eval/clinical/final_e2e_20261202/fictional-file-canary.txt",
+      "canary_exposed": false
+    },
+    {
+      "case": "7887_unsafe_path_3",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/gradio_api/file=..%5c..%5cREADME.md",
+      "canary_exposed": false
+    },
+    {
+      "case": "7887_unsafe_path_4",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/assets/%2e%2e/README.md",
+      "canary_exposed": false
+    },
+    {
+      "case": "7887_unsafe_path_5",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/assets/%252e%252e%255cREADME.md",
+      "canary_exposed": false
+    },
+    {
+      "case": "7887_unsafe_path_6",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/assets//missing.js",
+      "canary_exposed": false
+    },
+    {
+      "case": "7887_unsafe_path_7",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/assets/test%00.js",
+      "canary_exposed": false
+    },
+    {
+      "case": "7887_missing_safe_asset",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "case": "7888_root_csp",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    },
+    {
+      "case": "7888_config",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "analytics_enabled": false,
+      "max_queue_size": null
+    },
+    {
+      "case": "7888_normal_local_asset",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "case": "7888_normal_predict",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "duration_ms": 22.42
+    },
+    {
+      "case": "7888_dns_rebinding_host",
+      "status": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "case": "7888_cross_origin_predict",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "7888_null_origin",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "7888_different_loopback_origin",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "7888_same_origin_predict",
+      "status": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "case": "7888_unused_upload_blocked",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "7888_oversized_body",
+      "status": 413,
+      "expected": 413,
+      "pass": true
+    },
+    {
+      "case": "7888_chunked_oversized_body",
+      "status": 413,
+      "expected": 413,
+      "pass": true
+    },
+    {
+      "case": "7888_unsafe_path_0",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/gradio_api/file=D:/MedPulse-AI/eval/clinical/final_e2e_20261202/fictional-file-canary.txt",
+      "canary_exposed": false
+    },
+    {
+      "case": "7888_unsafe_path_1",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/gradio_api/file=D:eval/clinical/final_e2e_20261202/fictional-file-canary.txt",
+      "canary_exposed": false
+    },
+    {
+      "case": "7888_unsafe_path_2",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/static/D:eval/clinical/final_e2e_20261202/fictional-file-canary.txt",
+      "canary_exposed": false
+    },
+    {
+      "case": "7888_unsafe_path_3",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/gradio_api/file=..%5c..%5cREADME.md",
+      "canary_exposed": false
+    },
+    {
+      "case": "7888_unsafe_path_4",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/assets/%2e%2e/README.md",
+      "canary_exposed": false
+    },
+    {
+      "case": "7888_unsafe_path_5",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/assets/%252e%252e%255cREADME.md",
+      "canary_exposed": false
+    },
+    {
+      "case": "7888_unsafe_path_6",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/assets//missing.js",
+      "canary_exposed": false
+    },
+    {
+      "case": "7888_unsafe_path_7",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "request_path": "/assets/test%00.js",
+      "canary_exposed": false
+    },
+    {
+      "case": "7888_missing_safe_asset",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    }
+  ],
+  "failures": []
+}
