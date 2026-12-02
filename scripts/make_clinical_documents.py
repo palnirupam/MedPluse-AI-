@@ -236,7 +236,8 @@ def main():
               p("The local workspace expands abbreviations and drafts existing English or Bengali discharge "
                 "instructions for clinician review. Signed candidate review covers 124 test/challenge rows, "
                 "22 Bengali timing rows and three reference concerns. Independent doctor review is unavailable; "
-                "clinical safety and comprehension are not established.", "SmallMed"),
+                "clinical safety and comprehension are not established. The UI score is mechanical guard "
+                "verification, not calibrated confidence.", "SmallMed"),
               p("New Indian-practice draft", "SectionMed"),
               p(f"The 48-step adapter matched {ratio(candidate['summary']['checks']['expansion_exact'])} raw "
                 f"expansions; rules matched {ratio(candidate_rules['summary']['checks']['expansion_exact'])}. "
@@ -421,7 +422,8 @@ def main():
          "14/14 controls. These are examined-case coverage counts. Three gold concerns are recorded; originals "
          f"are unchanged. Raw CPU QuickMT confirmed {translator['complete_bengali_confirmed']}/10 complex notes "
          "complete: eight had material errors, one unexplained shorthand and one uncertain fidelity. "
-         "AI-assisted review is not clinical validation."),
+         "AI-assisted review is not clinical validation; the UI score is mechanical guard verification, "
+         "not calibrated confidence."),
         ("Runtime and access",
          f"On 12 development cases the 48-step adapter used {hardware_rows[1][4]} GiB at 4-bit and "
          f"{hardware_rows[2][4]} GiB at 8-bit (peak Torch-reserved, RTX 3050). Expansion exact matches were "

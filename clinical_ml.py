@@ -7,7 +7,7 @@ from pathlib import Path
 from threading import Lock
 from time import perf_counter
 
-from clinical import expand_abbreviation, rewrite_discharge
+from clinical import expand_abbreviation, mechanical_confidence, rewrite_discharge
 from ml_runtime import GENERATION_SETTINGS, MODEL_ID, QwenGenerator, validate_adapter
 
 MODELS = {
@@ -227,7 +227,7 @@ class ClinicalPreview:
         result.update(task=task, language=selection if task == "rewrite" else "en",
                       candidate_status=None, matched_rules=False, output_method=None)
         if result["status"] != "draft":
-            return result
+            return mechanical_confidence(result)
         reference = result["output"]
         result.update(status="needs_review", output="")
         with self.lock:
@@ -240,10 +240,10 @@ class ClinicalPreview:
                 candidate = parse_result(raw)
             except ClinicalInputTooLong as exc:
                 result.update(status="invalid", output_method="input_limit", issues=[str(exc)])
-                return result
+                return mechanical_confidence(result)
             except (ImportError, OSError, RuntimeError, ValueError) as exc:
                 result.update(candidate_status="unavailable", issues=[f"Local AI could not run. {exc}"])
-                return result
+                return mechanical_confidence(result)
 
         result["candidate_status"] = candidate["status"]
         if candidate["status"] == "draft":
@@ -257,13 +257,13 @@ class ClinicalPreview:
                 matches = candidate["output"] == reference
             if matches:
                 result.update(status="draft", output=candidate["output"], matched_rules=True, output_method="model")
-                return result
+                return mechanical_confidence(result, basis="model_output_exact_match")
             if (task == "rewrite" and selection == "en"
                     and (candidate["output"] == text.strip()
                          or rewrite_discharge(candidate["output"], "en")["output"] == reference)):
                 # Both full instructions yield the same supported plain-language rendering.
                 result.update(status="draft", output=reference, output_method="source_template")
-                return result
+                return mechanical_confidence(result, basis="source_template_exact_match")
         if (task == "rewrite" and isinstance(raw, str)
                 and parse_result(raw, allow_fence=True)["status"] != "needs_review"):
             if selection == "bn":
@@ -272,7 +272,7 @@ class ClinicalPreview:
             # The browser can offer the same Quick rules result behind a separate, labeled action.
             result["alternative_rules_draft"] = reference
         result["issues"] = ["The AI draft could not be verified against the original note. A clinician must review it."]
-        return result
+        return mechanical_confidence(result)
 
     def close(self):
         with self.lock:

@@ -4,7 +4,7 @@ from pathlib import Path
 from threading import Thread
 
 from bengali_translation import BengaliTranslator
-from clinical import MAX_INPUT_CHARS, expand_abbreviation, rewrite_discharge
+from clinical import MAX_INPUT_CHARS, expand_abbreviation, mechanical_confidence, rewrite_discharge
 from clinical_ml import ClinicalPreview
 from frontend.local_ai import BrowserClinicalGenerator
 
@@ -26,6 +26,7 @@ def _empty_result(action):
 
 
 def render_clinical_result(result):
+    result = mechanical_confidence(result)
     status = result["status"]
     headings = {"draft": "Draft for review", "needs_review": "Clinician review needed", "invalid": "Check your input"}
     language = "bn" if result.get("language") == "bn" else "en"
@@ -55,9 +56,11 @@ def render_clinical_result(result):
     elif "candidate_status" in result:
         method = {None: "Input checked before AI", "unavailable": "Local AI unavailable"}.get(
             result["candidate_status"], "Local AI · Qwen3-1.7B")
+    confidence = (f'<small class="confidence-note">Mechanical verification score: '
+                  f'{result["confidence_score"]:.1f} · not calibrated; clinician review required</small>')
     return (f'<section class="clinical-result" role="status" aria-live="polite" data-state="{escape(status)}">'
             f'<h3>{headings.get(status, "Review result")}</h3>{output}'
-            f'{f"<ul>{issues}</ul>" if issues else ""}{review}{source}{alternative}<small>{method}</small></section>')
+            f'{f"<ul>{issues}</ul>" if issues else ""}{review}{source}{alternative}<small>{method}</small>{confidence}</section>')
 
 
 def create_clinical_app(*, warm_ai=False, adapter_path=None):

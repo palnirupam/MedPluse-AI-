@@ -106,6 +106,8 @@ class DisplayTests(unittest.TestCase):
         self.assertIn("&lt;b&gt;draft&lt;/b&gt;", body)
         self.assertIn("&lt;mark&gt;review&lt;/mark&gt;", body)
         self.assertIn("A clinician must check this draft", body)
+        self.assertIn("Mechanical verification score: 1.0", body)
+        self.assertIn("not calibrated", body)
 
     def test_answer_cannot_inject_html(self):
         html = render_result({"action": "answer", "answer": "<script>alert(1)</script>", "mode": "extractive", "reason": "matched", "timings_ms": {"total": 12}})

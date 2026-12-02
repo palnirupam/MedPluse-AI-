@@ -34,6 +34,22 @@ CARE_GUIDANCE = {
     "en": "This tool cannot diagnose a condition or recommend treatment. Please seek medical care.",
     "bn": "এই টুল রোগ নির্ণয় বা চিকিৎসার পরামর্শ দিতে পারে না। চিকিৎসকের সাহায্য নিন।",
 }
+
+
+def mechanical_confidence(result, *, basis=None):
+    """Attach a guard-verification score; this is not a calibrated probability."""
+    verified = result.get("status") == "draft" and result.get("candidate_status") not in {"invalid", "unavailable"} and (
+        result.get("matched_rules") is True
+        or result.get("output_method") in {"source_template", "quickmt", "rules"}
+        or "candidate_status" not in result
+    )
+    result.update(
+        confidence_score=1.0 if verified else 0.0,
+        confidence_band="mechanically_verified" if verified else "needs_review",
+        confidence_basis=basis or ("guard_verified" if verified else "withheld_or_unverified"),
+        confidence_calibrated=False,
+    )
+    return result
 DOSING = {
     "bd": "twice daily", "tds": "three times daily", "qid": "four times daily",
     "sos": "if needed", "prn": "as needed",

@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock
 
+from clinical import mechanical_confidence
 from clinical_ml import (
     PREVIEW_INPUT_TOKENS,
     ClinicalGenerator,
@@ -125,6 +126,21 @@ class ClinicalMlTests(unittest.TestCase):
         checks = score_answer(row, parse_result('{"status":"draft","output":"Come back in 4 days."}'))
         self.assertFalse(checks["numeric_tokens_exact"])
         self.assertFalse(checks["required_fact_strings_present"])
+
+    def test_mechanical_confidence_score_only_marks_verified_paths(self):
+        exact = mechanical_confidence({"status": "draft", "output": "right eye",
+                                       "candidate_status": "draft", "matched_rules": True,
+                                       "output_method": "model"})
+        template = mechanical_confidence({"status": "draft", "output": "ড্রেসিং শুকনো রাখুন।",
+                                           "candidate_status": "draft", "output_method": "source_template"})
+        withheld = mechanical_confidence({"status": "needs_review", "output": "",
+                                          "candidate_status": "draft", "matched_rules": False})
+        invalid = mechanical_confidence({"status": "draft", "output": "reference",
+                                         "candidate_status": "invalid", "output_method": "source_template"})
+        self.assertEqual((exact["confidence_score"], exact["confidence_band"]), (1.0, "mechanically_verified"))
+        self.assertEqual(template["confidence_score"], 1.0)
+        self.assertEqual((withheld["confidence_score"], invalid["confidence_score"]), (0.0, 0.0))
+        self.assertFalse(exact["confidence_calibrated"])
 
     def test_fence_compatibility_still_rejects_extra_content(self):
         raw = '```json\n{"status":"draft","output":"right eye"}\n```'

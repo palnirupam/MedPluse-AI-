@@ -6,7 +6,7 @@ import unicodedata
 from functools import cached_property
 from pathlib import Path
 
-from clinical import rewrite_discharge
+from clinical import mechanical_confidence, rewrite_discharge
 
 MODEL_ID = "quickmt/quickmt-en-bn"
 REVISION = "89ed6abf2cf28b613b8302a164f3a45660efd39b"
@@ -160,18 +160,19 @@ class BengaliTranslator:
         result = rewrite_discharge(text, "bn")
         result.update(task="rewrite", language="bn", candidate_status=None, matched_rules=False, output_method="input_check")
         if result["status"] != "draft":
-            return result
+            return mechanical_confidence(result)
         try:
             candidate, = self.translate_sentences([text])
         except IncompleteTranslation:
             result.update(candidate_status="invalid", output_method="source_template")
-            return result
+            return mechanical_confidence(result)
         except (ImportError, OSError, RuntimeError, ValueError) as exc:
             result.update(status="needs_review", candidate_status="unavailable", output_method="quickmt_unavailable",
                           output="", issues=[f"QuickMT could not run locally. {exc}"])
-            return result
+            return mechanical_confidence(result)
         if _matches_draft(candidate, result["output"]):
             result.update(output=candidate, candidate_status="draft", matched_rules=True, output_method="quickmt")
         else:
             result.update(candidate_status="draft", output_method="source_template")
-        return result
+        return mechanical_confidence(result, basis=("quickmt_exact_match" if result["output_method"] == "quickmt"
+                                                    else "source_template_exact_match"))
