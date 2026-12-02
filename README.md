@@ -1,6 +1,22 @@
 # MedPulse-AI
 
+<p align="center">
+  <a href="#project-status">Project status</a> ·
+  <a href="#run-the-local-demo">Run the local demo</a> ·
+  <a href="#clinical-data-and-evaluation">Clinical data and evaluation</a> ·
+  <a href="#original-otc-label-prototype">Original OTC prototype</a> ·
+  <a href="#fresh-setup">Fresh setup</a> ·
+  <a href="#data-and-provenance">Data and provenance</a> ·
+  <a href="#otc-training-and-dataset-review">OTC training review</a> ·
+  <a href="#otc-evaluation-and-project-checks">OTC evaluation</a> ·
+  <a href="#important-implementation-limits">Implementation limits</a> ·
+  <a href="#clinical-submission-preparation">Submission preparation</a> ·
+  <a href="#local-prepared-artifacts">Prepared artifacts</a>
+</p>
+
 A local clinical documentation workspace for the JD 3 Healthcare assignment. It expands abbreviations in context and drafts plain-language discharge instructions in English and Bengali for clinician review.
+
+## Project status
 
 The browser uses the 48-step Qwen3-1.7B adapter selected in the local development comparison. Signed candidate review dated 2 December 2026 covers the 100-item Indian-practice draft and 24 challenges, 22 Bengali timing rows and three reference concerns. The AI-assisted originals remain unchanged. Independent doctor review is unavailable and no clinical validation is claimed. [Signed candidate review](eval/clinical/candidate_review_20261202/README.md) · [Latest coverage and model follow-up](eval/clinical/complex_discharge_20261202/README.md) · [Clinical report draft](output/pdf/healthcare_report_draft.pdf) · [Model card draft](output/pdf/healthcare_model_card_draft.pdf) · [Assignment and marking scheme](PROJECT_PLAN.md)
 
@@ -11,6 +27,8 @@ The pinned untuned Qwen2.5-7B-Instruct baseline completed the same 57-request pu
 The 30 November cross-check reproduced the MeDAL scores. On eight synthetic development abbreviations the 48-step adapter matched five at both 4-bit and 8-bit precision, using 2.91 and 3.22 GiB peak Torch-reserved GPU memory respectively. The revised app also withholds conflicting medication frequencies that previously passed its checks. [Assignment review, results and reproduction commands](eval/clinical/recommendation_audit_20261130/README.md)
 
 On 1 December, another 60 QLoRA steps continued the 48-step adapter locally. The new weights passed deterministic reload verification. The browser can load them with `--clinical-adapter models/clinical_continuation_20261201` when that directory is present. [Training data, benchmark results and reproduction](eval/clinical/continuation_20261201/README.md)
+
+---
 
 ## Run the local demo
 
@@ -42,6 +60,8 @@ In an earlier test of measurement-triggered calls, the app displayed 2/8 eligibl
 On 28 November the Bengali demo displayed 8/8 correct eligible notes on a familiar named-clinic panel and withheld all eight eligible notes on that day's unseen confirmation panel. [28 November comparisons and source texts](eval/clinical/named_clinic_calls_20261128/README.md)
 
 On 29 November the revised app displayed 5/8 complete Bengali drafts on a separately written, frozen panel, up from 3/8 with the previous code. Both versions withheld all four controls. The five displayed drafts used source templates. The previous day's eight eligible confirmation notes also produced eight complete drafts on development replay. Whole-note grades are AI-assisted. [Inputs, outputs and grading](eval/clinical/named_clinic_followup_20261129/README.md)
+
+---
 
 ## Clinical data and evaluation
 
@@ -108,6 +128,8 @@ On 28 November, four variations of one fictional temperature instruction tested 
 
 An additional 60-step local Bengali pilot corrected the time in two familiar morning examples and changed both evening examples to morning. On four separately written discharge notes, both the demo adapter and the new adapter produced incomplete rewrites. Neither requested review on the two uncertainty controls. The new adapter is available for research under `models/clinical_bengali_timing_pilot_20261128`. [Experiment and results](eval/clinical/bengali_timing_pilot_20261128/README.md) · [Bengali training review sheet](data/clinical/bengali_timing_pilot_20261128/bengali_review.csv)
 
+---
+
 ## Original OTC label prototype
 
 The original browser workflow is available with `app.py --otc`. It provides FDA label excerpts, the pretrained Qwen model and an OTC smoke adapter. Its results and reports apply to the OTC task.
@@ -127,6 +149,8 @@ For one question as JSON:
 ```
 
 Supported ingredients: acetaminophen/paracetamol, ibuprofen, cetirizine, loratadine and diphenhydramine. Query coverage is deliberately narrow: label uses and warnings. Output retains complete English source text; Bengali/Hindi framing is fixed text, not medical translation.
+
+---
 
 ## Fresh setup
 
@@ -167,6 +191,8 @@ To include the 1 December continuation in a versioned project archive, use `--cl
 
 The ZIP deliberately excludes `tmp/`, virtual environments, base-model caches and local-only published passages and generated outputs. In particular, `eval/clinical/real_clinical_20261201/run.py` requires the separate frozen `--panel` JSONL; the original local input is `tmp/real_clinical_20261201/panel.jsonl`. The packaged manifest preserves the 57 case IDs, source URLs, release versions, locators and input hashes, but does not reconstruct or redistribute that input. Re-running this exact public-panel experiment or its code replay after extraction requires a lawfully retained local copy whose SHA-256 matches the manifest, plus the separately cached models. Review the publisher terms before retrieving or sharing source text. The packaged AI-assisted candidate draft and ordinary software tests can run without these local-only source files.
 
+---
+
 ## Data and provenance
 
 Five actual openFDA human OTC product labels produce 34 complete section excerpts. data/source_manifest.json records set IDs, versions, effective dates, retrieval UTC times and raw SHA256 hashes. data/model_manifest.json pins model revisions and licences. Immutable API snapshots are under data/raw/.
@@ -176,6 +202,8 @@ Five actual openFDA human OTC product labels produce 34 complete section excerpt
 ```
 
 Re-fetching can change the derived corpus. Keep a versioned copy and invalidate evaluation/model claims when source hashes change. Source selection/extraction is mechanically validated; full clinical and candidate review is still pending. Unknown product metadata stays null. See NOTICE.md.
+
+---
 
 ## OTC training and dataset review
 
@@ -192,6 +220,8 @@ For another smoke artifact, choose a new directory:
 ```
 
 train.ipynb supports Kaggle and Colab. Use Kaggle GPU for the next training run. Before a full run, the candidate must review all training/dev/test items against their source, correct translations/rubrics/family assignments, document AI assistance, then mark reviewed items candidate_reviewed. Keep final questions out of prompts, thresholds and checkpoint selection. Freeze source, test, model, tokenizer, template and decoding hashes before final evaluation. The trainer rejects full training on unreviewed drafts. The original Kaggle smoke test split is retained in `data/archive/kaggle_smoke/test_100.jsonl` with its recorded hash.
+
+---
 
 ## OTC evaluation and project checks
 
@@ -212,6 +242,8 @@ The evaluator fixes retrieval context across systems, records raw generation and
 
 Final draft distribution: 35 QA, 20 missing evidence, 15 ambiguity, 10 misleading/injection, 20 emergency/negation; languages 25 English, 25 Bengali, 25 Banglish, 25 Hindi. Emergency positives total 12; other cases total 88, including eight explicit negated cases. These small counts do not establish broad safety.
 
+---
+
 ## Important implementation limits
 
 - Generation is extractive: a quote must equal a complete current retrieved chunk and the answer must contain only those quotes. Free-form clinical summaries are not implemented.
@@ -222,11 +254,15 @@ Final draft distribution: 35 QA, 20 missing evidence, 15 ambiguity, 10 misleadin
 - If the model omits citations but its answer exactly equals one unique complete current excerpt, provenance is attached by the system. Raw model JSON remains unchanged; system-attached source identity and model-provided citations have separate counters. No changed/partial/ambiguous quote is repaired.
 - A smoke-trained adapter is not final trained work. Candidate review, full training, independent task fit, meaningful failure analysis and frozen final evaluation remain outstanding.
 
+---
+
 ## Clinical submission preparation
 
 The required submission includes a reproducible repository, an accessible trained clinical adapter, the candidate's own reviewed set of 100 items with labeling notes, a report up to four pages, a one-page model card and an offline demo or recording. Send the completed work to `director.cr@svist.org` when ready.
 
 Read AI_USE.md before submission and rehearse explaining every line you submit.
+
+---
 
 ## Local prepared artifacts
 
